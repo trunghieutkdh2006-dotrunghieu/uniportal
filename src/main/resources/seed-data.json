@@ -1,0 +1,1409 @@
+{
+  "faculties": [
+    {
+      "id": 1,
+      "code": "CNTT",
+      "name": "Khoa Công nghệ Thông tin",
+      "dean_name": "PGS.TS. Nguyễn Hoàng Nam",
+      "description": "Đào tạo chuyên sâu Công nghệ phần mềm, Trí tuệ nhân tạo, An toàn thông tin và Khoa học dữ liệu.",
+      "email": "khoa.cntt@uniportal.edu.vn",
+      "office": "Nhà A1 - P.405 | 024.3854.1102"
+    },
+    {
+      "id": 2,
+      "code": "KT",
+      "name": "Khoa Kinh tế & Quản trị",
+      "dean_name": "PGS.TS. Đặng Thị Mai Lan",
+      "description": "Đào tạo Quản trị kinh doanh, Tài chính - Ngân hàng, Kế toán và Kinh tế số.",
+      "email": "khoa.kt@uniportal.edu.vn",
+      "office": "Nhà A3 - P.501 | 024.3854.1106"
+    },
+    {
+      "id": 3,
+      "code": "NN",
+      "name": "Khoa Ngoại ngữ",
+      "dean_name": "TS. Hoàng Thị Ngọc Ánh",
+      "description": "Đào tạo Ngôn ngữ Anh, Ngôn ngữ Trung, Ngôn ngữ Nhật và Biên - Phiên dịch thương mại.",
+      "email": "khoa.nn@uniportal.edu.vn",
+      "office": "Nhà B1 - P.401 | 024.3854.1108"
+    },
+    {
+      "id": 4,
+      "code": "DTVT",
+      "name": "Khoa Điện tử Viễn thông",
+      "dean_name": "PGS.TS. Phạm Quốc Dũng",
+      "description": "Đào tạo Kỹ thuật điện tử, Viễn thông, IoT và Thiết kế vi mạch bán dẫn.",
+      "email": "khoa.dtvt@uniportal.edu.vn",
+      "office": "Nhà A2 - P.302 | 024.3854.1104"
+    },
+    {
+      "id": 5,
+      "code": "XD",
+      "name": "Khoa Xây dựng",
+      "dean_name": "PGS.TS. Bùi Văn Cường",
+      "description": "Đào tạo Kỹ thuật xây dựng dân dụng, Công trình giao thông và Quản lý dự án xây dựng.",
+      "email": "khoa.xd@uniportal.edu.vn",
+      "office": "Nhà B3 - P.210 | 024.3854.1109"
+    },
+    {
+      "id": 6,
+      "code": "CK",
+      "name": "Khoa Cơ khí - Tự động hóa",
+      "dean_name": "PGS.TS. Trần Minh Tuấn",
+      "description": "Đào tạo kỹ sư Cơ khí chế tạo máy, Cơ điện tử và Tự động hóa công nghiệp.",
+      "email": "khoa.ck@uniportal.edu.vn",
+      "office": "Nhà B2 - P.201 | 024.3854.1101"
+    },
+    {
+      "id": 7,
+      "code": "LUAT",
+      "name": "Khoa Luật",
+      "dean_name": "TS. Nguyễn Thanh Bình",
+      "description": "Đào tạo Luật kinh tế, Luật dân sự và Pháp chế doanh nghiệp.",
+      "email": "khoa.luat@uniportal.edu.vn",
+      "office": "Nhà C2 - P.305 | 024.3854.1107"
+    },
+    {
+      "id": 8,
+      "code": "DL",
+      "name": "Khoa Du lịch & Khách sạn",
+      "dean_name": "TS. Lê Thị Thu Hương",
+      "description": "Đào tạo Quản trị dịch vụ du lịch, lữ hành và Quản trị khách sạn tiêu chuẩn quốc tế.",
+      "email": "khoa.dl@uniportal.edu.vn",
+      "office": "Nhà C1 - P.108 | 024.3854.1103"
+    },
+    {
+      "id": 9,
+      "code": "YDUOC",
+      "name": "Khoa Y - Dược",
+      "dean_name": "GS.TS.BS. Đỗ Mạnh Hùng",
+      "description": "Đào tạo Y đa khoa, Dược học và Điều dưỡng chất lượng cao gắn liền thực hành bệnh viện.",
+      "email": "khoa.yduoc@uniportal.edu.vn",
+      "office": "Nhà Y1 - P.102 | 024.3854.1110"
+    },
+    {
+      "id": 10,
+      "code": "KTS",
+      "name": "Khoa Kiến trúc & Mỹ thuật",
+      "dean_name": "TS.KTS. Vũ Quang Huy",
+      "description": "Đào tạo Kiến trúc công trình, Quy hoạch đô thị và Thiết kế nội thất.",
+      "email": "khoa.kts@uniportal.edu.vn",
+      "office": "Nhà D1 - P.204 | 024.3854.1105"
+    }
+  ],
+  "majors": [
+    {
+      "id": 1,
+      "code": "KTPM",
+      "name": "Kỹ thuật Phần mềm",
+      "faculty_id": 1,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kỹ sư Kỹ thuật Phần mềm",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Kỹ thuật Phần mềm thuộc Khoa Công nghệ Thông tin, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 2,
+      "code": "HTTT",
+      "name": "Hệ thống Thông tin",
+      "faculty_id": 1,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kỹ sư Hệ thống Thông tin",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Hệ thống Thông tin thuộc Khoa Công nghệ Thông tin, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 3,
+      "code": "KHMT",
+      "name": "Khoa học Máy tính",
+      "faculty_id": 1,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kỹ sư Khoa học Máy tính",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Khoa học Máy tính thuộc Khoa Công nghệ Thông tin, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 4,
+      "code": "QTKD",
+      "name": "Quản trị Kinh doanh",
+      "faculty_id": 2,
+      "total_credits": 135,
+      "duration": "4 năm (8 học kỳ)",
+      "degree_title": "Cử nhân Quản trị Kinh doanh",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Quản trị Kinh doanh thuộc Khoa Kinh tế & Quản trị, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 5,
+      "code": "NNA",
+      "name": "Ngôn ngữ Anh",
+      "faculty_id": 3,
+      "total_credits": 135,
+      "duration": "4 năm (8 học kỳ)",
+      "degree_title": "Cử nhân Ngôn ngữ Anh",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Ngôn ngữ Anh thuộc Khoa Ngoại ngữ, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 6,
+      "code": "ATTT",
+      "name": "An toàn Thông tin",
+      "faculty_id": 1,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kỹ sư An toàn Thông tin",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành An toàn Thông tin thuộc Khoa Công nghệ Thông tin, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 7,
+      "code": "TCNH",
+      "name": "Tài chính Ngân hàng",
+      "faculty_id": 2,
+      "total_credits": 135,
+      "duration": "4 năm (8 học kỳ)",
+      "degree_title": "Cử nhân Tài chính Ngân hàng",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Tài chính Ngân hàng thuộc Khoa Kinh tế & Quản trị, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 8,
+      "code": "KTMT",
+      "name": "Kỹ thuật Máy tính",
+      "faculty_id": 4,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kỹ sư Kỹ thuật Máy tính",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Kỹ thuật Máy tính thuộc Khoa Điện tử Viễn thông, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 9,
+      "code": "KTXD",
+      "name": "Kỹ thuật Xây dựng",
+      "faculty_id": 5,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kỹ sư Kỹ thuật Xây dựng",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Kỹ thuật Xây dựng thuộc Khoa Xây dựng, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 10,
+      "code": "TDH",
+      "name": "Kỹ thuật Điều khiển và Tự động hóa",
+      "faculty_id": 6,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kỹ sư Kỹ thuật Điều khiển và Tự động hóa",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Kỹ thuật Điều khiển và Tự động hóa thuộc Khoa Cơ khí - Tự động hóa, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 11,
+      "code": "KTCK",
+      "name": "Kỹ thuật Cơ khí",
+      "faculty_id": 6,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kỹ sư Kỹ thuật Cơ khí",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Kỹ thuật Cơ khí thuộc Khoa Cơ khí - Tự động hóa, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 12,
+      "code": "LKT",
+      "name": "Luật Kinh tế",
+      "faculty_id": 7,
+      "total_credits": 135,
+      "duration": "4 năm (8 học kỳ)",
+      "degree_title": "Cử nhân Luật Kinh tế",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Luật Kinh tế thuộc Khoa Luật, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 13,
+      "code": "QTDL",
+      "name": "Quản trị Dịch vụ Du lịch và Lữ hành",
+      "faculty_id": 8,
+      "total_credits": 135,
+      "duration": "4 năm (8 học kỳ)",
+      "degree_title": "Cử nhân Quản trị Dịch vụ Du lịch và Lữ hành",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Quản trị Dịch vụ Du lịch và Lữ hành thuộc Khoa Du lịch & Khách sạn, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 14,
+      "code": "QTKS",
+      "name": "Quản trị Khách sạn",
+      "faculty_id": 8,
+      "total_credits": 135,
+      "duration": "4 năm (8 học kỳ)",
+      "degree_title": "Cử nhân Quản trị Khách sạn",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Quản trị Khách sạn thuộc Khoa Du lịch & Khách sạn, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 15,
+      "code": "DUOC",
+      "name": "Dược học",
+      "faculty_id": 9,
+      "total_credits": 165,
+      "duration": "5 năm (10 học kỳ)",
+      "degree_title": "Dược sĩ Dược học",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Dược học thuộc Khoa Y - Dược, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    },
+    {
+      "id": 16,
+      "code": "TKDH",
+      "name": "Thiết kế Đồ họa",
+      "faculty_id": 10,
+      "total_credits": 150,
+      "duration": "4.5 năm (9 học kỳ)",
+      "degree_title": "Kiến trúc sư Thiết kế Đồ họa",
+      "description": "Chương trình đào tạo chuẩn đầu ra bậc Đại học chuyên ngành Thiết kế Đồ họa thuộc Khoa Kiến trúc & Mỹ thuật, kết hợp thực hành dự án và thực tập doanh nghiệp."
+    }
+  ],
+  "semesters": [
+    {
+      "id": 1,
+      "code": "2026-1",
+      "name": "Học kỳ 1 - Năm học 2026-2027",
+      "academic_year": "2026-2027",
+      "min_credits": 12,
+      "max_credits": 24,
+      "reg_start": "2026-01-01",
+      "reg_end": "2026-12-31",
+      "active": 1
+    },
+    {
+      "id": 2,
+      "code": "2025-2",
+      "name": "Học kỳ 2 - Năm học 2025-2026",
+      "academic_year": "2025-2026",
+      "min_credits": 12,
+      "max_credits": 24,
+      "reg_start": "2025-01-01",
+      "reg_end": "2025-05-30",
+      "active": 0
+    }
+  ],
+  "users": [
+    {
+      "id": 2,
+      "username": "A51294",
+      "password": "$2a$10$3uMwFNadm.jSdnjSR8N8t.WWzldzUME061uNVX9koFzLsYAvq9w8m",
+      "full_name": "Đỗ Trung Hiếu",
+      "email": "a51294@st.thanglong.edu.vn",
+      "phone": "0982927200",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": "/uploads/avatars/e3cc16a5-c4ae-4b7d-9383-eb3ba0840bfc.png"
+    },
+    {
+      "id": 3,
+      "username": "GV001",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "TS. Nguyễn Văn An",
+      "email": "annv@uniportal.edu.vn",
+      "phone": "0901234567",
+      "role": "LECTURER",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 4,
+      "username": "GV002",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "ThS. Trần Thị Bình",
+      "email": "binhtt@uniportal.edu.vn",
+      "phone": "0907654321",
+      "role": "LECTURER",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 5,
+      "username": "GV003",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "PGS.TS. Lê Hoàng Cường",
+      "email": "cuonglh@uniportal.edu.vn",
+      "phone": "0908889999",
+      "role": "LECTURER",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 6,
+      "username": "SV002",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Lê Minh Tuấn",
+      "email": "sv002@st.thanglong.edu.vn",
+      "phone": "0912345678",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 7,
+      "username": "SV003",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Nguyễn Thu Hà",
+      "email": "sv003@st.thanglong.edu.vn",
+      "phone": "0919876543",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 8,
+      "username": "GV004",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "TS. Phạm Minh Đức",
+      "email": "ducpm@uniportal.edu.vn",
+      "phone": "0902111222",
+      "role": "LECTURER",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 9,
+      "username": "GV005",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "ThS. Vũ Thị Mai",
+      "email": "maivt@uniportal.edu.vn",
+      "phone": "0902333444",
+      "role": "LECTURER",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 10,
+      "username": "GV006",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "TS. Hoàng Quốc Việt",
+      "email": "viethq@uniportal.edu.vn",
+      "phone": "0902555666",
+      "role": "LECTURER",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 11,
+      "username": "GV007",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "ThS. Đặng Ngọc Lan",
+      "email": "landn@uniportal.edu.vn",
+      "phone": "0902777888",
+      "role": "LECTURER",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 12,
+      "username": "GV008",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "PGS.TS. Bùi Văn Hùng",
+      "email": "hungbv@uniportal.edu.vn",
+      "phone": "0902999000",
+      "role": "LECTURER",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 13,
+      "username": "SV004",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Trần Quốc Bảo",
+      "email": "sv004@st.thanglong.edu.vn",
+      "phone": "0913000004",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 14,
+      "username": "SV005",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Phạm Thị Lan Anh",
+      "email": "sv005@st.thanglong.edu.vn",
+      "phone": "0913000005",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 15,
+      "username": "SV006",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Nguyễn Hải Đăng",
+      "email": "sv006@st.thanglong.edu.vn",
+      "phone": "0913000006",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 16,
+      "username": "SV007",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Vũ Hoàng Yến",
+      "email": "sv007@st.thanglong.edu.vn",
+      "phone": "0913000007",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 17,
+      "username": "SV008",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Đinh Công Minh",
+      "email": "sv008@st.thanglong.edu.vn",
+      "phone": "0913000008",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 18,
+      "username": "SV009",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Lý Thu Thảo",
+      "email": "sv009@st.thanglong.edu.vn",
+      "phone": "0913000009",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 19,
+      "username": "SV010",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Ngô Gia Huy",
+      "email": "sv010@st.thanglong.edu.vn",
+      "phone": "0913000010",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 20,
+      "username": "SV011",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Bùi Khánh Linh",
+      "email": "sv011@st.thanglong.edu.vn",
+      "phone": "0913000011",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 21,
+      "username": "SV012",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Đỗ Quang Khải",
+      "email": "sv012@st.thanglong.edu.vn",
+      "phone": "0913000012",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 22,
+      "username": "SV013",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Hoàng Phương Anh",
+      "email": "sv013@st.thanglong.edu.vn",
+      "phone": "0913000013",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 23,
+      "username": "SV014",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Trịnh Xuân Trường",
+      "email": "sv014@st.thanglong.edu.vn",
+      "phone": "0913000014",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 24,
+      "username": "SV015",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Phan Ngọc Ánh",
+      "email": "sv015@st.thanglong.edu.vn",
+      "phone": "0913000015",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 25,
+      "username": "SV016",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Dương Đức Mạnh",
+      "email": "sv016@st.thanglong.edu.vn",
+      "phone": "0913000016",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 26,
+      "username": "SV017",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Tạ Minh Châu",
+      "email": "sv017@st.thanglong.edu.vn",
+      "phone": "0913000017",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 27,
+      "username": "SV018",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "full_name": "Chu Việt Hoàng",
+      "email": "sv018@st.thanglong.edu.vn",
+      "phone": "0913000018",
+      "role": "STUDENT",
+      "enabled": 1,
+      "avatar_url": null
+    },
+    {
+      "id": 28,
+      "username": "admin",
+      "password": "$2a$10$FIlOT1by.FhhfqV8ASHtYec/i5Iponlm48s0xDI.PBndEcZj0Ijl6",
+      "full_name": "Quản trị viên hệ thống",
+      "email": null,
+      "phone": null,
+      "role": "ADMIN",
+      "enabled": 1,
+      "avatar_url": "/uploads/avatars/022e6684-6919-4e3c-b733-a0bd6e8c8bab.png"
+    }
+  ],
+  "lecturers": [
+    {
+      "id": 1,
+      "code": "GV001",
+      "full_name": "TS. Nguyễn Văn An",
+      "title": "Tiến sĩ",
+      "email": "annv@uniportal.edu.vn",
+      "phone": "0901234567",
+      "faculty_id": 1,
+      "user_id": 3
+    },
+    {
+      "id": 2,
+      "code": "GV002",
+      "full_name": "ThS. Trần Thị Bình",
+      "title": "Thạc sĩ",
+      "email": "binhtt@uniportal.edu.vn",
+      "phone": "0907654321",
+      "faculty_id": 1,
+      "user_id": 4
+    },
+    {
+      "id": 3,
+      "code": "GV003",
+      "full_name": "PGS.TS. Lê Hoàng Cường",
+      "title": "Phó Giáo sư",
+      "email": "cuonglh@uniportal.edu.vn",
+      "phone": "0908889999",
+      "faculty_id": 2,
+      "user_id": 5
+    },
+    {
+      "id": 4,
+      "code": "GV004",
+      "full_name": "TS. Phạm Minh Đức",
+      "title": "Tiến sĩ",
+      "email": "ducpm@uniportal.edu.vn",
+      "phone": "0902111222",
+      "faculty_id": 1,
+      "user_id": 8
+    },
+    {
+      "id": 5,
+      "code": "GV005",
+      "full_name": "ThS. Vũ Thị Mai",
+      "title": "Thạc sĩ",
+      "email": "maivt@uniportal.edu.vn",
+      "phone": "0902333444",
+      "faculty_id": 1,
+      "user_id": 9
+    },
+    {
+      "id": 6,
+      "code": "GV006",
+      "full_name": "TS. Hoàng Quốc Việt",
+      "title": "Tiến sĩ",
+      "email": "viethq@uniportal.edu.vn",
+      "phone": "0902555666",
+      "faculty_id": 4,
+      "user_id": 10
+    },
+    {
+      "id": 7,
+      "code": "GV007",
+      "full_name": "ThS. Đặng Ngọc Lan",
+      "title": "Thạc sĩ",
+      "email": "landn@uniportal.edu.vn",
+      "phone": "0902777888",
+      "faculty_id": 3,
+      "user_id": 11
+    },
+    {
+      "id": 8,
+      "code": "GV008",
+      "full_name": "PGS.TS. Bùi Văn Hùng",
+      "title": "Phó Giáo sư",
+      "email": "hungbv@uniportal.edu.vn",
+      "phone": "0902999000",
+      "faculty_id": 2,
+      "user_id": 12
+    }
+  ],
+  "students": [
+    {
+      "id": 1,
+      "code": "A51294",
+      "full_name": "Đỗ Trung Hiếu",
+      "cohort": "K37",
+      "email": "a51294@st.thanglong.edu.vn",
+      "phone": "0982927200",
+      "major_id": 1,
+      "user_id": 2
+    },
+    {
+      "id": 2,
+      "code": "SV002",
+      "full_name": "Lê Minh Tuấn",
+      "cohort": "K37",
+      "email": "sv002@st.thanglong.edu.vn",
+      "phone": "0912345678",
+      "major_id": 1,
+      "user_id": 6
+    },
+    {
+      "id": 3,
+      "code": "SV003",
+      "full_name": "Nguyễn Thu Hà",
+      "cohort": "K37",
+      "email": "sv003@st.thanglong.edu.vn",
+      "phone": "0919876543",
+      "major_id": 2,
+      "user_id": 7
+    },
+    {
+      "id": 4,
+      "code": "SV004",
+      "full_name": "Trần Quốc Bảo",
+      "cohort": "K37",
+      "email": "sv004@st.thanglong.edu.vn",
+      "phone": "0913000004",
+      "major_id": 1,
+      "user_id": 13
+    },
+    {
+      "id": 5,
+      "code": "SV005",
+      "full_name": "Phạm Thị Lan Anh",
+      "cohort": "K37",
+      "email": "sv005@st.thanglong.edu.vn",
+      "phone": "0913000005",
+      "major_id": 2,
+      "user_id": 14
+    },
+    {
+      "id": 6,
+      "code": "SV006",
+      "full_name": "Nguyễn Hải Đăng",
+      "cohort": "K37",
+      "email": "sv006@st.thanglong.edu.vn",
+      "phone": "0913000006",
+      "major_id": 3,
+      "user_id": 15
+    },
+    {
+      "id": 7,
+      "code": "SV007",
+      "full_name": "Vũ Hoàng Yến",
+      "cohort": "K38",
+      "email": "sv007@st.thanglong.edu.vn",
+      "phone": "0913000007",
+      "major_id": 1,
+      "user_id": 16
+    },
+    {
+      "id": 8,
+      "code": "SV008",
+      "full_name": "Đinh Công Minh",
+      "cohort": "K38",
+      "email": "sv008@st.thanglong.edu.vn",
+      "phone": "0913000008",
+      "major_id": 6,
+      "user_id": 17
+    },
+    {
+      "id": 9,
+      "code": "SV009",
+      "full_name": "Lý Thu Thảo",
+      "cohort": "K38",
+      "email": "sv009@st.thanglong.edu.vn",
+      "phone": "0913000009",
+      "major_id": 4,
+      "user_id": 18
+    },
+    {
+      "id": 10,
+      "code": "SV010",
+      "full_name": "Ngô Gia Huy",
+      "cohort": "K38",
+      "email": "sv010@st.thanglong.edu.vn",
+      "phone": "0913000010",
+      "major_id": 1,
+      "user_id": 19
+    },
+    {
+      "id": 11,
+      "code": "SV011",
+      "full_name": "Bùi Khánh Linh",
+      "cohort": "K37",
+      "email": "sv011@st.thanglong.edu.vn",
+      "phone": "0913000011",
+      "major_id": 5,
+      "user_id": 20
+    },
+    {
+      "id": 12,
+      "code": "SV012",
+      "full_name": "Đỗ Quang Khải",
+      "cohort": "K37",
+      "email": "sv012@st.thanglong.edu.vn",
+      "phone": "0913000012",
+      "major_id": 2,
+      "user_id": 21
+    },
+    {
+      "id": 13,
+      "code": "SV013",
+      "full_name": "Hoàng Phương Anh",
+      "cohort": "K38",
+      "email": "sv013@st.thanglong.edu.vn",
+      "phone": "0913000013",
+      "major_id": 7,
+      "user_id": 22
+    },
+    {
+      "id": 14,
+      "code": "SV014",
+      "full_name": "Trịnh Xuân Trường",
+      "cohort": "K36",
+      "email": "sv014@st.thanglong.edu.vn",
+      "phone": "0913000014",
+      "major_id": 1,
+      "user_id": 23
+    },
+    {
+      "id": 15,
+      "code": "SV015",
+      "full_name": "Phan Ngọc Ánh",
+      "cohort": "K36",
+      "email": "sv015@st.thanglong.edu.vn",
+      "phone": "0913000015",
+      "major_id": 6,
+      "user_id": 24
+    },
+    {
+      "id": 16,
+      "code": "SV016",
+      "full_name": "Dương Đức Mạnh",
+      "cohort": "K38",
+      "email": "sv016@st.thanglong.edu.vn",
+      "phone": "0913000016",
+      "major_id": 8,
+      "user_id": 25
+    },
+    {
+      "id": 17,
+      "code": "SV017",
+      "full_name": "Tạ Minh Châu",
+      "cohort": "K37",
+      "email": "sv017@st.thanglong.edu.vn",
+      "phone": "0913000017",
+      "major_id": 3,
+      "user_id": 26
+    },
+    {
+      "id": 18,
+      "code": "SV018",
+      "full_name": "Chu Việt Hoàng",
+      "cohort": "K38",
+      "email": "sv018@st.thanglong.edu.vn",
+      "phone": "0913000018",
+      "major_id": 1,
+      "user_id": 27
+    }
+  ],
+  "subjects": [
+    {
+      "id": 1,
+      "code": "INT1001",
+      "name": "Lập trình hướng đối tượng",
+      "credits": 3,
+      "type": "REQUIRED",
+      "faculty_id": 1,
+      "prerequisite_id": null,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Lập trình hướng đối tượng thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 2,
+      "code": "INT1002",
+      "name": "Cơ sở dữ liệu",
+      "credits": 3,
+      "type": "REQUIRED",
+      "faculty_id": 1,
+      "prerequisite_id": null,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Cơ sở dữ liệu thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 3,
+      "code": "INT1003",
+      "name": "Phát triển ứng dụng Web",
+      "credits": 3,
+      "type": "REQUIRED",
+      "faculty_id": 1,
+      "prerequisite_id": 2,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Phát triển ứng dụng Web thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 4,
+      "code": "INT1004",
+      "name": "Cấu trúc dữ liệu và Giải thuật",
+      "credits": 4,
+      "type": "REQUIRED",
+      "faculty_id": 1,
+      "prerequisite_id": 1,
+      "theory_hours": 40,
+      "practice_hours": 40,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Cấu trúc dữ liệu và Giải thuật thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 5,
+      "code": "INT1005",
+      "name": "Mạng máy tính",
+      "credits": 3,
+      "type": "ELECTIVE",
+      "faculty_id": 1,
+      "prerequisite_id": null,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Mạng máy tính thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 6,
+      "code": "INT1006",
+      "name": "Trí tuệ nhân tạo",
+      "credits": 3,
+      "type": "ELECTIVE",
+      "faculty_id": 1,
+      "prerequisite_id": 4,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Trí tuệ nhân tạo thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 7,
+      "code": "QTK1001",
+      "name": "Nguyên lý Quản trị",
+      "credits": 3,
+      "type": "REQUIRED",
+      "faculty_id": 2,
+      "prerequisite_id": null,
+      "theory_hours": 45,
+      "practice_hours": 0,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Nguyên lý Quản trị thuộc chương trình đào tạo của Khoa Kinh tế & Quản trị."
+    },
+    {
+      "id": 8,
+      "code": "ENG1001",
+      "name": "Tiếng Anh chuyên ngành CNTT",
+      "credits": 2,
+      "type": "REQUIRED",
+      "faculty_id": 3,
+      "prerequisite_id": null,
+      "theory_hours": 30,
+      "practice_hours": 0,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Tiếng Anh chuyên ngành CNTT thuộc chương trình đào tạo của Khoa Ngoại ngữ."
+    },
+    {
+      "id": 9,
+      "code": "INT1007",
+      "name": "Hệ điều hành",
+      "credits": 3,
+      "type": "REQUIRED",
+      "faculty_id": 1,
+      "prerequisite_id": null,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Hệ điều hành thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 10,
+      "code": "INT1008",
+      "name": "Công nghệ Phần mềm",
+      "credits": 3,
+      "type": "REQUIRED",
+      "faculty_id": 1,
+      "prerequisite_id": 1,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Công nghệ Phần mềm thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 11,
+      "code": "INT1009",
+      "name": "An toàn và Bảo mật thông tin",
+      "credits": 3,
+      "type": "ELECTIVE",
+      "faculty_id": 1,
+      "prerequisite_id": 5,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về An toàn và Bảo mật thông tin thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 12,
+      "code": "INT1010",
+      "name": "Học máy (Machine Learning)",
+      "credits": 3,
+      "type": "ELECTIVE",
+      "faculty_id": 1,
+      "prerequisite_id": 6,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Học máy (Machine Learning) thuộc chương trình đào tạo của Khoa Công nghệ Thông tin."
+    },
+    {
+      "id": 13,
+      "code": "QTK1002",
+      "name": "Kinh tế vi mô",
+      "credits": 3,
+      "type": "REQUIRED",
+      "faculty_id": 2,
+      "prerequisite_id": null,
+      "theory_hours": 45,
+      "practice_hours": 0,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Kinh tế vi mô thuộc chương trình đào tạo của Khoa Kinh tế & Quản trị."
+    },
+    {
+      "id": 14,
+      "code": "DTV1001",
+      "name": "Kiến trúc máy tính",
+      "credits": 3,
+      "type": "REQUIRED",
+      "faculty_id": 4,
+      "prerequisite_id": null,
+      "theory_hours": 30,
+      "practice_hours": 30,
+      "weight_ratio": "40% Giữa kỳ - 60% Cuối kỳ",
+      "syllabus": "Trang bị kiến thức nền tảng và kỹ năng thực hành chuyên sâu về Kiến trúc máy tính thuộc chương trình đào tạo của Khoa Điện tử Viễn thông."
+    }
+  ],
+  "course_sections": [
+    {
+      "id": 1,
+      "code": "INT1001-01",
+      "room": "P.302-A2",
+      "day_of_week": 2,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 50,
+      "semester_id": 1,
+      "subject_id": 1,
+      "lecturer_id": 1
+    },
+    {
+      "id": 2,
+      "code": "INT1002-01",
+      "room": "P.405-A2",
+      "day_of_week": 4,
+      "start_period": 4,
+      "end_period": 6,
+      "capacity": 45,
+      "semester_id": 1,
+      "subject_id": 2,
+      "lecturer_id": 2
+    },
+    {
+      "id": 3,
+      "code": "INT1003-01",
+      "room": "P.201-B1",
+      "day_of_week": 6,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 40,
+      "semester_id": 1,
+      "subject_id": 3,
+      "lecturer_id": 1
+    },
+    {
+      "id": 4,
+      "code": "INT1004-01",
+      "room": "P.105-A1",
+      "day_of_week": 3,
+      "start_period": 7,
+      "end_period": 9,
+      "capacity": 50,
+      "semester_id": 1,
+      "subject_id": 4,
+      "lecturer_id": 2
+    },
+    {
+      "id": 5,
+      "code": "INT1005-01",
+      "room": "P.308-A2",
+      "day_of_week": 5,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 45,
+      "semester_id": 1,
+      "subject_id": 5,
+      "lecturer_id": 1
+    },
+    {
+      "id": 6,
+      "code": "QTK1001-01",
+      "room": "P.501-C1",
+      "day_of_week": 7,
+      "start_period": 4,
+      "end_period": 6,
+      "capacity": 60,
+      "semester_id": 1,
+      "subject_id": 7,
+      "lecturer_id": 3
+    },
+    {
+      "id": 7,
+      "code": "INT1001-00",
+      "room": "P.202-A2",
+      "day_of_week": 2,
+      "start_period": 4,
+      "end_period": 6,
+      "capacity": 50,
+      "semester_id": 2,
+      "subject_id": 1,
+      "lecturer_id": 1
+    },
+    {
+      "id": 8,
+      "code": "INT1001-02",
+      "room": "P.304-A2",
+      "day_of_week": 3,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 50,
+      "semester_id": 1,
+      "subject_id": 1,
+      "lecturer_id": 4
+    },
+    {
+      "id": 9,
+      "code": "INT1002-02",
+      "room": "P.406-A2",
+      "day_of_week": 5,
+      "start_period": 4,
+      "end_period": 6,
+      "capacity": 45,
+      "semester_id": 1,
+      "subject_id": 2,
+      "lecturer_id": 5
+    },
+    {
+      "id": 10,
+      "code": "INT1007-01",
+      "room": "P.205-B1",
+      "day_of_week": 2,
+      "start_period": 7,
+      "end_period": 9,
+      "capacity": 50,
+      "semester_id": 1,
+      "subject_id": 9,
+      "lecturer_id": 4
+    },
+    {
+      "id": 11,
+      "code": "INT1008-01",
+      "room": "P.301-A1",
+      "day_of_week": 4,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 45,
+      "semester_id": 1,
+      "subject_id": 10,
+      "lecturer_id": 1
+    },
+    {
+      "id": 12,
+      "code": "INT1009-01",
+      "room": "P.402-B1",
+      "day_of_week": 6,
+      "start_period": 4,
+      "end_period": 6,
+      "capacity": 40,
+      "semester_id": 1,
+      "subject_id": 11,
+      "lecturer_id": 5
+    },
+    {
+      "id": 13,
+      "code": "INT1010-01",
+      "room": "P.502-A2",
+      "day_of_week": 3,
+      "start_period": 4,
+      "end_period": 6,
+      "capacity": 35,
+      "semester_id": 1,
+      "subject_id": 12,
+      "lecturer_id": 4
+    },
+    {
+      "id": 14,
+      "code": "QTK1002-01",
+      "room": "P.102-C1",
+      "day_of_week": 5,
+      "start_period": 7,
+      "end_period": 9,
+      "capacity": 60,
+      "semester_id": 1,
+      "subject_id": 13,
+      "lecturer_id": 8
+    },
+    {
+      "id": 15,
+      "code": "DTV1001-01",
+      "room": "P.203-D1",
+      "day_of_week": 7,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 45,
+      "semester_id": 1,
+      "subject_id": 14,
+      "lecturer_id": 6
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "registered_at": "2026-12-09 11:48:59",
+      "status": "REGISTERED",
+      "midterm": 8.5,
+      "final_score": 9.0,
+      "student_id": 1,
+      "section_id": 1
+    },
+    {
+      "id": 2,
+      "registered_at": "2026-12-09 11:48:59",
+      "status": "CANCELLED",
+      "midterm": null,
+      "final_score": null,
+      "student_id": 1,
+      "section_id": 2
+    },
+    {
+      "id": 3,
+      "registered_at": "2026-12-09 11:48:59",
+      "status": "REGISTERED",
+      "midterm": 8.0,
+      "final_score": 8.5,
+      "student_id": 2,
+      "section_id": 1
+    },
+    {
+      "id": 4,
+      "registered_at": "2026-12-09 11:48:59",
+      "status": "REGISTERED",
+      "midterm": 7.5,
+      "final_score": null,
+      "student_id": 2,
+      "section_id": 3
+    },
+    {
+      "id": 5,
+      "registered_at": "2026-12-09 11:48:59",
+      "status": "REGISTERED",
+      "midterm": 9.0,
+      "final_score": 9.5,
+      "student_id": 3,
+      "section_id": 2
+    },
+    {
+      "id": 6,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 8.0,
+      "final_score": 8.5,
+      "student_id": 4,
+      "section_id": 1
+    },
+    {
+      "id": 7,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 7.5,
+      "final_score": 8.0,
+      "student_id": 4,
+      "section_id": 2
+    },
+    {
+      "id": 8,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 9.0,
+      "final_score": null,
+      "student_id": 5,
+      "section_id": 2
+    },
+    {
+      "id": 9,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 8.5,
+      "final_score": 9.0,
+      "student_id": 6,
+      "section_id": 3
+    },
+    {
+      "id": 10,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 7.0,
+      "final_score": 7.5,
+      "student_id": 7,
+      "section_id": 8
+    },
+    {
+      "id": 11,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": null,
+      "final_score": null,
+      "student_id": 8,
+      "section_id": 12
+    },
+    {
+      "id": 12,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 8.5,
+      "final_score": 8.0,
+      "student_id": 9,
+      "section_id": 14
+    },
+    {
+      "id": 13,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 9.5,
+      "final_score": 9.5,
+      "student_id": 10,
+      "section_id": 11
+    },
+    {
+      "id": 14,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "CANCELLED",
+      "midterm": null,
+      "final_score": null,
+      "student_id": 10,
+      "section_id": 5
+    },
+    {
+      "id": 15,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 7.5,
+      "final_score": 8.0,
+      "student_id": 11,
+      "section_id": 6
+    },
+    {
+      "id": 16,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 8.0,
+      "final_score": null,
+      "student_id": 12,
+      "section_id": 9
+    },
+    {
+      "id": 17,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 8.5,
+      "final_score": 9.0,
+      "student_id": 13,
+      "section_id": 14
+    },
+    {
+      "id": 18,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 7.0,
+      "final_score": 8.0,
+      "student_id": 14,
+      "section_id": 10
+    },
+    {
+      "id": 19,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 9.0,
+      "final_score": 9.0,
+      "student_id": 15,
+      "section_id": 12
+    },
+    {
+      "id": 20,
+      "registered_at": "2026-12-09 11:49:54",
+      "status": "REGISTERED",
+      "midterm": 8.0,
+      "final_score": 8.5,
+      "student_id": 16,
+      "section_id": 15
+    },
+    {
+      "id": 21,
+      "registered_at": "2026-12-09 19:14:21",
+      "status": "REGISTERED",
+      "midterm": null,
+      "final_score": null,
+      "student_id": 1,
+      "section_id": 15
+    },
+    {
+      "id": 22,
+      "registered_at": "2026-12-09 20:14:07",
+      "status": "REGISTERED",
+      "midterm": null,
+      "final_score": null,
+      "student_id": 1,
+      "section_id": 9
+    }
+  ]
+}
