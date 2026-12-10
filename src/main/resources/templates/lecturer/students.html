@@ -523,6 +523,60 @@ body.sidebar-collapsed #sidebar-footer-row form button {
   padding: 0.5rem !important;
 }
 </style>
+
+<style id="master-student-sidebar-theme">
+/* 1. Đồng bộ thẻ thông tin người dùng (Avatar + Tên + Vai trò) đóng khung bo góc giống Sinh viên */
+aside > div:first-child > div:has(img),
+aside .flex.items-center.gap-3:has(img) {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.75rem !important;
+  padding: 0.65rem 0.75rem !important;
+  background-color: #ffffff !important;
+  margin-bottom: 0.75rem !important;
+}
+body.sidebar-collapsed aside > div:first-child > div:has(img),
+body.sidebar-collapsed aside .flex.items-center.gap-3:has(img) {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+
+/* 2. Đồng bộ mục đang chọn (Active) sang nền xanh navy đậm (#001e40) chữ & icon trắng giống Sinh viên */
+aside nav a[class*="bg-secondary-fixed"],
+aside nav a[class*="bg-primary-fixed"],
+aside nav a[class*="text-secondary"],
+aside nav a[class*="text-primary"] {
+  background-color: #001e40 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: 0.75rem !important;
+}
+aside nav a[class*="bg-secondary-fixed"] span,
+aside nav a[class*="bg-primary-fixed"] span,
+aside nav a[class*="text-secondary"] span,
+aside nav a[class*="text-primary"] span {
+  color: #ffffff !important;
+}
+
+/* 3. Đồng bộ hàng chân Sidebar: Đăng xuất đỏ bên trái + nút thu gọn vuông bên phải */
+#sidebar-footer-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 0.5rem !important;
+}
+#sidebar-footer-row form button {
+  color: #dc2626 !important;
+  justify-content: flex-start !important;
+}
+body.sidebar-collapsed #sidebar-footer-row {
+  justify-content: center !important;
+  padding-left: 0 !important;
+}
+</style>
 </head>
 
 <body class="bg-background text-on-background antialiased" th:with="active=${active}">
@@ -531,6 +585,16 @@ body.sidebar-collapsed #sidebar-footer-row form button {
   <aside
     class="fixed docked left-0 top-0 h-screen w-64 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none z-30">
     <div class="flex flex-col justify-between h-full px-4 py-6">
+<!-- UniPortal Brand Header (Đồng bộ từ Student) -->
+<div class="flex items-center gap-3 px-2 mb-4 brand-header-box">
+  <div class="w-10 h-10 rounded-xl bg-[#001e40] text-white flex items-center justify-center shrink-0 shadow-sm">
+    <span class="material-symbols-outlined text-[22px]">school</span>
+  </div>
+  <div class="sidebar-brand-text overflow-hidden">
+    <div class="font-bold text-[#001e40] text-base leading-tight truncate">UniPortal</div>
+    <div class="text-xs text-slate-500 truncate">Hệ thống quản lý</div>
+  </div>
+</div>
       <div class="space-y-6">
         <!-- Brand / Lecturer Header -->
         <div class="flex items-center gap-3 px-2">
