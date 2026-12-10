@@ -598,7 +598,7 @@ public final class AdminEntities {
         }
 
         public List<String> headers() {
-            return List.of("Mã HP", "Tên học phần", "Tín chỉ", "LT / TH", "Loại", "Khoa", "Tiên quyết");
+            return List.of("Mã HP", "Tên học phần", "Tín chỉ", "Loại", "Tiên quyết");
         }
 
         public List<Row> rows(String q, String filter) {
