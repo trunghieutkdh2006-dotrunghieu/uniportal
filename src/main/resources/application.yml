@@ -23,3 +23,8 @@ app:
   admin:
     username: ${APP_ADMIN_USERNAME:admin}
     password: ${APP_ADMIN_PASSWORD:admin123}
+
+server:
+  compression:
+    enabled: true
+    min-response-size: 1024
