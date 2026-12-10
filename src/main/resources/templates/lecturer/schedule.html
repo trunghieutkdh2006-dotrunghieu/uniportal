@@ -511,8 +511,9 @@ html.sidebar-preload-collapsed .main-content-shift {
     </div>
     <!-- User Mini Profile -->
     <div class="flex items-center gap-3 p-3 mb-space-lg rounded-xl bg-surface border border-outline-variant/50">
-      <img th:if="${lecturer != null and lecturer.avatarUrl != null}" th:src="${lecturer.avatarUrl}" class="w-10 h-10 rounded-full object-cover shrink-0">
-      <div th:if="${lecturer == null or lecturer.avatarUrl == null}" class="w-10 h-10 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center shrink-0">GV</div>
+      <img alt="Ảnh đại diện [[${me?.fullName}]]"
+            class="w-10 h-10 rounded-full object-cover ring-2 ring-secondary-fixed"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBchpJOfYEnO1ROsc62Kq5dSltwgjNQjUm63ZAMSPt1cbwRvKaQjd0yNvBx6rFM7UNE2LEpo_UUcN94rlxLaAL9RaYSoFeqKwtvCrI6-2ljk4txeQDIU9W02avLsmzPJA-xG8veI5MxyFr3D3aWT3AGTswlya8crvfFKiMfw6Kt28K7UWyiXCOjzPPblLDt-u83y3KKxnvmVAKduA1SVrtgzpnskXv_ng3c8gxZo8JE"  th:src="${me?.avatarUrl != null ? me.avatarUrl : 'https://lh3.googleusercontent.com/aida-public/AB6AXuBchpJOfYEnO1ROsc62Kq5dSltwgjNQjUm63ZAMSPt1cbwRvKaQjd0yNvBx6rFM7UNE2LEpo_UUcN94rlxLaAL9RaYSoFeqKwtvCrI6-2ljk4txeQDIU9W02avLsmzPJA-xG8veI5MxyFr3D3aWT3AGTswlya8crvfFKiMfw6Kt28K7UWyiXCOjzPPblLDt-u83y3KKxnvmVAKduA1SVrtgzpnskXv_ng3c8gxZo8JE'}" />
       <div class="overflow-hidden">
         <h4 class="text-label-md font-label-md text-on-surface truncate" th:text="${lecturer != null ? lecturer.fullName : 'Giảng viên'}">Giảng viên</h4>
         <p class="text-body-sm text-on-surface-variant truncate" th:text="${lecturer != null ? lecturer.lecturerCode : 'GV001'}">GV001</p>
