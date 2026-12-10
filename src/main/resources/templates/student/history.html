@@ -936,6 +936,37 @@ document.addEventListener("click", function(e) {
 </script>
 
 
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Tìm nút chuông thông báo ở thanh header (chứa icon notifications)
+  const bellBtns = Array.from(document.querySelectorAll('button, a')).filter(el => 
+    el.innerHTML.includes('notifications') || (el.getAttribute('href') && el.getAttribute('href').includes('/notifications'))
+  );
+
+  bellBtns.forEach(btn => {
+    // Tìm chấm đỏ / badge số lượng nằm bên trong hoặc ngay cạnh nút chuông
+    const container = btn.closest('.relative') || btn;
+    const badges = container.querySelectorAll('span.rounded-full, span[class*="bg-red"], span[class*="bg-rose"], .animate-ping');
+    
+    // Lấy chữ số hoặc nội dung danh sách thông báo hiện tại để nhận biết khi nào có thông báo mới hơn
+    const notifPanel = container.querySelector('[class*="dropdown"], [id*="notif"], ul, .divide-y');
+    const currentSig = (notifPanel ? notifPanel.innerText.trim().length : 0) + '_' + btn.innerText.replace(/\D/g, '');
+    const storageKey = 'uniportal_bell_seen_' + window.location.pathname.split('/')[1];
+
+    // Nếu người dùng đã bấm chuông xem rồi và chưa có thông báo mới thì ẩn toàn bộ chấm đỏ
+    if (localStorage.getItem(storageKey) === currentSig) {
+      badges.forEach(b => b.style.display = 'none');
+    }
+
+    // Khi bấm vào nút chuông thì ẩn ngay chấm đỏ và lưu trạng thái đã xem vào trình duyệt
+    btn.addEventListener('click', function() {
+      localStorage.setItem(storageKey, currentSig);
+      badges.forEach(b => b.style.display = 'none');
+    });
+  });
+});
+</script>
 </body></html>');
   win.document.close();
   win.focus();

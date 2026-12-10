@@ -1000,31 +1000,36 @@ function printCleanTable() {
   win.document.write('<h1>' + title + '</h1><p>' + sub + '</p>');
   win.document.write(tableEl.outerHTML);
   win.document.write('
+
+
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  const bellLinks = document.querySelectorAll('a[href*="/notifications"]');
-  bellLinks.forEach(link => {
-    const badge = link.querySelector('span.bg-red-500, span.bg-rose-500, .animate-ping, [class*="bg-red-"]');
-    const countText = link.innerText.replace(/\D/g, '') || 'has_notif';
-    const storageKey = 'uniportal_notif_read_' + window.location.pathname.split('/')[1];
+  // Tìm nút chuông thông báo ở thanh header (chứa icon notifications)
+  const bellBtns = Array.from(document.querySelectorAll('button, a')).filter(el => 
+    el.innerHTML.includes('notifications') || (el.getAttribute('href') && el.getAttribute('href').includes('/notifications'))
+  );
 
-    // Nếu đã bấm xem trước đó và không có thông báo mới hơn thì ẩn chấm đỏ khi chuyển tab
-    if (badge && localStorage.getItem(storageKey) === countText) {
-      badge.style.display = 'none';
+  bellBtns.forEach(btn => {
+    // Tìm chấm đỏ / badge số lượng nằm bên trong hoặc ngay cạnh nút chuông
+    const container = btn.closest('.relative') || btn;
+    const badges = container.querySelectorAll('span.rounded-full, span[class*="bg-red"], span[class*="bg-rose"], .animate-ping');
+    
+    // Lấy chữ số hoặc nội dung danh sách thông báo hiện tại để nhận biết khi nào có thông báo mới hơn
+    const notifPanel = container.querySelector('[class*="dropdown"], [id*="notif"], ul, .divide-y');
+    const currentSig = (notifPanel ? notifPanel.innerText.trim().length : 0) + '_' + btn.innerText.replace(/\D/g, '');
+    const storageKey = 'uniportal_bell_seen_' + window.location.pathname.split('/')[1];
+
+    // Nếu người dùng đã bấm chuông xem rồi và chưa có thông báo mới thì ẩn toàn bộ chấm đỏ
+    if (localStorage.getItem(storageKey) === currentSig) {
+      badges.forEach(b => b.style.display = 'none');
     }
 
-    // Khi bấm vào chuông thì lưu trạng thái đã đọc ngay lập tức
-    link.addEventListener('click', function() {
-      localStorage.setItem(storageKey, countText);
-      if (badge) badge.style.display = 'none';
+    // Khi bấm vào nút chuông thì ẩn ngay chấm đỏ và lưu trạng thái đã xem vào trình duyệt
+    btn.addEventListener('click', function() {
+      localStorage.setItem(storageKey, currentSig);
+      badges.forEach(b => b.style.display = 'none');
     });
   });
-
-  // Nếu đang ở chính trang /notifications thì đánh dấu đã đọc toàn bộ
-  if (window.location.pathname.endsWith('/notifications')) {
-    const storageKey = 'uniportal_notif_read_' + window.location.pathname.split('/')[1];
-    localStorage.setItem(storageKey, 'has_notif');
-  }
 });
 </script>
 </body></html>');
