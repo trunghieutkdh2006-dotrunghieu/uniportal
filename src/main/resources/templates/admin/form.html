@@ -790,7 +790,35 @@ function printCleanTable() {
   win.document.write('</style></head><body>');
   win.document.write('<h1>' + title + '</h1><p>' + sub + '</p>');
   win.document.write(tableEl.outerHTML);
-  win.document.write('</body></html>');
+  win.document.write('
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const bellLinks = document.querySelectorAll('a[href*="/notifications"]');
+  bellLinks.forEach(link => {
+    const badge = link.querySelector('span.bg-red-500, span.bg-rose-500, .animate-ping, [class*="bg-red-"]');
+    const countText = link.innerText.replace(/\D/g, '') || 'has_notif';
+    const storageKey = 'uniportal_notif_read_' + window.location.pathname.split('/')[1];
+
+    // Nếu đã bấm xem trước đó và không có thông báo mới hơn thì ẩn chấm đỏ khi chuyển tab
+    if (badge && localStorage.getItem(storageKey) === countText) {
+      badge.style.display = 'none';
+    }
+
+    // Khi bấm vào chuông thì lưu trạng thái đã đọc ngay lập tức
+    link.addEventListener('click', function() {
+      localStorage.setItem(storageKey, countText);
+      if (badge) badge.style.display = 'none';
+    });
+  });
+
+  // Nếu đang ở chính trang /notifications thì đánh dấu đã đọc toàn bộ
+  if (window.location.pathname.endsWith('/notifications')) {
+    const storageKey = 'uniportal_notif_read_' + window.location.pathname.split('/')[1];
+    localStorage.setItem(storageKey, 'has_notif');
+  }
+});
+</script>
+</body></html>');
   win.document.close();
   win.focus();
   setTimeout(function() { win.print(); win.close(); }, 250);
