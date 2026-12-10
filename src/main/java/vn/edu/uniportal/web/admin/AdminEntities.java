@@ -820,6 +820,14 @@ public final class AdminEntities {
             d.setRelatedTitle("Lớp học phần trong học kỳ");
             d.setRelatedHeaders(List.of("Mã lớp", "Học phần", "Sĩ số", "Lịch học"));
             d.setRelatedBase("/admin/sections");
+            for (CourseSection cs : sections.findAll()) {
+                if (cs.getSemester() != null && cs.getSemester().getId().equals(s.getId())) {
+                    String subjLabel = cs.getSubject() != null ? (cs.getSubject().getCode() + " - " + cs.getSubject().getName()) : "—";
+                    String capLabel = cs.getCapacity() + " SV";
+                    String schedLabel = cs.getDayLabel() + ", " + cs.getPeriodLabel() + (cs.getRoom() != null ? " (" + cs.getRoom() + ")" : "");
+                    d.getRelated().add(new Row(cs.getId(), Arrays.asList(cs.getCode(), subjLabel, capLabel, schedLabel)));
+                }
+            }
             return d;
         }
     }
