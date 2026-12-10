@@ -533,7 +533,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
       <!-- Bottom Action (7th item: Đăng xuất) -->
       <div class="pt-4">
         <form th:action="@{/logout}" method="post" class="m-0"><button type="submit"
-            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-error-container/40 hover:text-error transition-colors duration-150 w-full text-left">
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-error hover:bg-error-container/40 transition-all duration-200 active:scale-98 w-full text-left">
             <span class="material-symbols-outlined text-[20px]">logout</span>
             <span class="font-label-md text-label-md">Đăng xuất</span>
           </button></form>
