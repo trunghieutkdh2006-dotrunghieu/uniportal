@@ -280,89 +280,138 @@ html.sidebar-preload-collapsed .main-content-shift {
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 
-<style id="sidebar-footer-fix">
-aside .border-t, #sidebar-footer-row {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed" th:with="active=${active}">
+<script>
+if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage.getItem("adminSidebarCollapsed") === "true") {
+  document.documentElement.classList.add("sidebar-preload-collapsed");
+  document.body.classList.add("sidebar-collapsed");
 }
-#sidebar-footer-row {
+</script>
+<!-- Left SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 p-space-gutter bg-white border-r border-outline-variant shadow-md fixed top-0 left-0 z-20">
+    <div class="flex items-center gap-space-sm mb-space-xl">
+      <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold shrink-0">
+        <span class="material-symbols-outlined">school</span>
+      </div>
+      <div class="overflow-hidden">
+        <h1 class="text-headline-md font-headline-md font-extrabold text-primary truncate">UniPortal</h1>
+        <p class="text-body-sm text-on-surface-variant truncate">Hệ thống quản lý</p>
+      </div>
+    </div>
+    <!-- User Mini Profile -->
+    <div class="flex items-center gap-3 p-3 mb-space-lg rounded-xl bg-surface border border-outline-variant/50">
+      <div class="w-10 h-10 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center shrink-0">AD</div>
+      <div class="overflow-hidden">
+        <h4 class="text-label-md font-label-md text-on-surface truncate">Quản trị viên</h4>
+        <p class="text-body-sm text-on-surface-variant truncate">ADMIN</p>
+      </div>
+    </div>
+    <!-- Nav Items -->
+    <nav class="flex-1 space-y-1 overflow-y-auto pr-1"> */
+aside nav a,
+body.sidebar-collapsed aside nav a {
+  position: relative !important;
   display: flex !important;
-  flex-direction: row !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  padding-right: 0 !important;
-  margin-right: 0 !important;
+  justify-content: flex-start !important;
+  padding-left: 0.85rem !important;
+  padding-right: 0.85rem !important;
 }
-body.sidebar-collapsed #sidebar-footer-row {
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.75rem !important;
-  padding-left: 0 !important;
-}
-body.sidebar-collapsed #sidebar-footer-row form button span:last-child {
+body.sidebar-collapsed aside nav a span:not(.material-symbols-outlined) {
   display: none !important;
 }
-body.sidebar-collapsed #sidebar-footer-row form button {
-  justify-content: center !important;
-  padding: 0.5rem !important;
-}
-</style>
-
-<style id="master-student-sidebar-theme">
-/* 1. Đồng bộ thẻ thông tin người dùng (Avatar + Tên + Vai trò) đóng khung bo góc giống Sinh viên */
-aside > div:first-child > div:has(img),
-aside .flex.items-center.gap-3:has(img) {
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 0.75rem !important;
-  padding: 0.65rem 0.75rem !important;
-  background-color: #ffffff !important;
-  margin-bottom: 0.75rem !important;
-}
-body.sidebar-collapsed aside > div:first-child > div:has(img),
-body.sidebar-collapsed aside .flex.items-center.gap-3:has(img) {
-  border: none !important;
-  background: transparent !important;
-  padding: 0 !important;
-  justify-content: center !important;
-}
-
-/* 2. Đồng bộ mục đang chọn (Active) sang nền xanh navy đậm (#001e40) chữ & icon trắng giống Sinh viên */
-aside nav a[class*="bg-secondary-fixed"],
-aside nav a[class*="bg-primary-fixed"],
-aside nav a[class*="text-secondary"],
-aside nav a[class*="text-primary"] {
-  background-color: #001e40 !important;
+/* Hiện Tooltip nổi sang bên phải khi di chuột qua icon lúc thu gọn */
+body.sidebar-collapsed aside nav a:hover span:not(.material-symbols-outlined) {
+  display: block !important;
+  position: absolute !important;
+  left: 4.5rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background-color: #0f172a !important;
   color: #ffffff !important;
+  font-size: 0.75rem !important;
   font-weight: 600 !important;
-  border-radius: 0.75rem !important;
+  padding: 0.4rem 0.75rem !important;
+  border-radius: 0.5rem !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2) !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
 }
-aside nav a[class*="bg-secondary-fixed"] span,
-aside nav a[class*="bg-primary-fixed"] span,
-aside nav a[class*="text-secondary"] span,
-aside nav a[class*="text-primary"] span {
-  color: #ffffff !important;
+body.sidebar-collapsed aside nav a:hover::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 4.2rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  border-width: 5px !important;
+  border-style: solid !important;
+  border-color: transparent #0f172a transparent transparent !important;
+  z-index: 99999 !important;
 }
-
-/* 3. Đồng bộ hàng chân Sidebar: Đăng xuất đỏ bên trái + nút thu gọn vuông bên phải */
+/* Căn hàng ngang Đăng xuất và nút Thu gọn/Mở rộng ở đáy */
 #sidebar-footer-row {
   display: flex !important;
-  flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
-  width: 100% !important;
   gap: 0.5rem !important;
 }
-#sidebar-footer-row form button {
-  color: #dc2626 !important;
-  justify-content: flex-start !important;
-}
 body.sidebar-collapsed #sidebar-footer-row {
-  justify-content: center !important;
-  padding-left: 0 !important;
+  justify-content: flex-start !important;
+  padding-left: 0.45rem !important;
+}
+body.sidebar-collapsed #sidebar-footer-row form {
+  display: none !important;
+}
+/* Dịch chuyển phần nội dung bên phải khớp với chiều rộng Sidebar */
+header, .main-content-shift {
+  transition: padding-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), left 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+@media (min-width: 1024px) {
+  body.sidebar-collapsed .main-content-shift {
+    padding-left: 5rem !important;
+  }
+  body.sidebar-collapsed header {
+    left: 5rem !important;
+  }
 }
 </style>
+
+
+
+<style id="sidebar-smooth-expand">
+/* Chống rớt dòng (nháy dọc) trong lúc thanh menu đang trượt mở rộng từ trái sang phải */
+aside nav a span:not(.material-symbols-outlined),
+aside > div > div:first-child > div:first-child > div:not(:first-child),
+aside > div > div:first-child > div:first-child > div:not(:first-child) > *,
+#sidebar-footer-row button span:not(.material-symbols-outlined) {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+aside > div > div:first-child {
+  overflow-x: hidden !important;
+}
+body.sidebar-collapsed aside > div > div:first-child {
+  overflow: visible !important;
+}
+</style>
+
+
+
+<style id="sidebar-no-flicker">
+html.sidebar-preload-collapsed aside,
+html.sidebar-preload-collapsed header,
+html.sidebar-preload-collapsed .md\:pl-64,
+html.sidebar-preload-collapsed .pl-64,
+html.sidebar-preload-collapsed .lg\:pl-64,
+html.sidebar-preload-collapsed .main-content-shift {
+  transition: none !important;
+}
+</style>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
 </head>
 <body class="bg-background text-on-background antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed" th:with="active=${active}">
 <script>
@@ -388,65 +437,68 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
 </div>
 <!-- Navigation Tabs (12 items) -->
 <nav class="flex flex-col gap-1 overflow-y-auto nav-scrollbar pr-1">
-<a th:href="@{/admin}" th:class="${active == 'dashboard'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin}" th:class="${active == 'dashboard'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
-<span class="font-label-md text-label-md leading-snug">Dashboard</span>
+<span class="text-label-md leading-snug">Dashboard</span>
 </a>
-<a th:href="@{/admin/accounts}" th:class="${active == 'accounts'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/accounts}" th:class="${active == 'accounts'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">manage_accounts</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý tài khoản</span>
+<span class="text-label-md leading-snug">Quản lý tài khoản</span>
 </a>
-<a th:href="@{/admin/students}" th:class="${active == 'students'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/students}" th:class="${active == 'students'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">school</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý sinh viên</span>
+<span class="text-label-md leading-snug">Quản lý sinh viên</span>
 </a>
-<a th:href="@{/admin/lecturers}" th:class="${active == 'lecturers'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/lecturers}" th:class="${active == 'lecturers'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">person_search</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý giảng viên</span>
+<span class="text-label-md leading-snug">Quản lý giảng viên</span>
 </a>
-<a th:href="@{/admin/faculties}" th:class="${active == 'faculties'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/faculties}" th:class="${active == 'faculties'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">account_balance</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý khoa</span>
+<span class="text-label-md leading-snug">Quản lý khoa</span>
 </a>
-<a th:href="@{/admin/majors}" th:class="${active == 'majors'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/majors}" th:class="${active == 'majors'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">category</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý ngành</span>
+<span class="text-label-md leading-snug">Quản lý ngành</span>
 </a>
-<a th:href="@{/admin/subjects}" th:class="${active == 'subjects'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/subjects}" th:class="${active == 'subjects'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">menu_book</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý môn học</span>
+<span class="text-label-md leading-snug">Quản lý môn học</span>
 </a>
-<a th:href="@{/admin/semesters}" th:class="${active == 'semesters'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/semesters}" th:class="${active == 'semesters'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">calendar_month</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý học kỳ</span>
+<span class="text-label-md leading-snug">Quản lý học kỳ</span>
 </a>
-<a th:href="@{/admin/sections}" th:class="${active == 'sections'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/sections}" th:class="${active == 'sections'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">class</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý lớp học phần</span>
+<span class="text-label-md leading-snug">Quản lý lớp học phần</span>
 </a>
-<a th:href="@{/admin/enrollments}" th:class="${active == 'enrollments'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/enrollments}" th:class="${active == 'enrollments'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">how_to_reg</span>
-<span class="font-label-md text-label-md leading-snug">Quản lý đăng ký</span>
+<span class="text-label-md leading-snug">Quản lý đăng ký</span>
 </a>
-<a th:href="@{/admin/reports}" th:class="${active == 'reports'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/reports}" th:class="${active == 'reports'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">bar_chart</span>
-<span class="font-label-md text-label-md leading-snug">Thống kê báo cáo</span>
+<span class="text-label-md leading-snug">Thống kê báo cáo</span>
 </a>
-<a th:href="@{/admin/settings}" th:class="${active == 'settings'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<a th:href="@{/admin/settings}" th:class="${active == 'settings'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
 <span class="material-symbols-outlined">settings</span>
-<span class="font-label-md text-label-md leading-snug">Cài đặt hệ thống</span>
+<span class="text-label-md leading-snug">Cài đặt hệ thống</span>
 </a>
 </nav>
-</div>
-<!-- Footer Tab -->
-<div class="pt-4">
-<form th:action="@{/logout}" method="post" class="m-0"><button type="submit" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-error hover:bg-error-container/40 transition-all duration-200 active:scale-98 w-full text-left">
-<span class="material-symbols-outlined">logout</span>
-<span class="font-label-md text-label-md">Đăng xuất</span>
-</button></form>
-</div>
-</div>
-</aside>
+    <!-- Logout -->
+    <div class="pt-3 mt-auto border-t border-outline-variant/30 flex items-center justify-between gap-2 w-full" id="sidebar-footer-row">
+      <form th:action="@{/logout}" method="post" class="m-0 flex-1">
+        <button type="submit" class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200 w-full text-left">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="text-label-md">Đăng xuất</span>
+        </button>
+      </form>
+      <button id="sidebar-toggle-btn" type="button" title="Thu gọn / Mở rộng menu" class="hidden md:flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-low hover:bg-secondary-fixed text-on-surface-variant hover:text-secondary border border-outline-variant/40 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[20px]" id="sidebar-toggle-icon">menu_open</span>
+      </button>
+    </div>
+  </aside>
 <!-- Main Wrapper -->
 <div class="lg:pl-64 main-content-shift flex flex-col min-h-screen">
 <!-- TopNavBar -->
