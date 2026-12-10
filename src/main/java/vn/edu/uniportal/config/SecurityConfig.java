@@ -42,6 +42,7 @@ public class SecurityConfig {
                 .rememberMe(rm -> rm
                         .key("uniportal-remember-me")
                         .tokenValiditySeconds(7 * 24 * 3600));
+        http.exceptionHandling(ex -> ex.accessDeniedHandler((req, res, e) -> res.sendRedirect("/login")));
         return http.build();
     }
 }
