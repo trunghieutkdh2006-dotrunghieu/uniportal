@@ -652,7 +652,7 @@ body.sidebar-collapsed #sidebar-footer-row form button {
           <h1 class="text-headline-md font-headline-md text-primary">Xin chào, <span
               th:text="${lecturer.fullName}">Giảng viên</span></h1>
           <p class="text-body-md text-on-surface-variant"
-            th:text="${semester != null ? 'Học kỳ ' + semester.name + ' - Năm học ' + semester.academicYear : 'Chưa có học kỳ đang hoạt động'}">
+            th:text="${semester != null ? semester.name : 'Chưa có học kỳ đang hoạt động'}">
           </p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">

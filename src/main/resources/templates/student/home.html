@@ -667,7 +667,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
               <p class="text-label-md text-on-primary-container">Xin chào, <span class="text-white font-semibold"
                   th:text="${student.fullName}">Sinh viên</span></p>
               <h2 class="text-headline-md font-headline-md mt-1"
-                th:text="${semester != null ? semester.name + ' - Năm học ' + semester.academicYear : 'Chưa có học kỳ đang mở'}">
+                th:text="${semester != null ? semester.name : 'Chưa có học kỳ đang mở'}">
                 Học kỳ</h2>
               <p class="text-body-md text-on-primary-container mt-2">
                 <span th:if="${open}">Đang trong đợt đăng ký học phần (<span
