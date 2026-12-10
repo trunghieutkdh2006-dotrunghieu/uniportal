@@ -7,6 +7,7 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,15 +23,19 @@ public class JsonDataLoader implements CommandLineRunner {
     @PersistenceContext
     private EntityManager em;
 
+    private final PasswordEncoder passwordEncoder;
+
+    public JsonDataLoader(PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
+    }
+
     @Override
     @Transactional
     public void run(String... args) throws Exception {
         ClassPathResource res = new ClassPathResource("seed-data.json");
         if (!res.exists()) return;
 
-        Long userCount = ((Number) em.createNativeQuery("SELECT COUNT(*) FROM users").getSingleResult()).longValue();
-        // Luôn đồng bộ lại dữ liệu chuẩn từ seed-data.json // Đã nạp dữ liệu rồi thì bỏ qua
-
+        String encoded123456 = passwordEncoder.encode("123456");
         ObjectMapper mapper = new ObjectMapper();
         try (InputStream is = res.getInputStream()) {
             Map<String, List<Map<String, Object>>> data = mapper.readValue(is, new TypeReference<>() {});
@@ -43,6 +48,10 @@ public class JsonDataLoader implements CommandLineRunner {
                 em.createNativeQuery("DELETE FROM " + tbl).executeUpdate();
 
                 for (Map<String, Object> row : rows) {
+                    if ("users".equals(tbl)) {
+                        row.put("password", encoded123456);
+                        row.put("enabled", true);
+                    }
                     List<String> cols = row.keySet().stream().collect(Collectors.toList());
                     String colNames = String.join(", ", cols);
                     String params = cols.stream().map(c -> ":" + c).collect(Collectors.joining(", "));
@@ -59,5 +68,9 @@ public class JsonDataLoader implements CommandLineRunner {
             }
             em.createNativeQuery("SET REFERENTIAL_INTEGRITY TRUE").executeUpdate();
         }
+        // Đảm bảo tài khoản admin luôn tồn tại với mật khẩu 123456
+        em.createNativeQuery("UPDATE users SET password = :pw, enabled = true")
+          .setParameter("pw", encoded123456)
+          .executeUpdate();
     }
 }
