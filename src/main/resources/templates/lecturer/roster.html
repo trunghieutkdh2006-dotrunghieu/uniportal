@@ -631,10 +631,6 @@ html.sidebar-preload-collapsed .main-content-shift {
             <a th:href="@{/gv/classes}" class="text-label-md text-secondary hover:underline">← Quay lại lớp học phần</a>
             <h1 class="text-headline-md font-headline-md text-primary mt-1" th:text="${section.subject.name}">Học phần
             </h1>
-        <button onclick="exportTableToCSV('danh-sach-lop-diem.csv')" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm">
-          <span class="material-symbols-outlined text-base">download</span>
-          <span>Xuất Excel (.csv)</span>
-        </button>
             <p class="text-body-md text-on-surface-variant"
               th:text="${'Lớp ' + section.code + ' · ' + section.dayLabel + ', ' + section.periodLabel + ' · Sĩ số ' + count + '/' + section.capacity}">
             </p>
