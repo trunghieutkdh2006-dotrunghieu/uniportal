@@ -497,23 +497,89 @@ html.sidebar-preload-collapsed .main-content-shift {
 
 <style id="tkb-print-style">
 @media print {
-  aside, header, .no-print, button {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  aside, header, nav, footer, .no-print, button, input, select, form,
+  div:has(> input), div:has(> select), div:has(> button) {
     display: none !important;
+  }
+  html, body {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .lg\:pl-64, .md\:pl-64, .main-content-shift {
     padding-left: 0 !important;
     margin-left: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
   }
   main {
     padding: 0 !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     width: 100% !important;
     max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
-  body {
-    background: #ffffff !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+  main > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+  }
+  main h1, main h2 {
+    text-align: center !important;
+    font-size: 16px !important;
+    margin-bottom: 2px !important;
+  }
+  main p {
+    text-align: center !important;
+    font-size: 11px !important;
+    margin-bottom: 10px !important;
+  }
+  .overflow-x-auto {
+    overflow: visible !important;
+    width: 100% !important;
+  }
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+  }
+  th, td {
+    padding: 3px 4px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    vertical-align: top !important;
+  }
+  th:first-child, td:first-child {
+    width: 34px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+  /* Thu gọn khoảng cách bên trong từng thẻ môn học để tất cả các tiết nằm gọn trong 1 trang A4 */
+  td div {
+    padding: 2px 3px !important;
+    margin-bottom: 2px !important;
+    font-size: 7.5px !important;
   }
 }
 </style>
@@ -652,7 +718,7 @@ html.sidebar-preload-collapsed .main-content-shift {
         <div>
           <h1 class="text-headline-md font-headline-md text-primary">Lịch giảng dạy</h1>
           <p class="text-body-md text-on-surface-variant"
-            th:text="${semester != null ? 'Học kỳ ' + semester.name : 'Chưa có học kỳ đang hoạt động'}"></p>
+            th:text="${semester != null ? semester.name : 'Chưa có học kỳ đang hoạt động'}"></p>
         </div>
         
       <div class="flex flex-wrap items-center justify-between gap-3 bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/30 shadow-sm mb-5">
