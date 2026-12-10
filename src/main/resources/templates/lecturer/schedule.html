@@ -1016,9 +1016,18 @@ document.addEventListener("DOMContentLoaded", function() {
         return;
       }
 
+      var rowEls = [];
       for (var i = 1; i < box.children.length; i++) {
+        var child = box.children[i];
+        if (child.children.length > 1 && child.innerText.split("Tiết").length > 2) {
+          Array.from(child.children).forEach(function(sub) { rowEls.push(sub); });
+        } else {
+          rowEls.push(child);
+        }
+      }
 
-        var rowText = box.children[i].innerText.trim();
+      rowEls.forEach(function(rowEl) {
+        var rowText = rowEl.innerText.trim();
 
         var mTitle = rowText.match(/^([^\(\n]+)\(([^\)]+)\)/);
 
@@ -1047,7 +1056,7 @@ document.addEventListener("DOMContentLoaded", function() {
           });
 
         }
-      }
+      });
     });
   }
 
