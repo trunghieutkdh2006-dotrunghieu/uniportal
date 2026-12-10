@@ -509,23 +509,52 @@ body.sidebar-collapsed #sidebar-footer-row form button {
 
 <style id="tkb-print-style">
 @media print {
-  aside, header, .no-print, button {
+  @page {
+    size: A4 landscape;
+    margin: 5mm;
+  }
+  aside, header, .no-print, button, input, select, form, [class*="shadow-sm"]:has(input) {
     display: none !important;
+  }
+  html, body {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .lg\:pl-64, .md\:pl-64, .main-content-shift {
     padding-left: 0 !important;
     margin-left: 0 !important;
   }
-  main {
+  main, main > div {
     padding: 0 !important;
     margin: 0 !important;
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: none !important;
   }
-  body {
-    background: #ffffff !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+  .overflow-x-auto {
+    overflow: visible !important;
+    width: 100% !important;
+  }
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 8.5px !important;
+    line-height: 1.25 !important;
+  }
+  th, td {
+    padding: 3px 4px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  th:first-child, td:first-child {
+    width: 32px !important;
   }
 }
 </style>
