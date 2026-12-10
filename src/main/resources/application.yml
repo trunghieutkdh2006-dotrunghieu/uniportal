@@ -28,4 +28,4 @@ spring:
 app:
   admin:
     username: ${APP_ADMIN_USERNAME:admin}
-    password: ${APP_ADMIN_PASSWORD:admin123}
+    password: ${APP_ADMIN_PASSWORD:123456}

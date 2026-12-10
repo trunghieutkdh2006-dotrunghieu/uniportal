@@ -29,7 +29,7 @@ public class JsonDataLoader implements CommandLineRunner {
         if (!res.exists()) return;
 
         Long userCount = ((Number) em.createNativeQuery("SELECT COUNT(*) FROM users").getSingleResult()).longValue();
-        if (userCount > 1) return; // Đã nạp dữ liệu rồi thì bỏ qua
+        // Luôn đồng bộ lại dữ liệu chuẩn từ seed-data.json // Đã nạp dữ liệu rồi thì bỏ qua
 
         ObjectMapper mapper = new ObjectMapper();
         try (InputStream is = res.getInputStream()) {

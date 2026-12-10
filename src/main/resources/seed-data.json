@@ -281,7 +281,7 @@
     {
       "id": 2,
       "username": "A51294",
-      "password": "$2a$10$3uMwFNadm.jSdnjSR8N8t.WWzldzUME061uNVX9koFzLsYAvq9w8m",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
       "full_name": "Đỗ Trung Hiếu",
       "email": "a51294@st.thanglong.edu.vn",
       "phone": "0982927200",
@@ -567,7 +567,7 @@
     {
       "id": 28,
       "username": "admin",
-      "password": "$2a$10$FIlOT1by.FhhfqV8ASHtYec/i5Iponlm48s0xDI.PBndEcZj0Ijl6",
+      "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
       "full_name": "Quản trị viên hệ thống",
       "email": null,
       "phone": null,
