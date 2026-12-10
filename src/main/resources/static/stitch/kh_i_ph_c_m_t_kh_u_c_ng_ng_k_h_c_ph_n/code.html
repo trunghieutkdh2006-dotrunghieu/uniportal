@@ -1,0 +1,197 @@
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error": "#ba1a1a",
+          "on-error-container": "#93000a",
+          "secondary-fixed": "#dbe1ff",
+          "on-primary-container": "#808dc2",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#272929",
+          "primary-fixed": "#dce1ff",
+          "on-tertiary-container": "#8f9090",
+          "primary-fixed-dim": "#b7c4fd",
+          "secondary": "#0051d5",
+          "surface": "#f7f9fb",
+          "surface-dim": "#d8dadc",
+          "primary-container": "#172554",
+          "secondary-fixed-dim": "#b4c5ff",
+          "inverse-on-surface": "#eff1f3",
+          "on-secondary-fixed": "#00174b",
+          "background": "#f7f9fb",
+          "tertiary": "#121515",
+          "on-tertiary-fixed": "#1a1c1c",
+          "surface-variant": "#e0e3e5",
+          "on-primary-fixed-variant": "#374475",
+          "surface-container-high": "#e6e8ea",
+          "primary": "#000f3f",
+          "outline": "#767680",
+          "surface-container-low": "#f2f4f6",
+          "on-tertiary-fixed-variant": "#454747",
+          "on-secondary": "#ffffff",
+          "on-primary-fixed": "#071747",
+          "on-background": "#191c1e",
+          "on-surface-variant": "#45464f",
+          "surface-container": "#eceef0",
+          "on-primary": "#ffffff",
+          "inverse-surface": "#2d3133",
+          "tertiary-fixed": "#e2e2e2",
+          "on-surface": "#191c1e",
+          "tertiary-fixed-dim": "#c6c6c7",
+          "surface-tint": "#4f5c8e",
+          "error-container": "#ffdad6",
+          "on-secondary-fixed-variant": "#003ea8",
+          "on-error": "#ffffff",
+          "surface-container-lowest": "#ffffff",
+          "inverse-primary": "#b7c4fd",
+          "secondary-container": "#316bf3",
+          "surface-bright": "#f7f9fb",
+          "surface-container-highest": "#e0e3e5",
+          "outline-variant": "#c6c5d0",
+          "on-secondary-container": "#fefcff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "margin": "2rem",
+          "space-lg": "1.5rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "headline-lg": ["Inter"],
+          "body-sm": ["Inter"],
+          "label-md": ["Inter"],
+          "body-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "label-sm": ["Inter"],
+          "headline-md": ["Inter"],
+          "headline-sm": ["Inter"],
+          "headline-lg-mobile": ["Inter"],
+          "title-md": ["Inter"]
+        },
+        "fontSize": {
+          "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+          "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+          "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+</head><body class="bg-background text-on-background font-body-md min-h-screen flex flex-col justify-between selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation / Header Anchor -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant/30 py-4 px-gutter shadow-sm">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">shield_locked</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-primary-container leading-tight">Cổng Đăng Ký Học Phần</h1>
+<p class="font-body-sm text-on-surface-variant">Trường Đại học Quốc gia - Hệ thống Quản lý Đào tạo</p>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="help">help</span>
+<span>Hỗ trợ kỹ thuật: (028) 3835 6800</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center px-4 py-12">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant/20 p-8 space-y-6 relative overflow-hidden">
+<!-- Decorative Header Accent -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-secondary-container"></div>
+<!-- Title & Instructions -->
+<div class="space-y-2 text-center">
+<h2 class="font-headline-md text-primary-container">KHÔI PHỤC MẬT KHẨU</h2>
+<p class="font-body-md text-on-surface-variant">Nhập mã sinh viên hoặc email đã đăng ký để nhận liên kết khôi phục mật khẩu.</p>
+</div>
+<!-- Recovery Form -->
+<form class="space-y-4" onsubmit="event.preventDefault(); showSuccessState();">
+<div class="space-y-1">
+<label class="block font-label-md text-on-surface" for="recovery-input">Mã sinh viên hoặc Email</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-outline">
+<span class="material-symbols-outlined text-xl" data-icon="person">person</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface rounded-lg border border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 text-on-surface font-body-md transition-all outline-none" id="recovery-input" placeholder="Nhập mã sinh viên hoặc email..." required="" type="text" value="SV2023001"/>
+</div>
+<!-- Validation Helper / Example state -->
+<p class="font-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="info">info</span>
+            Ví dụ: SV2023001 hoặc student@university.edu.vn
+          </p>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full py-3 px-4 bg-secondary-container hover:bg-secondary text-on-secondary-container font-label-md rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer" type="submit">
+<span class="material-symbols-outlined text-lg" data-icon="send">send</span>
+<span>Gửi liên kết khôi phục</span>
+</button>
+</form>
+<!-- Success Notification Hidden by Default -->
+<div class="hidden p-4 bg-primary-fixed/30 border border-primary-fixed-dim rounded-lg text-on-primary-fixed space-y-1" id="success-alert">
+<div class="flex items-center gap-2 font-title-md text-primary-container">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span>Đã gửi yêu cầu thành công!</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Vui lòng kiểm tra hộp thư email của bạn để thực hiện các bước tiếp theo.</p>
+</div>
+<!-- Secondary Action / Back Link -->
+<div class="pt-2 text-center border-t border-outline-variant/20">
+<a class="inline-flex items-center gap-2 font-label-md text-secondary hover:text-primary-container transition-colors" href="index.html">
+<span class="material-symbols-outlined text-lg" data-icon="arrow_back">arrow_back</span>
+<span>Quay lại trang đăng nhập</span>
+</a>
+</div>
+<!-- Support Contact Info -->
+<div class="bg-surface p-4 rounded-lg text-center space-y-1 border border-outline-variant/10">
+<p class="font-label-sm text-on-surface-variant">Cần hỗ trợ?</p>
+<p class="font-body-sm text-primary-container font-semibold">Liên hệ Phòng Đào Tạo hoặc gọi (028) 3835 6800</p>
+</div>
+</div>
+</main>
+<!-- System Footer -->
+<footer class="w-full bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-inverse-surface py-4 px-gutter">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center w-full gap-4 text-center md:text-left">
+<div class="text-body-md font-body-md font-bold text-on-surface dark:text-inverse-on-surface">
+        © 2024 University Registration System. All rights reserved.
+      </div>
+<div class="flex flex-wrap justify-center gap-6 text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">
+<a class="hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Help Desk</a>
+<a class="hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Contact</a>
+</div>
+</div>
+</footer>
+<script>
+    function showSuccessState() {
+      const alertBox = document.getElementById('success-alert');
+      alertBox.classList.remove('hidden');
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body></html>

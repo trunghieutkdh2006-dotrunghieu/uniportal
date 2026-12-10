@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chỉnh sửa thông tin môn học - Cổng Quản Trị Đào Tạo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#316bf3",
+            "primary-container": "#172554",
+            "background": "#f7f9fb",
+            "surface-container": "#eceef0",
+            "on-background": "#191c1e",
+            "on-secondary-container": "#fefcff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "error-container": "#ffdad6",
+            "surface": "#f7f9fb",
+            "on-tertiary-fixed": "#1a1c1c",
+            "surface-container-high": "#e6e8ea",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#45464f",
+            "on-secondary-fixed-variant": "#003ea8",
+            "surface-container-low": "#f2f4f6",
+            "primary-fixed-dim": "#b7c4fd",
+            "on-tertiary-fixed-variant": "#454747",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#8f9090",
+            "outline-variant": "#c6c5d0",
+            "on-primary-container": "#808dc2",
+            "on-surface": "#191c1e",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#e2e2e2",
+            "outline": "#767680",
+            "surface-dim": "#d8dadc",
+            "surface-variant": "#e0e3e5",
+            "secondary-fixed": "#dbe1ff",
+            "surface-bright": "#f7f9fb",
+            "primary-fixed": "#dce1ff",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "on-secondary-fixed": "#00174b",
+            "on-primary-fixed": "#071747",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#eff1f3",
+            "tertiary-container": "#272929",
+            "tertiary": "#121515",
+            "secondary": "#0051d5",
+            "primary": "#000f3f",
+            "inverse-primary": "#b7c4fd",
+            "surface-tint": "#4f5c8e",
+            "on-primary-fixed-variant": "#374475"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none z-30 hidden lg:block">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div class="flex flex-col gap-6 overflow-y-auto pr-1">
+<!-- Brand & Admin Profile Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Quản trị viên Hệ thống" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="A professional portrait avatar of a higher education academic administrator in smart business attire, set against a clean, bright light-mode office background with soft white lighting and subtle navy blue accents, modern corporate SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ4l_XQ32-I4GKOIN_rH9yjYeDeIZ2eTojCI-5ZPSxBzSvX-eALhQ2BBrkbtHg17z3Ic7rLLyKEi3XqEKBj6sLipqtyTFE6cfnQUoR6es_7tCCMK-5KH9rdkyL4N2pGKyoRcCmTH7rHmL9vitrVGU9bMVm6-Iaan_GrcnzI5cCZIlxMU9m1gqPvOkPs2tBYmsE-VqGJ0Wl4qD4xbNU1pnvaFa2ltCWOZpd3erzwGd0"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary truncate font-bold tracking-tight">Cổng Quản Trị Đào Tạo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Quản trị viên Hệ thống</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Điều hướng chính" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span class="truncate">Quản lý tài khoản</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="truncate">Quản lý sinh viên</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">person_search</span>
+<span class="truncate">Quản lý giảng viên</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span class="truncate">Quản lý khoa</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">category</span>
+<span class="truncate">Quản lý ngành</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="truncate">Quản lý môn học</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="truncate">Quản lý học kỳ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">class</span>
+<span class="truncate">Quản lý lớp học phần</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span class="truncate">Quản lý đăng ký</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="truncate">Thống kê báo cáo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="truncate">Cài đặt hệ thống</span>
+</a>
+</nav>
+</div>
+<!-- Footer Logout -->
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-error transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Đăng xuất</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 lg:pl-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none z-20 h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto">
+<!-- Left: Search Bar & Mobile Brand -->
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight lg:hidden">Cổng Quản Trị Đào Tạo</span>
+<div class="relative w-full hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface placeholder-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Tìm kiếm môn học, mã học phần, giảng viên..." type="text"/>
+</div>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-4">
+<button aria-label="Thông báo" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<img alt="Quản trị viên Hệ thống" class="w-9 h-9 rounded-full object-cover ring-1 ring-outline-variant" data-alt="A clean, modern portrait of a university academic administrator in formal attire, soft daylighting, high-key white and pale slate background with deep navy blue corporate accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBY2LOQ14IHQX4Ywdn0w_VKviFgNsUYF0QKed0-nHyN_tRj8uO4VqHdoATai7BLBtEXOJXdwWdLrvdjHqFmCaPcWWqxKzXvKbpWsXbagkqiI4R9qxFVMWBC3CBdyZsKKaS0760PK_umQRb9fEIC-Dmy_Ax_UqSxUdl1twrZqbQDTilnHKo7d3ZHaJs32dLcito5JdcFcr6nA-9Tg0jgE9JCVwlSlWzIQLihtFG7OWx"/>
+<div class="hidden md:flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Quản trị viên Hệ thống</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Phòng Đào tạo</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 px-8 py-8 max-w-7xl w-full mx-auto">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant mb-4 flex-wrap">
+<a class="hover:text-secondary transition-colors" href="#">Trang chủ</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-secondary transition-colors" href="#">Quản lý môn học</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-secondary transition-colors" href="#">Chi tiết môn học (INT2204)</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-medium">Chỉnh sửa thông tin</span>
+</nav>
+<!-- Page Header -->
+<div class="mb-6">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">CHỈNH SỬA THÔNG TIN MÔN HỌC</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Cập nhật thông tin chung, cấu trúc tín chỉ và điều kiện học tập của môn học.
+          </p>
+</div>
+<!-- Summary Card -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-outline-variant/40">
+<div class="flex items-start sm:items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2.5 flex-wrap">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">INT2204</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Cấu trúc dữ liệu và Giải thuật</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-medium inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Đang giảng dạy
+                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Data Structures and Algorithms • Khoa Công nghệ thông tin • 4 tín chỉ
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm shrink-0 md:text-right">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Cập nhật lần cuối: 14/05/2024 - 09:30</span>
+</div>
+</section>
+<!-- Pre-filled Form -->
+<form class="flex flex-col gap-8" id="edit-course-form" onsubmit="return false;">
+<!-- Section 1: Thông tin chung của môn học -->
+<section class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm border border-outline-variant/40">
+<div class="flex items-center gap-3 pb-4 mb-6 border-b border-outline-variant/40">
+<span class="material-symbols-outlined text-secondary text-[22px]">info</span>
+<h3 class="font-title-md text-title-md text-primary">1. Thông tin chung của môn học</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Mã môn học * (disabled) -->
+<div class="md:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="course-code">
+                  Mã môn học <span class="text-error">*</span>
+</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/60 font-body-md text-body-md cursor-not-allowed" disabled="" id="course-code" type="text" value="INT2204"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+                  Mã môn học theo danh mục đào tạo không thể thay đổi.
+                </span>
+</div>
+<!-- Tên môn học * -->
+<div class="md:col-span-8 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="course-name">
+                  Tên môn học <span class="text-error">*</span>
+</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="course-name" required="" type="text" value="Cấu trúc dữ liệu và Giải thuật"/>
+</div>
+<!-- Tên tiếng Anh -->
+<div class="md:col-span-6 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="course-name-en">
+                  Tên tiếng Anh
+                </label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="course-name-en" type="text" value="Data Structures and Algorithms"/>
+</div>
+<!-- Khoa phụ trách * -->
+<div class="md:col-span-6 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="faculty">
+                  Khoa phụ trách <span class="text-error">*</span>
+</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="faculty" required="">
+<option selected="" value="cntt">Khoa Công nghệ thông tin</option>
+<option value="dtvt">Khoa Điện tử - Viễn thông</option>
+<option value="kt">Khoa Kinh tế</option>
+<option value="nn">Khoa Ngoại ngữ</option>
+</select>
+</div>
+<!-- Loại môn học * -->
+<div class="md:col-span-6 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="course-type">
+                  Loại môn học <span class="text-error">*</span>
+</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="course-type" required="">
+<option selected="" value="mandatory">Bắt buộc</option>
+<option value="elective">Tự chọn</option>
+<option value="general">Đại cương</option>
+</select>
+</div>
+<!-- Trạng thái * -->
+<div class="md:col-span-6 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="course-status">
+                  Trạng thái <span class="text-error">*</span>
+</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="course-status" required="">
+<option selected="" value="active">Đang giảng dạy</option>
+<option value="paused">Tạm ngưng</option>
+<option value="archived">Ngừng đào tạo</option>
+</select>
+</div>
+<!-- Mô tả / Tóm tắt nội dung môn học -->
+<div class="md:col-span-12 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="course-description">
+                  Mô tả / Tóm tắt nội dung môn học
+                </label>
+<textarea class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="course-description" rows="3">Trang bị cho sinh viên kiến thức nền tảng về các cấu trúc dữ liệu cơ bản (danh sách, ngăn xếp, hàng đợi, cây, đồ thị) và các thuật toán sắp xếp, tìm kiếm, đệ quy.</textarea>
+</div>
+</div>
+</section>
+<!-- Section 2: Cấu trúc tín chỉ & Điều kiện học tập -->
+<section class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm border border-outline-variant/40">
+<div class="flex items-center gap-3 pb-4 mb-6 border-b border-outline-variant/40">
+<span class="material-symbols-outlined text-secondary text-[22px]">tune</span>
+<h3 class="font-title-md text-title-md text-primary">2. Cấu trúc tín chỉ &amp; Điều kiện học tập</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Tổng số tín chỉ * -->
+<div class="md:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="total-credits">
+                  Tổng số tín chỉ <span class="text-error">*</span>
+</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="total-credits" max="15" min="1" required="" type="number" value="4"/>
+</div>
+<!-- Số tiết lý thuyết * -->
+<div class="md:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="theory-hours">
+                  Số tiết lý thuyết <span class="text-error">*</span>
+</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="theory-hours" min="0" required="" type="number" value="45"/>
+</div>
+<!-- Số tiết thực hành / thảo luận -->
+<div class="md:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="practice-hours">
+                  Số tiết thực hành / thảo luận
+                </label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="practice-hours" min="0" type="number" value="30"/>
+</div>
+<!-- Môn học tiên quyết -->
+<div class="md:col-span-12 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="prerequisite">
+                  Môn học tiên quyết
+                </label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="prerequisite">
+<option selected="" value="INT1001">INT1001 - Nhập môn lập trình</option>
+<option value="INT1002">INT1002 - Toán rời rạc</option>
+<option value="none">Không yêu cầu môn tiên quyết</option>
+</select>
+</div>
+<!-- Ghi chú học vụ -->
+<div class="md:col-span-12 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="academic-notes">
+                  Ghi chú học vụ
+                </label>
+<textarea class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" id="academic-notes" rows="3">Sinh viên cần hoàn thành học phần Nhập môn lập trình trước khi đăng ký môn học này. Yêu cầu thực hành trên phòng máy.</textarea>
+</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-3 pt-2 pb-6">
+<button class="px-5 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-surface-container-low transition-all duration-200 active:scale-98" type="button">
+              Hủy bỏ
+            </button>
+<button class="px-6 py-2.5 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-primary-container transition-all duration-200 active:scale-98 inline-flex items-center gap-2 shadow-sm" id="save-btn" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Lưu thay đổi</span>
+</button>
+</div>
+</form>
+</main>
+</div>
+</div>
+<script>
+    document.getElementById('save-btn').addEventListener('click', function () {
+      const btn = this;
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Đã lưu thay đổi</span>';
+      btn.classList.remove('bg-secondary');
+      btn.classList.add('bg-primary-container');
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('bg-primary-container');
+        btn.classList.add('bg-secondary');
+      }, 2000);
+    });
+  </script>
+</body></html>

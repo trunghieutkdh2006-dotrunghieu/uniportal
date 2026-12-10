@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Đăng Ký Học Phần Trực Tuyến - Đại học Quốc gia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#000f3f",
+            "primary-container": "#172554",
+            "on-primary-container": "#808dc2",
+            secondary: "#0051d5",
+            background: "#f7f9fb",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#45464f",
+            "outline": "#767680",
+            "outline-variant": "#c6c5d0",
+            "primary-fixed": "#dce1ff",
+            "secondary-fixed": "#dbe1ff",
+            "surface-variant": "#e0e3e5",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a"
+          },
+          fontFamily: {
+            inter: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style id="auth-responsive-fix">
+html, body {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow-y: auto !important;
+}
+@media (max-width: 1023px) {
+  .auth-left-panel, body > div > div:first-child:has(.material-symbols-outlined) {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+}
+</style>
+</head>
+
+<body class="bg-background text-on-surface">
+
+  <div class="w-full min-h-screen flex flex-col md:flex-row">
+
+    <!-- LEFT SIDE: HERO / BRAND -->
+    <section
+      class="hero-panel relative flex flex-col justify-between overflow-hidden text-white p-10 lg:p-16 md:w-1/2 lg:w-[58%]"
+      style="background-color:#172554;">
+
+      <!-- Brand -->
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center border border-white/10">
+          <span class="material-symbols-outlined text-white text-2xl"
+            style="font-variation-settings:'FILL' 1;">school</span>
+        </div>
+
+        <div>
+          <span class="font-bold tracking-tight block text-lg">
+            Đại học Quốc gia
+          </span>
+          <span class="text-xs text-blue-200">
+            Hệ thống Đào tạo &amp; Quản lý Trực tuyến
+          </span>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="relative z-10 my-12 max-w-xl">
+
+        <div class="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full mb-6 border border-white/10">
+          <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+          <span class="text-xs font-medium text-blue-100"
+            th:text="${activeSemester != null ? activeSemester.name : 'Cổng Đào tạo Trực tuyến'}">
+          </span>
+
+        </div>
+
+        <h1 class="text-3xl lg:text-4xl font-bold leading-tight mb-6">
+          Cổng Đăng Ký Học Phần Trực Tuyến
+        </h1>
+
+        <p class="text-blue-100 leading-relaxed text-base lg:text-lg">
+          Chào mừng sinh viên bước vào học kỳ mới với hệ thống
+          quản lý học tập thông minh và hiện đại.
+        </p>
+
+        <!-- Features -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10">
+
+          <div class="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center gap-3">
+            <div class="p-2 rounded-lg bg-white/10 text-blue-200">
+              <span class="material-symbols-outlined">bolt</span>
+            </div>
+
+            <div>
+              <div class="font-semibold text-sm">Đăng ký nhanh</div>
+              <div class="text-xs text-blue-200 mt-1">
+                Tối ưu hóa tốc độ tải
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center gap-3">
+            <div class="p-2 rounded-lg bg-white/10 text-blue-200">
+              <span class="material-symbols-outlined">verified</span>
+            </div>
+
+            <div>
+              <div class="font-semibold text-sm">Xác thực tức thì</div>
+              <div class="text-xs text-blue-200 mt-1">
+                Đảm bảo chính xác 100%
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer left -->
+      <div
+        class="relative z-10 text-xs text-blue-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-white/10 pt-6">
+        <span>Hệ thống hỗ trợ kỹ thuật 24/7</span>
+        <span class="hover:text-white cursor-pointer transition-colors">
+          Trung tâm CNTT
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE: LOGIN -->
+    <section class="login-panel flex items-center justify-center p-6 md:p-10 lg:p-12 md:w-1/2 lg:w-[42%]"
+      style="background-color:#f7f9fb;">
+
+      <div class="w-full max-w-md bg-white p-7 md:p-9 rounded-2xl shadow-sm border border-gray-200">
+
+        <!-- Card header -->
+        <div class="text-center mb-8">
+
+          <div class="inline-flex p-3 rounded-xl mb-4" style="background-color:#dce1ff;color:#000f3f;">
+            <span class="material-symbols-outlined text-3xl">
+              fingerprint
+            </span>
+          </div>
+
+          <h2 class="text-2xl font-bold text-gray-900">
+            Đăng nhập hệ thống
+          </h2>
+
+          <p class="text-sm text-gray-500 mt-2">
+            Vui lòng nhập thông tin tài khoản của bạn
+          </p>
+
+        </div>
+
+
+        <!-- Error message -->
+        <div th:if="${param.error}" class="mb-5 p-4 rounded-lg text-sm" style="background-color:#ffdad6;color:#93000a;">
+          Tên đăng nhập hoặc mật khẩu không đúng.
+        </div>
+
+        <!-- Logout message -->
+        <div th:if="${param.logout}" class="mb-5 p-4 rounded-lg text-sm bg-blue-50 text-blue-800">
+          Bạn đã đăng xuất khỏi hệ thống.
+        </div>
+
+        <!-- Registered message -->
+        <div th:if="${param.registered}" class="mb-5 p-4 rounded-lg text-sm bg-blue-50 text-blue-800">
+          Kích hoạt tài khoản thành công. Vui lòng đăng nhập.
+        </div>
+
+
+        <!-- Login form -->
+        <form method="post" th:action="@{/login}" class="space-y-5">
+
+          <!-- Username -->
+          <div>
+            <label for="username" class="block text-sm font-semibold text-gray-800 mb-2">
+              Mã sinh viên / Tên đăng nhập
+            </label>
+
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400">
+                <span class="material-symbols-outlined text-xl">
+                  badge
+                </span>
+              </span>
+
+              <input id="username" name="username" type="text" required autocomplete="username"
+                placeholder="Nhập mã sinh viên hoặc admin..."
+                class="login-input w-full pl-11 pr-4 py-3 bg-white border border-gray-300 rounded-lg text-sm text-gray-900 placeholder:text-gray-400" />
+            </div>
+          </div>
+
+
+          <!-- Password -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="password-input" class="block text-sm font-semibold text-gray-800">
+                Mật khẩu
+              </label>
+            </div>
+
+            <div class="relative">
+
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400">
+                <span class="material-symbols-outlined text-xl">
+                  lock
+                </span>
+              </span>
+
+              <input id="password-input" name="password" type="password" required autocomplete="current-password"
+                placeholder="Nhập mật khẩu của bạn..."
+                class="login-input w-full pl-11 pr-12 py-3 bg-white border border-gray-300 rounded-lg text-sm text-gray-900 placeholder:text-gray-400" />
+
+              <button type="button" onclick="togglePassword()"
+                class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-700"
+                aria-label="Hiện hoặc ẩn mật khẩu">
+
+                <span id="toggle-icon" class="material-symbols-outlined text-xl">
+                  visibility
+                </span>
+
+              </button>
+
+            </div>
+          </div>
+
+
+          <!-- Forgot password -->
+          <div class="flex justify-end">
+            <a th:href="@{/forgot-password}" href="/forgot-password" class="text-sm font-medium hover:underline"
+              style="color:#0051d5;">
+              Quên mật khẩu?
+            </a>
+          </div>
+
+
+          <!-- Submit -->
+          <button type="submit"
+            class="login-button w-full flex items-center justify-center gap-2 py-3.5 rounded-lg text-white font-semibold text-sm shadow-sm"
+            style="background-color:#000f3f;">
+
+            <span>Đăng nhập</span>
+
+            <span class="material-symbols-outlined text-lg">
+              arrow_forward
+            </span>
+
+          </button>
+
+        </form>
+
+
+        <!-- Register -->
+        <div class="text-center mt-7 pt-6 border-t border-gray-100">
+
+          <p class="text-sm text-gray-500">
+            Chưa có tài khoản sinh viên?
+
+            <a th:href="@{/register}" href="/register" class="font-semibold hover:underline" style="color:#0051d5;">
+              Đăng ký ngay
+            </a>
+          </p>
+
+        </div>
+
+
+        <!-- Copyright -->
+        <div class="text-center mt-8 space-y-3">
+
+          <p class="text-xs text-gray-400">
+            © 2024 Đại học Quốc gia. Bảo lưu mọi quyền.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-4 text-xs text-gray-400">
+            <a href="#" class="hover:text-gray-700">Privacy Policy</a>
+            <a href="#" class="hover:text-gray-700">Terms of Service</a>
+            <a href="#" class="hover:text-gray-700">Help Desk</a>
+            <a href="#" class="hover:text-gray-700">Contact</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    // Ẩn / hiện mật khẩu
+    function togglePassword() {
+
+      const passwordInput = document.getElementById('password-input');
+      const toggleIcon = document.getElementById('toggle-icon');
+
+      if (passwordInput.type === 'password') {
+
+        passwordInput.type = 'text';
+        toggleIcon.textContent = 'visibility_off';
+
+      } else {
+
+        passwordInput.type = 'password';
+        toggleIcon.textContent = 'visibility';
+
+      }
+
+    }
+
+    // Loại bỏ tham số logout trên thanh địa chỉ
+    // Giữ nguyên giao diện và thông báo do Thymeleaf xử lý.
+    if (window.location.search.includes('logout')) {
+
+      window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+      );
+
+    }
+
+  </script>
+
+</body>
+
+</html>

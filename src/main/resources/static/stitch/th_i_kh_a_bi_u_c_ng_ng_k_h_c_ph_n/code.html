@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cổng thông tin sinh viên - Thời khóa biểu</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "error-container": "#ffdad6",
+              "surface-container": "#eceef0",
+              "tertiary-fixed": "#e2e2e2",
+              "on-secondary-fixed-variant": "#003ea8",
+              "on-primary-container": "#808dc2",
+              "surface-container-low": "#f2f4f6",
+              "outline-variant": "#c6c5d0",
+              "on-primary": "#ffffff",
+              "surface": "#f7f9fb",
+              "on-secondary-container": "#fefcff",
+              "inverse-surface": "#2d3133",
+              "on-tertiary-container": "#8f9090",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#121515",
+              "inverse-on-surface": "#eff1f3",
+              "primary-container": "#172554",
+              "surface-variant": "#e0e3e5",
+              "on-error-container": "#93000a",
+              "on-primary-fixed-variant": "#374475",
+              "tertiary-fixed-dim": "#c6c6c7",
+              "surface-container-high": "#e6e8ea",
+              "secondary-container": "#316bf3",
+              "surface-bright": "#f7f9fb",
+              "surface-dim": "#d8dadc",
+              "secondary": "#0051d5",
+              "tertiary-container": "#272929",
+              "primary-fixed": "#dce1ff",
+              "background": "#f7f9fb",
+              "primary": "#000f3f",
+              "on-surface-variant": "#45464f",
+              "secondary-fixed-dim": "#b4c5ff",
+              "primary-fixed-dim": "#b7c4fd",
+              "surface-container-highest": "#e0e3e5",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed-variant": "#454747",
+              "on-background": "#191c1e",
+              "outline": "#767680",
+              "on-surface": "#191c1e",
+              "on-secondary-fixed": "#00174b",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed": "#1a1c1c",
+              "surface-tint": "#4f5c8e",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#071747",
+              "secondary-fixed": "#dbe1ff",
+              "inverse-primary": "#b7c4fd"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              "space-xs": "0.25rem",
+              "space-sm": "0.5rem",
+              "gutter": "1.5rem",
+              "margin": "2rem",
+              "space-xl": "2.5rem"
+            },
+            "fontFamily": {
+              "headline-lg-mobile": ["Inter"],
+              "headline-sm": ["Inter"],
+              "title-md": ["Inter"],
+              "headline-md": ["Inter"],
+              "body-md": ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-lg": ["Inter"],
+              "body-sm": ["Inter"],
+              "label-sm": ["Inter"],
+              "label-md": ["Inter"]
+            },
+            "fontSize": {
+              "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+              "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+              "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+              "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+              "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+              "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+              "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar Desktop -->
+<aside class="hidden md:flex flex-col h-screen w-64 p-space-gutter bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-md shrink-0">
+<!-- Header Profile -->
+<div class="flex items-center gap-3 mb-space-lg pb-space-md border-b border-outline-variant">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional student portrait photo of a young Vietnamese university student with neat hair, wearing a white button-down shirt, neutral professional expression, soft studio lighting against a clean light grey background, high resolution corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4GVXmaxQjMVHOmgpDU3IXoBCGIHiVG8JH1Jud9DZCt2F9FpIs-1OUILnPNLAJI8iIOguHkBfgULEuH2PQCGW1diQCmzG38SSeeRoG3SrKYVB7cOGVNv-p4IsIT5H3YVHiTnRLwu72EbTURIf1qQOYUcBYx6p2YIDVhzhjFTrt50hSkqmaK_BFR8acn9L6qthjf9-c134CFNxI6qjWY32qeIGizN5Ua4-4pJYSBxyy"/>
+<div class="overflow-hidden">
+<h2 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Nguyễn Văn A</h2>
+<p class="text-body-sm text-on-surface-variant truncate">SV2023001 - CNTT K65</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Tổng quan</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined">list</span>
+<span class="text-label-md font-label-md">Danh sách học phần</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined">edit_calendar</span>
+<span class="text-label-md font-label-md">Đăng ký học phần</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-bold rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-md font-label-md">Thời khóa biểu</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md">Lịch sử đăng ký</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-label-md font-label-md">Kết quả học tập</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md font-label-md">Thông báo</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Hồ sơ cá nhân</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-space-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Đăng xuất</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-space-gutter py-space-md bg-surface dark:bg-inverse-surface shadow-sm shrink-0 z-10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary text-2xl">school</span>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold">Cổng thông tin sinh viên</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-lg">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-lg text-body-md border-none focus:ring-2 focus:ring-primary w-64" placeholder="Tìm kiếm học phần, lịch thi..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Scrollable Page Canvas -->
+<main class="flex-1 overflow-y-auto p-space-gutter space-y-space-md">
+<!-- Page Title & Header Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-space-md rounded-xl shadow-sm">
+<div>
+<h2 class="text-headline-md font-headline-md text-primary">THỜI KHÓA BIỂU</h2>
+<p class="text-body-md text-on-surface-variant">Quản lý lịch học và lịch thi học kỳ hiện tại một cách trực quan.</p>
+</div>
+<!-- Top Controls -->
+<div class="flex flex-wrap items-center gap-3">
+<!-- Semester Selector -->
+<select class="px-3 py-2 bg-surface-container rounded-lg text-label-md font-label-md border-none focus:ring-2 focus:ring-primary font-semibold text-primary">
+<option>Học kỳ 1 (2023 - 2024)</option>
+<option selected="">Học kỳ 2 (2023 - 2024)</option>
+<option>Học kỳ Hè (2023 - 2024)</option>
+</select>
+<!-- Week navigation -->
+<div class="flex items-center bg-surface-container rounded-lg p-1">
+<button class="p-1.5 rounded hover:bg-white text-on-surface transition-all">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<span class="px-3 text-label-md font-label-md font-semibold">Tuần 24 (15/04 - 21/04)</span>
+<button class="p-1.5 rounded hover:bg-white text-on-surface transition-all">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<button class="px-3 py-2 bg-primary-container text-on-primary rounded-lg text-label-md font-label-md font-semibold hover:bg-primary transition-all">
+                            Tuần này
+                        </button>
+<!-- View Mode Switcher -->
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-3 py-1.5 bg-white shadow-sm rounded text-label-md font-label-md font-semibold text-primary">Lưới</button>
+<button class="px-3 py-1.5 text-on-surface-variant text-label-md font-label-md hover:text-primary">Danh sách</button>
+</div>
+</div>
+</div>
+<!-- Main Grid & Summary Layout (Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-space-md">
+<!-- Calendar Grid Column (3 Spans) -->
+<div class="lg:col-span-3 bg-white rounded-xl shadow-sm p-space-md flex flex-col overflow-x-auto">
+<!-- Table header: Days -->
+<div class="min-w-[800px] grid grid-cols-8 gap-2 border-b border-outline-variant pb-3 mb-3 text-center">
+<div class="text-on-surface-variant font-bold text-label-md">Ca học</div>
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="text-label-sm text-on-surface-variant">Thứ Hai</p>
+<p class="text-label-md font-bold text-primary">15/04</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="text-label-sm text-on-surface-variant">Thứ Ba</p>
+<p class="text-label-md font-bold text-primary">16/04</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="text-label-sm text-on-surface-variant">Thứ Tư</p>
+<p class="text-label-md font-bold text-primary">17/04</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="text-label-sm text-on-surface-variant">Thứ Năm</p>
+<p class="text-label-md font-bold text-primary">18/04</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="text-label-sm text-on-surface-variant">Thứ Sáu</p>
+<p class="text-label-md font-bold text-primary">19/04</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="text-label-sm text-on-surface-variant">Thứ Bảy</p>
+<p class="text-label-md font-bold text-primary">20/04</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="text-label-sm text-on-surface-variant">Chủ Nhật</p>
+<p class="text-label-md font-bold text-primary">21/04</p>
+</div>
+</div>
+<!-- Schedule Rows -->
+<div class="min-w-[800px] space-y-3 flex-1">
+<!-- Morning Row -->
+<div class="grid grid-cols-8 gap-2 items-stretch min-h-[140px]">
+<div class="flex flex-col justify-center items-center bg-surface-container-low rounded-lg p-2 text-center">
+<span class="material-symbols-outlined text-primary mb-1">wb_sunny</span>
+<span class="text-label-md font-bold text-primary">Buổi sáng</span>
+<span class="text-body-sm text-on-surface-variant">07:00 - 11:30</span>
+</div>
+<!-- Monday Morning -->
+<div class="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-2.5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div>
+<span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 text-label-sm font-bold rounded mb-1">INT3306</span>
+<h4 class="text-title-md text-blue-900 font-bold leading-tight">Lập trình Web nâng cao</h4>
+</div>
+<div class="space-y-1 text-body-sm text-on-surface-variant mt-2">
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Tiết 1 - 3 (07:00 - 09:30)</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> P. 302 - A2</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> ThS. Trần Văn B</p>
+</div>
+</div>
+<!-- Tuesday Morning -->
+<div class="bg-indigo-50 border-l-4 border-indigo-600 rounded-lg p-2.5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div>
+<span class="inline-block px-2 py-0.5 bg-indigo-100 text-indigo-800 text-label-sm font-bold rounded mb-1">MAT1101</span>
+<h4 class="text-title-md text-indigo-900 font-bold leading-tight">Toán rời rạc</h4>
+</div>
+<div class="space-y-1 text-body-sm text-on-surface-variant mt-2">
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Tiết 1 - 3 (07:00 - 09:30)</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> P. 405 - B1</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> PGS.TS. Lê Thị C</p>
+</div>
+</div>
+<!-- Wednesday Morning -->
+<div class="bg-emerald-50 border-l-4 border-emerald-600 rounded-lg p-2.5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div>
+<span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 text-label-sm font-bold rounded mb-1">PES1012</span>
+<h4 class="text-title-md text-emerald-900 font-bold leading-tight">Bóng rổ cơ bản</h4>
+</div>
+<div class="space-y-1 text-body-sm text-on-surface-variant mt-2">
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Tiết 4 - 6 (09:45 - 12:15)</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> Nhà đa năng</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> Thầy Nguyễn Văn D</p>
+</div>
+</div>
+<!-- Thursday Morning -->
+<div class="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-2.5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div>
+<span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 text-label-sm font-bold rounded mb-1">INT3306</span>
+<h4 class="text-title-md text-blue-900 font-bold leading-tight">Lập trình Web nâng cao</h4>
+</div>
+<div class="space-y-1 text-body-sm text-on-surface-variant mt-2">
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Tiết 1 - 3 (07:00 - 09:30)</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> P. 302 - A2</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> ThS. Trần Văn B</p>
+</div>
+</div>
+<!-- Friday Morning -->
+<div class="bg-amber-50 border-l-4 border-amber-600 rounded-lg p-2.5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div>
+<span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 text-label-sm font-bold rounded mb-1">FLS2010</span>
+<h4 class="text-title-md text-amber-900 font-bold leading-tight">Tiếng Anh chuyên ngành</h4>
+</div>
+<div class="space-y-1 text-body-sm text-on-surface-variant mt-2">
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Tiết 1 - 3 (07:00 - 09:30)</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> P. 201 - C3</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> Cô Sarah Jenkins</p>
+</div>
+</div>
+<!-- Saturday Morning -->
+<div class="bg-surface-container-low rounded-lg p-2 flex items-center justify-center text-on-surface-variant text-body-sm italic">
+                                    Không có lịch
+                                </div>
+<!-- Sunday Morning -->
+<div class="bg-surface-container-low rounded-lg p-2 flex items-center justify-center text-on-surface-variant text-body-sm italic">
+                                    Không có lịch
+                                </div>
+</div>
+<!-- Afternoon Row -->
+<div class="grid grid-cols-8 gap-2 items-stretch min-h-[140px]">
+<div class="flex flex-col justify-center items-center bg-surface-container-low rounded-lg p-2 text-center">
+<span class="material-symbols-outlined text-primary mb-1">light_mode</span>
+<span class="text-label-md font-bold text-primary">Buổi chiều</span>
+<span class="text-body-sm text-on-surface-variant">13:00 - 17:30</span>
+</div>
+<!-- Monday Afternoon -->
+<div class="bg-surface-container-low rounded-lg p-2 flex items-center justify-center text-on-surface-variant text-body-sm italic">
+                                    Không có lịch
+                                </div>
+<!-- Tuesday Afternoon -->
+<div class="bg-amber-50 border-l-4 border-amber-600 rounded-lg p-2.5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div>
+<span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 text-label-sm font-bold rounded mb-1">FLS2010</span>
+<h4 class="text-title-md text-amber-900 font-bold leading-tight">Tiếng Anh chuyên ngành</h4>
+</div>
+<div class="space-y-1 text-body-sm text-on-surface-variant mt-2">
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Tiết 7 - 9 (13:00 - 15:30)</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> P. 201 - C3</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> Cô Sarah Jenkins</p>
+</div>
+</div>
+<!-- Wednesday Afternoon -->
+<div class="bg-surface-container-low rounded-lg p-2 flex items-center justify-center text-on-surface-variant text-body-sm italic">
+                                    Không có lịch
+                                </div>
+<!-- Thursday Afternoon -->
+<div class="bg-indigo-50 border-l-4 border-indigo-600 rounded-lg p-2.5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div>
+<span class="inline-block px-2 py-0.5 bg-indigo-100 text-indigo-800 text-label-sm font-bold rounded mb-1">MAT1101</span>
+<h4 class="text-title-md text-indigo-900 font-bold leading-tight">Toán rời rạc (TH)</h4>
+</div>
+<div class="space-y-1 text-body-sm text-on-surface-variant mt-2">
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Tiết 7 - 9 (13:00 - 15:30)</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> P. 102 - Máy tính A1</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> PGS.TS. Lê Thị C</p>
+</div>
+</div>
+<!-- Friday Afternoon -->
+<div class="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-2.5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div>
+<span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 text-label-sm font-bold rounded mb-1">INT3402</span>
+<h4 class="text-title-md text-blue-900 font-bold leading-tight">Cơ sở dữ liệu nâng cao</h4>
+</div>
+<div class="space-y-1 text-body-sm text-on-surface-variant mt-2">
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Tiết 7 - 9 (13:00 - 15:30)</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> P. 504 - A2</p>
+<p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> TS. Hoàng Văn E</p>
+</div>
+</div>
+<!-- Saturday Afternoon -->
+<div class="bg-surface-container-low rounded-lg p-2 flex items-center justify-center text-on-surface-variant text-body-sm italic">
+                                    Không có lịch
+                                </div>
+<!-- Sunday Afternoon -->
+<div class="bg-surface-container-low rounded-lg p-2 flex items-center justify-center text-on-surface-variant text-body-sm italic">
+                                    Không có lịch
+                                </div>
+</div>
+<!-- Evening Row -->
+<div class="grid grid-cols-8 gap-2 items-stretch min-h-[100px]">
+<div class="flex flex-col justify-center items-center bg-surface-container-low rounded-lg p-2 text-center">
+<span class="material-symbols-outlined text-primary mb-1">bedtime</span>
+<span class="text-label-md font-bold text-primary">Buổi tối</span>
+<span class="text-body-sm text-on-surface-variant">18:00 - 21:00</span>
+</div>
+<div class="col-span-7 bg-surface-container-low rounded-lg p-3 flex items-center justify-center text-on-surface-variant text-body-md italic">
+                                    Không có lịch học vào buổi tối trong tuần này.
+                                </div>
+</div>
+</div>
+</div>
+<!-- Summary & Exam Schedule Column (1 Span) -->
+<div class="space-y-space-md">
+<!-- Weekly Summary Card -->
+<div class="bg-white rounded-xl shadow-sm p-space-md">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined">analytics</span> Tổng quan tuần
+                            </h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-body-md text-on-surface-variant">Tổng số môn học:</span>
+<span class="text-title-md font-bold text-primary">5 môn</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-body-md text-on-surface-variant">Tổng số tín chỉ:</span>
+<span class="text-title-md font-bold text-primary">14 tín chỉ</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-body-md text-on-surface-variant">Tổng số tiết học:</span>
+<span class="text-title-md font-bold text-primary">18 tiết</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Exams Card -->
+<div class="bg-white rounded-xl shadow-sm p-space-md">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined">event_upcoming</span> Lịch thi sắp tới
+                            </h3>
+<div class="space-y-3">
+<div class="p-3 border border-outline-variant rounded-lg hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="text-label-sm font-bold text-error bg-error-container px-2 py-0.5 rounded">Giữa kỳ</span>
+<span class="text-body-sm text-on-surface-variant font-semibold">25/04/2024</span>
+</div>
+<h4 class="text-title-md text-primary font-bold">Toán rời rạc (MAT1101)</h4>
+<p class="text-body-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 09:30 - Phòng 405-B1
+                                    </p>
+</div>
+<div class="p-3 border border-outline-variant rounded-lg hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="text-label-sm font-bold text-error bg-error-container px-2 py-0.5 rounded">Giữa kỳ</span>
+<span class="text-body-sm text-on-surface-variant font-semibold">28/04/2024</span>
+</div>
+<h4 class="text-title-md text-primary font-bold">Lập trình Web (INT3306)</h4>
+<p class="text-body-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 13:30 - Phòng máy A1
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

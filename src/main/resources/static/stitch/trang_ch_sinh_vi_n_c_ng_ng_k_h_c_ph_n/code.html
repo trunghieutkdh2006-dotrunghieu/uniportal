@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cổng thông tin sinh viên - Tổng quan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "surface": "#f7f9fb",
+            "tertiary-container": "#272929",
+            "outline": "#767680",
+            "surface-container-highest": "#e0e3e5",
+            "surface-dim": "#d8dadc",
+            "background": "#f7f9fb",
+            "on-secondary-container": "#fefcff",
+            "surface-tint": "#4f5c8e",
+            "inverse-surface": "#2d3133",
+            "surface-container-low": "#f2f4f6",
+            "on-error": "#ffffff",
+            "surface-container": "#eceef0",
+            "on-tertiary-container": "#8f9090",
+            "on-primary-container": "#808dc2",
+            "surface-bright": "#f7f9fb",
+            "primary-container": "#172554",
+            "surface-container-high": "#e6e8ea",
+            "on-surface": "#191c1e",
+            "tertiary": "#121515",
+            "on-secondary-fixed": "#00174b",
+            "inverse-on-surface": "#eff1f3",
+            "on-background": "#191c1e",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-tertiary-fixed": "#1a1c1c",
+            "on-primary-fixed-variant": "#374475",
+            "secondary-container": "#316bf3",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#b7c4fd",
+            "on-primary-fixed": "#071747",
+            "primary-fixed": "#dce1ff",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#45464f",
+            "inverse-primary": "#b7c4fd",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c6c5d0",
+            "on-tertiary-fixed-variant": "#454747",
+            "secondary": "#0051d5",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e0e3e5",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "tertiary-fixed": "#e2e2e2",
+            "secondary-fixed": "#dbe1ff",
+            "primary": "#000f3f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 p-space-gutter bg-surface-container-low border-r border-outline-variant shadow-md fixed top-0 left-0 z-20">
+<div class="flex items-center gap-space-sm mb-space-xl">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary">UniSpace</h1>
+<p class="text-body-sm text-on-surface-variant">Hệ thống quản lý</p>
+</div>
+</div>
+<!-- User Mini Profile -->
+<div class="flex items-center gap-3 p-3 mb-space-lg rounded-xl bg-surface border border-outline-variant/50">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot portrait of a young Vietnamese university student named Nguyen Van An with a friendly expression, wearing a crisp dark polo shirt against a neutral soft grey office background with studio softbox lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ9xGZ_ThPVNus0d5-rgenIF4Ib4UPZmApzRexB2t9zUJ_4hwq2pmx1z7Z24AGCO9DADuij1EAgxufITIGCfgMtSjLchWFg7fsVHgQzhriL64KpELFtaFaH7O1jywerq0rVgkysQHYIrMAhGZkca1ZOdeVo0Ng5aU5Wo38FM-oVlx4AZecSkQ39ctTtB0dfRFe9QNXf1sP2dkE_NWlZXMNUPljvF2CJuAZPp436TL8"/>
+<div class="overflow-hidden">
+<h4 class="text-label-md font-label-md text-on-surface truncate">Nguyễn Văn An</h4>
+<p class="text-body-sm text-on-surface-variant truncate">SV2023001 - CNTT K65</p>
+</div>
+</div>
+<!-- Nav Items -->
+<nav class="flex-1 space-y-1 overflow-y-auto pr-1">
+<!-- Tổng quan (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md">Tổng quan</span>
+</a>
+<!-- Danh sách học phần -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">list</span>
+<span class="text-label-md">Danh sách học phần</span>
+</a>
+<!-- Đăng ký học phần -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">edit_calendar</span>
+<span class="text-label-md">Đăng ký học phần</span>
+</a>
+<!-- Thời khóa biểu -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-md">Thời khóa biểu</span>
+</a>
+<!-- Lịch sử đăng ký -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md">Lịch sử đăng ký</span>
+</a>
+<!-- Kết quả học tập -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-label-md">Kết quả học tập</span>
+</a>
+<!-- Thông báo -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200 relative" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md">Thông báo</span>
+<span class="absolute right-3 w-2 h-2 rounded-full bg-secondary"></span>
+</a>
+<!-- Hồ sơ cá nhân -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md">Hồ sơ cá nhân</span>
+</a>
+</nav>
+<!-- Logout -->
+<div class="pt-4 border-t border-outline-variant/30">
+<a class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md">Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 flex flex-col md:pl-64">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-10 bg-surface shadow-sm px-space-gutter py-space-md flex justify-between items-center w-full">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="flex items-center gap-2 text-primary font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-primary">school</span>
+<span>Cổng thông tin sinh viên</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search -->
+<div class="relative hidden lg:block w-72">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/50 rounded-lg text-body-md focus:outline-none focus:border-secondary transition-all" placeholder="Tìm kiếm môn học, mã lớp..." type="text"/>
+</div>
+<!-- Notification Bell -->
+<button class="relative p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<!-- User Avatar -->
+<div class="flex items-center gap-3 pl-2 border-l border-outline-variant/40">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Close up portrait photograph of student Nguyen Van An smiling warmly in professional university attire with soft daylight illumination against a clean academic campus backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5QAEzYCEkotbM_BGE7ZylSO3_RhvongNNI-jk4MsakqAQSr6L8UnK66J04Stnczaut5X30RJf7vNQ8uASWYy4Q4AKdibmKt55HhCmUhJA8Yub6SdLosluPtCdNflK_SUabrQdp3_f-n-0YwbLyxr3gHZ3Co7cfqxCJVPj6wjBXBY3WE9n6kkLtrPyJtG5csEfhEYyxAp1iZj_SzSE7_TCOyecGtlPi2v6NJPvlmad"/>
+<div class="hidden sm:block text-left">
+<div class="text-label-md font-label-md text-on-surface">Nguyễn Văn An</div>
+<div class="text-body-sm text-on-surface-variant">SV2023001</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 p-space-gutter md:p-margin space-y-space-lg max-w-7xl mx-auto w-full">
+<!-- Welcome Banner -->
+<section class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-space-lg md:p-space-xl shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined" style="font-size: 240px;">school</span>
+</div>
+<div class="space-y-2 z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface/10 text-primary-fixed-dim text-label-sm">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Học kỳ II - Năm học 2023-2024</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-white">Xin chào, Nguyễn Văn An</h2>
+<p class="text-body-md text-primary-fixed-dim">Mã sinh viên: SV2023001 • Lớp: CNTT K65 • Khoa Công nghệ Thông tin</p>
+</div>
+<div class="flex items-center gap-3 z-10">
+<a class="px-5 py-2.5 rounded-lg bg-secondary text-on-secondary font-label-md hover:bg-secondary-fixed-dim transition-all shadow-sm inline-flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">edit_calendar</span>
+            Đăng ký học phần ngay
+          </a>
+</div>
+</section>
+<!-- Statistics Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="text-body-sm text-on-surface-variant font-label-sm">Tổng tín chỉ tích lũy</span>
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">military_tech</span>
+</div>
+</div>
+<div class="text-headline-md font-headline-md text-on-surface">88 <span class="text-body-sm text-on-surface-variant font-normal">/ 145 TC</span></div>
+<div class="mt-2 flex items-center gap-1 text-body-sm text-secondary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>Đạt 60.6% chương trình học</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="text-body-sm text-on-surface-variant font-label-sm">Học kỳ hiện tại</span>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+</div>
+<div class="text-headline-md font-headline-md text-on-surface">Học kỳ 4</div>
+<div class="mt-2 flex items-center gap-1 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-outline">schedule</span>
+<span>Năm học 2023 - 2024</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="text-body-sm text-on-surface-variant font-label-sm">Điểm trung bình GPA</span>
+<div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+<span class="material-symbols-outlined">grade</span>
+</div>
+</div>
+<div class="text-headline-md font-headline-md text-on-surface">3.62 <span class="text-body-sm text-on-surface-variant font-normal">/ 4.0</span></div>
+<div class="mt-2 flex items-center gap-1 text-body-sm text-emerald-600 font-medium">
+<span class="material-symbols-outlined text-sm">north</span>
+<span>Xếp loại: Xuất sắc</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="text-body-sm text-on-surface-variant font-label-sm">Trạng thái học phí</span>
+<div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<div class="text-headline-md font-headline-md text-emerald-600">Đã hoàn thành</div>
+<div class="mt-2 flex items-center gap-1 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-emerald-600">check_circle</span>
+<span>Không còn dư nợ học kỳ này</span>
+</div>
+</div>
+</section>
+<!-- Middle Row: Credit Progress & Upcoming Classes -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Credit Progress Chart / Visual Progress Bar (2 cols) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Tiến độ tích lũy tín chỉ</h3>
+<p class="text-body-sm text-on-surface-variant">Cập nhật theo chương trình đào tạo Cử nhân Công nghệ Thông tin</p>
+</div>
+<button class="text-secondary text-label-md hover:underline flex items-center gap-1">
+<span>Chi tiết</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-body-md mb-1">
+<span class="font-medium text-on-surface">Kiến thức giáo dục đại cương</span>
+<span class="text-on-surface-variant">30 / 30 TC (100%)</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-md mb-1">
+<span class="font-medium text-on-surface">Kiến thức cơ sở ngành</span>
+<span class="text-on-surface-variant">38 / 45 TC (84.4%)</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 84.4%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-md mb-1">
+<span class="font-medium text-on-surface">Kiến thức chuyên ngành &amp; Tốt nghiệp</span>
+<span class="text-on-surface-variant">20 / 70 TC (28.5%)</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-surface-tint h-full rounded-full" style="width: 28.5%;"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant/30 text-center">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="text-body-sm text-on-surface-variant">Đã tích lũy</div>
+<div class="text-title-md font-title-md text-primary mt-1">88 TC</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="text-body-sm text-on-surface-variant">Đang học kỳ này</div>
+<div class="text-title-md font-title-md text-secondary mt-1">17 TC</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="text-body-sm text-on-surface-variant">Còn lại</div>
+<div class="text-title-md font-title-md text-on-surface-variant mt-1">40 TC</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Classes & Schedule Widget (1 col) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Lịch học hôm nay</h3>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm">Thứ Ba, 15/04</span>
+</div>
+<div class="space-y-3">
+<div class="p-3 rounded-lg bg-surface-container-low border-l-4 border-secondary space-y-1">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md text-on-surface">Lập trình Web nâng cao</span>
+<span class="text-body-sm text-secondary font-medium">07:30 - 09:50</span>
+</div>
+<div class="text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">room</span>
+<span>Phòng Lab 3, Tòa nhà A1</span>
+</div>
+<div class="text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">person</span>
+<span>GV. Trần Văn Hoàng</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low border-l-4 border-primary space-y-1">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md text-on-surface">Trí tuệ nhân tạo</span>
+<span class="text-body-sm text-primary font-medium">13:30 - 15:50</span>
+</div>
+<div class="text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">room</span>
+<span>Phòng 402, Tòa nhà B2</span>
+</div>
+<div class="text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">person</span>
+<span>PGS.TS Lê Thị Mai</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30">
+<button class="w-full py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-label-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+              Xem toàn bộ thời khóa biểu
+            </button>
+</div>
+</div>
+</div>
+<!-- Current Semester Courses Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Danh sách học phần học kỳ hiện tại</h3>
+<p class="text-body-sm text-on-surface-variant">Học kỳ II (2023 - 2024) • Tổng số: 5 học phần (17 tín chỉ)</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-label-sm">Đã xác nhận đăng ký</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider">
+<th class="py-3 px-6">Mã HP</th>
+<th class="py-3 px-6">Tên học phần</th>
+<th class="py-3 px-6 text-center">Tín chỉ</th>
+<th class="py-3 px-6">Lịch học</th>
+<th class="py-3 px-6">Phòng học</th>
+<th class="py-3 px-6">Giảng viên</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-medium text-primary">INT3306</td>
+<td class="py-4 px-6">
+<div class="font-medium">Lập trình Web nâng cao</div>
+<div class="text-body-sm text-on-surface-variant">Nhóm 01 • Mã lớp: 120401</div>
+</td>
+<td class="py-4 px-6 text-center">3</td>
+<td class="py-4 px-6">Thứ 3 (Tiết 1-3)</td>
+<td class="py-4 px-6">Lab 3 - A1</td>
+<td class="py-4 px-6">ThS. Trần Văn Hoàng</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-medium text-primary">INT3401</td>
+<td class="py-4 px-6">
+<div class="font-medium">Trí tuệ nhân tạo</div>
+<div class="text-body-sm text-on-surface-variant">Nhóm 02 • Mã lớp: 120402</div>
+</td>
+<td class="py-4 px-6 text-center">4</td>
+<td class="py-4 px-6">Thứ 3, 5 (Tiết 7-9)</td>
+<td class="py-4 px-6">P.402 - B2</td>
+<td class="py-4 px-6">PGS.TS Lê Thị Mai</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-medium text-primary">INT3502</td>
+<td class="py-4 px-6">
+<div class="font-medium">An toàn và bảo mật hệ thống thông tin</div>
+<div class="text-body-sm text-on-surface-variant">Nhóm 01 • Mã lớp: 120403</div>
+</td>
+<td class="py-4 px-6 text-center">3</td>
+<td class="py-4 px-6">Thứ 4 (Tiết 4-6)</td>
+<td class="py-4 px-6">P.201 - A3</td>
+<td class="py-4 px-6">TS. Nguyễn Hữu Nam</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-medium text-primary">INT3110</td>
+<td class="py-4 px-6">
+<div class="font-medium">Kiến trúc phần mềm</div>
+<div class="text-body-sm text-on-surface-variant">Nhóm 03 • Mã lớp: 120404</div>
+</td>
+<td class="py-4 px-6 text-center">3</td>
+<td class="py-4 px-6">Thứ 6 (Tiết 1-3)</td>
+<td class="py-4 px-6">P.504 - B1</td>
+<td class="py-4 px-6">PGS.TS Hoàng Đình Quân</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-medium text-primary">MAT3102</td>
+<td class="py-4 px-6">
+<div class="font-medium">Lý thuyết xác suất và thống kê toán</div>
+<div class="text-body-sm text-on-surface-variant">Nhóm 05 • Mã lớp: 120405</div>
+</td>
+<td class="py-4 px-6 text-center">4</td>
+<td class="py-4 px-6">Thứ 7 (Tiết 4-6)</td>
+<td class="py-4 px-6">P.302 - C1</td>
+<td class="py-4 px-6">GS.TS Phạm Ngọc Anh</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Recent Notifications Section -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Thông báo mới nhất</h3>
+</div>
+<a class="text-secondary text-label-md hover:underline" href="#">Xem tất cả thông báo</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/20 space-y-2 hover:border-secondary transition-colors cursor-pointer">
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-medium">Đào tạo</span>
+<span>12/04/2024</span>
+</div>
+<h4 class="text-label-md font-label-md text-on-surface">Lịch đăng ký học phần đợt 2 học kỳ II năm học 2023-2024</h4>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Thông báo về thời gian và danh sách các học phần mở bổ sung trong đợt đăng ký thứ 2 cho sinh viên toàn trường...</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/20 space-y-2 hover:border-secondary transition-colors cursor-pointer">
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-medium">Học phí</span>
+<span>10/04/2024</span>
+</div>
+<h4 class="text-label-md font-label-md text-on-surface">Thông báo tra cứu công nợ học phí và lệ phí học kỳ II</h4>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Phòng Tài chính kế toán thông báo sinh viên kiểm tra lại tình trạng học phí trước thời hạn khóa cổng thanh toán...</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/20 space-y-2 hover:border-secondary transition-colors cursor-pointer">
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-medium">Sự nghiệp</span>
+<span>08/04/2024</span>
+</div>
+<h4 class="text-label-md font-label-md text-on-surface">Ngày hội việc làm Công nghệ thông tin IT Job Fair 2024</h4>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Cơ hội gặp gỡ hơn 40 doanh nghiệp công nghệ hàng đầu, phỏng vấn trực tiếp và nhận học bổng thực tập hấp dẫn...</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant/30 py-6 px-space-gutter text-center text-body-sm text-on-surface-variant mt-auto">
+<p>© 2024 Trường Đại học Công nghệ - Cổng thông tin sinh viên UniSpace. All rights reserved.</p>
+</footer>
+</div>
+</body></html>

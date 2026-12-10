@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title th:text="${pageTitle != null ? pageTitle + ' - Cổng thông tin giảng viên' : 'Cổng thông tin giảng viên'}">Cổng
+    thông tin giảng viên</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#f7f9fb",
+            "on-primary-fixed-variant": "#374475",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#45464f",
+            "outline-variant": "#c6c5d0",
+            "on-secondary-container": "#fefcff",
+            "on-tertiary-container": "#8f9090",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#121515",
+            "secondary-fixed": "#dbe1ff",
+            "primary-container": "#172554",
+            "on-surface": "#191c1e",
+            "inverse-primary": "#b7c4fd",
+            "on-primary-container": "#808dc2",
+            "primary": "#000f3f",
+            "inverse-surface": "#2d3133",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#272929",
+            "outline": "#767680",
+            "secondary-fixed-dim": "#b4c5ff",
+            "primary-fixed-dim": "#b7c4fd",
+            "surface-container-highest": "#e0e3e5",
+            "error": "#ba1a1a",
+            "surface-tint": "#4f5c8e",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "background": "#f7f9fb",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary-fixed": "#00174b",
+            "secondary": "#0051d5",
+            "surface": "#f7f9fb",
+            "on-background": "#191c1e",
+            "surface-container": "#eceef0",
+            "secondary-container": "#316bf3",
+            "on-tertiary-fixed": "#1a1c1c",
+            "on-primary-fixed": "#071747",
+            "surface-container-low": "#f2f4f6",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#454747",
+            "primary-fixed": "#dce1ff",
+            "surface-variant": "#e0e3e5",
+            "inverse-on-surface": "#eff1f3",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#e2e2e2",
+            "on-secondary-fixed-variant": "#003ea8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background antialiased" th:with="active=${active}">
+  <!-- SideNavBar -->
+  <aside
+    class="fixed docked left-0 top-0 h-screen w-64 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none z-30">
+    <div class="flex flex-col justify-between h-full px-4 py-6">
+      <div class="space-y-6">
+        <!-- Brand / Lecturer Header -->
+        <div class="flex items-center gap-3 px-2">
+          <img alt="Ảnh đại diện [[${me?.fullName}]]"
+            class="w-10 h-10 rounded-full object-cover ring-2 ring-secondary-fixed"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBchpJOfYEnO1ROsc62Kq5dSltwgjNQjUm63ZAMSPt1cbwRvKaQjd0yNvBx6rFM7UNE2LEpo_UUcN94rlxLaAL9RaYSoFeqKwtvCrI6-2ljk4txeQDIU9W02avLsmzPJA-xG8veI5MxyFr3D3aWT3AGTswlya8crvfFKiMfw6Kt28K7UWyiXCOjzPPblLDt-u83y3KKxnvmVAKduA1SVrtgzpnskXv_ng3c8gxZo8JE"  th:src="${me?.avatarUrl != null ? me.avatarUrl : 'https://lh3.googleusercontent.com/aida-public/AB6AXuBchpJOfYEnO1ROsc62Kq5dSltwgjNQjUm63ZAMSPt1cbwRvKaQjd0yNvBx6rFM7UNE2LEpo_UUcN94rlxLaAL9RaYSoFeqKwtvCrI6-2ljk4txeQDIU9W02avLsmzPJA-xG8veI5MxyFr3D3aWT3AGTswlya8crvfFKiMfw6Kt28K7UWyiXCOjzPPblLDt-u83y3KKxnvmVAKduA1SVrtgzpnskXv_ng3c8gxZo8JE'}" />
+          <div class="min-w-0">
+            <p class="font-title-md text-title-md text-primary dark:text-inverse-primary truncate">[[${me?.fullName}]]
+            </p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Giảng viên</p>
+          </div>
+        </div>
+        <!-- Navigation Links (6 main items) -->
+        <nav aria-label="Điều hướng chính" class="space-y-1">
+          <a th:href="@{/gv}"
+            th:class="${active == 'home'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed-dim font-semibold transition-colors duration-150' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150'">
+            <span class="material-symbols-outlined text-[20px]"
+              style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span class="font-label-md text-label-md">Tổng quan</span>
+          </a>
+          <a th:href="@{/gv/classes}"
+            th:class="${active == 'classes'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed-dim font-semibold transition-colors duration-150' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150'">
+            <span class="material-symbols-outlined text-[20px]">class</span>
+            <span class="font-label-md text-label-md">Lớp học phần</span>
+          </a>
+          <a th:href="@{/gv/students}"
+            th:class="${active == 'students'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed-dim font-semibold transition-colors duration-150' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150'">
+            <span class="material-symbols-outlined text-[20px]">groups</span>
+            <span class="font-label-md text-label-md">Danh sách sinh viên</span>
+          </a>
+          <a th:href="@{/gv/schedule}"
+            th:class="${active == 'schedule'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed-dim font-semibold transition-colors duration-150' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150'">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span class="font-label-md text-label-md">Lịch giảng dạy</span>
+          </a>
+          <a th:href="@{/gv/notifications}"
+            th:class="${active == 'notifications'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed-dim font-semibold transition-colors duration-150' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150'">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="font-label-md text-label-md">Thông báo</span>
+          </a>
+          <a th:href="@{/gv/profile}"
+            th:class="${active == 'profile'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed-dim font-semibold transition-colors duration-150' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150'">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <span class="font-label-md text-label-md">Hồ sơ cá nhân</span>
+          </a>
+        </nav>
+      </div>
+      <!-- Bottom Action (7th item: Đăng xuất) -->
+      <div class="pt-4">
+        <form th:action="@{/logout}" method="post" class="m-0"><button type="submit"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-error-container/40 hover:text-error transition-colors duration-150 w-full text-left">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="font-label-md text-label-md">Đăng xuất</span>
+          </button></form>
+      </div>
+    </div>
+  </aside>
+  <!-- Main Content Wrapper -->
+  <div class="pl-64 min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <header style="position: relative; z-index: 9999;"
+      class="sticky top-0 z-20 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none h-16 flex items-center">
+      <div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto">
+        <!-- Left: Product Name & Search Bar -->
+        <div class="flex items-center gap-8 flex-1">
+          <span
+            class="font-title-md text-title-md text-primary dark:text-inverse-primary font-bold tracking-tight whitespace-nowrap">
+            Cổng thông tin giảng viên
+          </span>
+          <div class="relative w-full max-w-md">
+            <span
+              class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <form method="get" th:action="@{/search}" class="w-full m-0"><input name="q" th:value="${q}"
+                class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-on-surface placeholder-on-surface-variant font-body-md text-body-md border-0 focus:ring-2 focus:ring-secondary focus:bg-surface-container-lowest transition-all duration-150"
+                placeholder="Tìm kiếm lớp học phần, sinh viên..." type="text" /></form>
+          </div>
+        </div>
+        <!-- Right: Notification Bell & Lecturer Avatar -->
+        <div class="flex items-center gap-4">
+          <div class="relative mr-6" id="gv-bell-wrapper">
+  <button onclick="document.getElementById('gv-bell-dropdown').classList.toggle('hidden'); fetch('/gv/notifications/mark-read'); document.querySelectorAll('.gv-bell-dot').forEach(el => el.remove());" aria-label="Thông báo" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+    <span class="material-symbols-outlined text-[22px]">notifications</span>
+    <span th:if="${hasNotes}" class="gv-bell-dot absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+  </button>
+  <div id="gv-bell-dropdown" style="z-index: 9999;" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-surface-variant overflow-hidden">
+    <div class="px-4 py-3 border-b border-surface-variant flex items-center justify-between">
+      <span class="font-bold text-base text-on-surface">Thông báo giảng dạy</span>
+      <span th:if="${hasNotes}" class="text-xs font-medium text-secondary" th:text="${notes.size() + ' thông báo'}">0 thông báo</span>
+    </div>
+    <div th:if="${notes == null or notes.isEmpty()}" class="py-10 px-4 text-center text-sm text-on-surface-variant">
+      Chưa có thông báo mới.
+    </div>
+    <div th:if="${notes != null and !notes.isEmpty()}" class="divide-y divide-surface-variant max-h-80 overflow-y-auto">
+      <div th:each="item : ${notes}" class="p-4 hover:bg-surface-container-low transition-colors flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-base">notifications_active</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-on-surface" th:text="${item.value}">Nội dung thông báo</p>
+          <span class="text-xs text-on-surface-variant mt-1 block" th:text="${item.label}">Thời gian</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        </div>
+      </div>
+    </header>
+    <!-- Main Dashboard Canvas -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-8 py-8 space-y-8">
+      <div class="flex flex-col gap-6">
+        <div th:if="${msg}" class="mb-4 p-3 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-body-md"
+          th:text="${msg}"></div>
+        <div th:if="${error}" class="mb-4 p-3 rounded-lg bg-error-container text-on-error-container text-body-md"
+          th:text="${error}"></div>
+        <div>
+          <h1 class="text-headline-md font-headline-md text-primary">Lịch giảng dạy</h1>
+          <p class="text-body-md text-on-surface-variant"
+            th:text="${semester != null ? 'Học kỳ ' + semester.name : 'Chưa có học kỳ đang hoạt động'}"></p>
+        </div>
+        <div th:each="g : ${days}"
+          class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+          <div class="px-4 py-3 bg-primary-container text-white text-label-md" th:text="${g.label}"></div>
+          <ul class="divide-y divide-outline-variant/20">
+            <li th:each="s : ${g.items}" class="p-4 grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+              <span class="font-semibold text-primary sm:col-span-2"
+                th:text="${s.subject.name + ' (' + s.code + ')'}"></span>
+              <span class="text-body-md text-on-surface-variant"
+                th:text="${s.periodLabel + (s.room == null ? '' : ' · ' + s.room)}"></span>
+              <a th:href="@{'/gv/classes/' + ${s.id}}" class="text-secondary hover:underline text-label-md">Xem sinh
+                viên</a>
+            </li>
+          </ul>
+        </div>
+        <div th:if="${#lists.isEmpty(days)}"
+          class="bg-surface-container-lowest rounded-xl p-8 text-center text-body-md text-on-surface-variant border border-outline-variant/30">
+          Bạn chưa có lịch giảng dạy.</div>
+      </div>
+
+    </main>
+  </div>
+</body>
+
+</html>

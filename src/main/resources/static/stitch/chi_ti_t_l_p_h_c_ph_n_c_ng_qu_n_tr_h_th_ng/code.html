@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chi tiết lớp học phần - Cổng Quản Trị Đào Tạo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c6c5d0",
+            "primary": "#000f3f",
+            "on-tertiary-fixed": "#1a1c1c",
+            "secondary-container": "#316bf3",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "surface-container-low": "#f2f4f6",
+            "outline": "#767680",
+            "primary-fixed": "#dce1ff",
+            "on-primary-fixed-variant": "#374475",
+            "on-secondary-fixed": "#00174b",
+            "surface-dim": "#d8dadc",
+            "primary-fixed-dim": "#b7c4fd",
+            "surface-bright": "#f7f9fb",
+            "primary-container": "#172554",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef0",
+            "on-secondary-container": "#fefcff",
+            "on-surface-variant": "#45464f",
+            "on-primary-fixed": "#071747",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#8f9090",
+            "background": "#f7f9fb",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#4f5c8e",
+            "tertiary": "#121515",
+            "on-tertiary-fixed-variant": "#454747",
+            "surface-container-high": "#e6e8ea",
+            "secondary-fixed": "#dbe1ff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-error-container": "#93000a",
+            "secondary": "#0051d5",
+            "on-background": "#191c1e",
+            "surface": "#f7f9fb",
+            "tertiary-container": "#272929",
+            "inverse-on-surface": "#eff1f3",
+            "surface-variant": "#e0e3e5",
+            "inverse-primary": "#b7c4fd",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary-container": "#808dc2",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-surface": "#191c1e",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2d3133"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased">
+<div class="min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 z-30 shadow-sm dark:shadow-none bg-surface-container-lowest dark:bg-inverse-surface">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div class="flex flex-col gap-6 overflow-y-auto">
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary truncate font-bold tracking-tight">Cổng Quản Trị Đào Tạo</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Quản trị viên Hệ thống</div>
+</div>
+</div>
+<nav aria-label="Điều hướng chính" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span class="truncate">Quản lý tài khoản</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="truncate">Quản lý sinh viên</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">person_search</span>
+<span class="truncate">Quản lý giảng viên</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span class="truncate">Quản lý khoa</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">category</span>
+<span class="truncate">Quản lý ngành</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="truncate">Quản lý môn học</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="truncate">Quản lý học kỳ</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">class</span>
+<span class="truncate">Quản lý lớp học phần</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span class="truncate">Quản lý đăng ký</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="truncate">Thống kê báo cáo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="truncate">Cài đặt hệ thống</span>
+</a>
+</nav>
+</div>
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Đăng xuất</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-64 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky docked full-width top-0 z-20 h-16 shadow-sm dark:shadow-none bg-surface-container-lowest dark:bg-inverse-surface flex items-center">
+<div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Tìm kiếm lớp học phần, giảng viên, sinh viên..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Thông báo" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<img class="w-9 h-9 rounded-full object-cover bg-surface-container" data-alt="A clean, professional corporate headshot portrait of a Vietnamese university academic administrator in formal attire, set against a softly blurred bright modern office background. High-key natural lighting creates a crisp, trustworthy, light-mode aesthetic with subtle navy blue and cool slate tones matching an Academic SaaS portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq6R9zfG4OJ6Luk2PNAV47zoH964W2DwnbRtoKsrJ8Na_rScWimdEnef0LUWzU94SntZfR3PtgJnJQoRTfY5I_09407qs8EH0yhisetztp8IHqtmMS77KpswlLs2vmU_ctdk19M9OGv1xiV1BfVo2rPl8Z0_rlj04D1c9qiuogJU57ItjGyfnoB2Cb0W54gy2EApOIUXfKc5LYq6AaHXlROhbyadaMIFggUbFMqxy-"/>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface font-semibold">Quản trị viên Hệ thống</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Phòng Đào tạo</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 px-8 py-8 max-w-7xl w-full mx-auto space-y-6">
+<!-- Page Header -->
+<section class="flex flex-col gap-4">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-secondary transition-colors" href="#">Trang chủ</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-secondary transition-colors" href="#">Quản lý lớp học phần</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-medium">Chi tiết lớp học phần (INT2204_01)</span>
+</nav>
+<div class="flex items-start justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-3 flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">CẤU TRÚC DỮ LIỆU VÀ GIẢI THUẬT</h1>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-semibold">INT2204_01</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Đang mở
+                </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Học kỳ 1 (2024 - 2025) • Khoa Công nghệ Thông tin • 3 Tín chỉ</p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary font-label-md text-label-md font-medium hover:bg-surface-container-low transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Quay lại</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md font-medium hover:bg-primary-container transition-all duration-200 active:scale-98 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Chỉnh sửa thông tin</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 4 KPI Cards -->
+<section class="grid grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Sĩ số hiện tại</span>
+<span class="w-9 h-9 rounded-lg bg-secondary-fixed/60 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-md text-headline-md text-primary font-bold">58 / 60</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">sinh viên</span>
+</div>
+<div class="mt-2.5 flex items-center gap-2">
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 97%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">97%</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Giảng viên phụ trách</span>
+<span class="w-9 h-9 rounded-lg bg-primary-fixed/70 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary font-semibold">PGS.TS. Trần Văn Minh</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Khoa Công nghệ Thông tin</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Lịch học &amp; Phòng học</span>
+<span class="w-9 h-9 rounded-lg bg-secondary-fixed/60 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary font-semibold">Thứ 2 (Tiết 1-3) • P.302 - GĐ2</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">15 tuần học lý thuyết &amp; thực hành</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Hình thức giảng dạy</span>
+<span class="w-9 h-9 rounded-lg bg-primary-fixed/70 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary font-semibold">Trực tiếp</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Tại giảng đường &amp; phòng máy</div>
+</div>
+</div>
+</section>
+<!-- 2-Column Detail Section -->
+<section class="grid grid-cols-12 gap-6">
+<!-- Left Column -->
+<div class="col-span-7 bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-5">
+<div class="flex items-center gap-2.5 pb-4 border-b border-outline-variant/40">
+<span class="material-symbols-outlined text-secondary text-[22px]">info</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Thông tin chung của lớp học phần</h2>
+</div>
+<div class="grid grid-cols-2 gap-y-5 gap-x-6">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Mã lớp học phần</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold mt-1">INT2204_01</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Môn học</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold mt-1">INT2204 - Cấu trúc dữ liệu và Giải thuật</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Học kỳ</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-1">HK1_2425 - Học kỳ 1 (2024 - 2025)</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Giảng viên phụ trách</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-1">PGS.TS. Trần Văn Minh</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Sĩ số tối đa</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-1">60 sinh viên</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Trạng thái</div>
+<div class="mt-1">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Đang mở
+                  </span>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Ghi chú lớp học phần</div>
+<div class="mt-1.5 p-3.5 rounded-lg bg-surface-container-low font-body-md text-body-md text-on-surface">
+                Yêu cầu phòng máy có cài đặt sẵn trình biên dịch C/C++ và môi trường thực hành thuật toán.
+              </div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="col-span-5 bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-5">
+<div class="flex items-center gap-2.5 pb-4 border-b border-outline-variant/40">
+<span class="material-symbols-outlined text-secondary text-[22px]">calendar_today</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Lịch học &amp; Thời gian đào tạo</h2>
+</div>
+<div class="grid grid-cols-2 gap-y-5 gap-x-6">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Thứ trong tuần</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold mt-1">Thứ 2</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Tiết học</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold mt-1">Tiết 1 - Tiết 3</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Phòng học</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold mt-1">P.302 - GĐ2</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Hình thức giảng dạy</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-1">Trực tiếp</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Ngày bắt đầu</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-1">02/09/2024</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Ngày kết thúc</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-1">22/12/2024</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Enrolled Students Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 flex items-center justify-between gap-4 border-b border-outline-variant/40">
+<h2 class="font-headline-sm text-headline-sm text-primary">Danh sách sinh viên đã đăng ký (58)</h2>
+<div class="flex items-center gap-3">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Tìm theo MSSV, Họ tên..." type="text"/>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary font-label-md text-label-md font-medium hover:bg-surface-container-low transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Xuất danh sách Excel</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/40">
+<th class="py-3.5 px-6 font-label-sm text-label-sm text-on-surface-variant font-semibold">STT</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant font-semibold">Mã sinh viên</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant font-semibold">Họ và tên</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant font-semibold">Lớp hành chính</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant font-semibold">Email</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant font-semibold">Thời gian đăng ký</th>
+<th class="py-3.5 px-6 font-label-sm text-label-sm text-on-surface-variant font-semibold text-right">Trạng thái</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-body-md text-body-md text-on-surface-variant">1</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-primary font-semibold">SV2023001</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">Nguyễn Văn An</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">QH-2023-I/CQ-CNTT1</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">an.nv2023001@edu.vn</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">15/08/2024 08:12</td>
+<td class="py-3.5 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-medium">Đã xác nhận</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-body-md text-body-md text-on-surface-variant">2</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-primary font-semibold">SV2023002</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">Trần Thị Bình</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">QH-2023-I/CQ-CNTT1</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">binh.tt2023002@edu.vn</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">15/08/2024 08:15</td>
+<td class="py-3.5 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-medium">Đã xác nhận</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-body-md text-body-md text-on-surface-variant">3</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-primary font-semibold">SV2023003</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">Lê Hoàng Cường</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">QH-2023-I/CQ-CNTT2</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">cuong.lh2023003@edu.vn</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">15/08/2024 08:19</td>
+<td class="py-3.5 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-medium">Đã xác nhận</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-body-md text-body-md text-on-surface-variant">4</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-primary font-semibold">SV2023004</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">Phạm Minh Đức</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">QH-2023-I/CQ-CNTT2</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">duc.pm2023004@edu.vn</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">15/08/2024 08:24</td>
+<td class="py-3.5 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-medium">Đã xác nhận</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-6 font-body-md text-body-md text-on-surface-variant">5</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-primary font-semibold">SV2023005</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">Vũ Thị Hoa</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">QH-2023-I/CQ-KTPM1</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">hoa.vt2023005@edu.vn</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">15/08/2024 08:30</td>
+<td class="py-3.5 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-medium">Đã xác nhận</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 flex items-center justify-between border-t border-outline-variant/40 bg-surface-container-lowest">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Hiển thị 1 - 5 trong tổng số 58 sinh viên
+            </div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Trang trước" class="w-8 h-8 rounded-lg border border-outline-variant/60 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold" type="button">1</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant/60 text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant/60 text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low transition-colors" type="button">3</button>
+<span class="px-1 text-on-surface-variant font-body-sm text-body-sm">...</span>
+<button class="w-8 h-8 rounded-lg border border-outline-variant/60 text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low transition-colors" type="button">12</button>
+<button aria-label="Trang sau" class="w-8 h-8 rounded-lg border border-outline-variant/60 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body></html>

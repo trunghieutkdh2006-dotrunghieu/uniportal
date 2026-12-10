@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title th:text="${pageTitle != null ? pageTitle + ' - Cổng thông tin sinh viên' : 'Cổng thông tin sinh viên'}">Cổng
+    thông tin sinh viên</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "surface": "#f7f9fb",
+            "tertiary-container": "#272929",
+            "outline": "#767680",
+            "surface-container-highest": "#e0e3e5",
+            "surface-dim": "#d8dadc",
+            "background": "#f7f9fb",
+            "on-secondary-container": "#fefcff",
+            "surface-tint": "#4f5c8e",
+            "inverse-surface": "#2d3133",
+            "surface-container-low": "#f2f4f6",
+            "on-error": "#ffffff",
+            "surface-container": "#eceef0",
+            "on-tertiary-container": "#8f9090",
+            "on-primary-container": "#808dc2",
+            "surface-bright": "#f7f9fb",
+            "primary-container": "#172554",
+            "surface-container-high": "#e6e8ea",
+            "on-surface": "#191c1e",
+            "tertiary": "#121515",
+            "on-secondary-fixed": "#00174b",
+            "inverse-on-surface": "#eff1f3",
+            "on-background": "#191c1e",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-tertiary-fixed": "#1a1c1c",
+            "on-primary-fixed-variant": "#374475",
+            "secondary-container": "#316bf3",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#b7c4fd",
+            "on-primary-fixed": "#071747",
+            "primary-fixed": "#dce1ff",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#45464f",
+            "inverse-primary": "#b7c4fd",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c6c5d0",
+            "on-tertiary-fixed-variant": "#454747",
+            "secondary": "#0051d5",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e0e3e5",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "tertiary-fixed": "#e2e2e2",
+            "secondary-fixed": "#dbe1ff",
+            "primary": "#000f3f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  
+
+
+
+<style id="unified-sidebar-style">
+html, body {
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+aside {
+  position: fixed !important;
+  top: 0px !important;
+  left: 0px !important;
+  bottom: 0px !important;
+  height: 100vh !important;
+  width: 16rem !important;
+  margin: 0 !important;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: 50 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+body.sidebar-collapsed aside {
+  width: 5rem !important;
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+  overflow: visible !important;
+}
+body.sidebar-collapsed aside nav,
+body.sidebar-collapsed aside > div {
+  overflow: visible !important;
+}
+/* 1. Căn thẳng trục dọc 100% cho Logo, Avatar, các Icon menu và nút Mở rộng khi thu gọn */
+body.sidebar-collapsed aside > div:first-child {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 3.5rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 !important;
+}
+body.sidebar-collapsed aside > div:first-child > div:not(:first-child),
+body.sidebar-collapsed aside > div > div:first-child > div:first-child > div:not(:first-child) {
+  display: none !important;
+}
+body.sidebar-collapsed aside > div:nth-child(2) {
+  width: 3.5rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0.25rem 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.sidebar-collapsed aside > div:nth-child(2) > div:not(:first-child),
+body.sidebar-collapsed aside > div:nth-child(2) img + div {
+  display: none !important;
+}
+aside nav a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: all 0.2s ease !important;
+}
+aside nav a span:not(.material-symbols-outlined),
+#sidebar-footer-row button span:not(.material-symbols-outlined) {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+body.sidebar-collapsed aside nav a {
+  width: 3.5rem !important;
+  height: 2.85rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+body.sidebar-collapsed aside nav a span:not(.material-symbols-outlined) {
+  display: none !important;
+}
+/* Tooltip nổi sang bên phải khi di chuột qua icon lúc thu gọn */
+body.sidebar-collapsed aside nav a:hover span:not(.material-symbols-outlined) {
+  display: block !important;
+  position: absolute !important;
+  left: 4.15rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  padding: 0.4rem 0.75rem !important;
+  border-radius: 0.5rem !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2) !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+}
+body.sidebar-collapsed aside nav a:hover::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 3.85rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  border-width: 5px !important;
+  border-style: solid !important;
+  border-color: transparent #0f172a transparent transparent !important;
+  z-index: 99999 !important;
+}
+#sidebar-footer-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.5rem !important;
+  margin-top: auto !important;
+  padding-bottom: 0.25rem !important;
+}
+body.sidebar-collapsed #sidebar-footer-row {
+  width: 3.5rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  justify-content: center !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+body.sidebar-collapsed #sidebar-footer-row form {
+  display: none !important;
+}
+/* 2. Khóa đúng chiều rộng Header để chuông thông báo luôn nằm gọn trong mép phải màn hình */
+header {
+  position: fixed !important;
+  top: 0px !important;
+  right: 0px !important;
+  left: 0px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 4rem !important;
+  z-index: 40 !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.5) !important;
+  box-sizing: border-box !important;
+  transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+header > div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.md\:pl-64, .pl-64 {
+  height: 100vh !important;
+  width: 100% !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  padding-top: 4rem !important;
+  box-sizing: border-box !important;
+  transition: padding-left 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+@media (min-width: 768px) {
+  
+  .md\:pl-64, .pl-64 { padding-left: 16rem !important; }
+  header { left: 16rem !important; width: calc(100vw - 16rem) !important; }
+  body.sidebar-collapsed .md\:pl-64,
+  body.sidebar-collapsed .pl-64 { padding-left: 5rem !important; }
+  body.sidebar-collapsed header { left: 5rem !important; width: calc(100vw - 5rem) !important; }
+}
+
+/* Sửa chữ Cổng thông tin sinh viên không bị rớt dòng & khôi phục icon Chuông thông báo */
+header {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+header > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+}
+header > div > div:first-child {
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.25rem !important;
+}
+header > div > div:first-child > div:first-child {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+header > div > div:first-child > div:first-child .material-symbols-outlined {
+  display: none !important;
+}
+/* Khôi phục biểu tượng cái chuông ở góc phải Header */
+#bell-wrapper .material-symbols-outlined,
+#gv-bell-wrapper .material-symbols-outlined,
+header button .material-symbols-outlined {
+  display: inline-block !important;
+}
+
+/* 1. Căn thẳng hàng ngang avatar và tên sinh viên khi Sidebar mở rộng */
+body:not(.sidebar-collapsed) aside > div:nth-child(2) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+}
+body:not(.sidebar-collapsed) aside > div:nth-child(2) > div:last-child {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  margin-top: 0 !important;
+}
+
+/* 2. Ẩn icon mũ lặp trên Header & giữ chữ "Cổng thông tin sinh viên" thẳng 1 hàng ngang */
+header > div > div:first-child > div:first-child > span.material-symbols-outlined {
+  display: none !important;
+}
+header > div > div:first-child > div:first-child,
+header > div > div:first-child > div:first-child * {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  flex-shrink: 0 !important;
+}
+/* Giới hạn độ rộng ô tìm kiếm trên Header để nhường chỗ cho tiêu đề và chuông thông báo */
+
+
+/* 1. Tạo khoảng thở đều đặn (padding) cho Sidebar khi mở rộng, không bị dính sát viền */
+body:not(.sidebar-collapsed) aside {
+  padding: 1.25rem 1rem !important;
+}
+
+/* 2. Căn giữa theo chiều dọc (middle) giữa icon Logo và khối chữ UniPortal */
+aside > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  padding-left: 0.25rem !important;
+}
+aside > div:first-child > div:last-child {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  line-height: 1.25 !important;
+}
+
+/* 1. Tạo khoảng đệm trên/dưới thoáng đãng cho Sidebar ở cả 2 trạng thái */
+aside {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.25rem !important;
+}
+body.sidebar-collapsed aside {
+  padding: 1.25rem 0.75rem !important;
+}
+
+/* 2. Tăng khoảng cách giữa tiêu đề Header và ô tìm kiếm cho thoáng mắt */
+header > div > div:first-child {
+  gap: 1.75rem !important;
+}
+
+
+</style>
+
+
+
+
+
+
+
+
+
+
+<style id="sv-fullwidth-fix">
+/* 1. Ép toàn bộ khung chứa bên phải giãn 100% chiều rộng còn lại của màn hình */
+body {
+  display: block !important;
+  width: 100vw !important;
+}
+.md\:pl-64, .pl-64 {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100vh !important;
+}
+.md\:pl-64 > main, .pl-64 > main {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 1.75rem 2.25rem !important;
+  box-sizing: border-box !important;
+}
+/* 2. Hiện lại biểu tượng kính lúp trong ô tìm kiếm Header */
+header form span.material-symbols-outlined {
+  display: inline-block !important;
+  position: absolute !important;
+  left: 0.85rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #64748b !important;
+  font-size: 1.15rem !important;
+  z-index: 5 !important;
+}
+</style>
+
+
+
+<style id="sv-perfect-polish">
+/* 1. Khóa font chuẩn cho toàn bộ biểu tượng Material Symbols để không bao giờ bị biến thành chữ DASHBOARD */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  word-wrap: normal !important;
+  direction: ltr !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+/* 2. Căn giữa theo chiều dọc tên Đỗ Trung Hiếu so với ảnh đại diện trong Sidebar */
+aside > div:nth-child(2) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+}
+aside > div:nth-child(2) > div {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  margin-top: 0 !important;
+}
+
+/* 3. Đẩy cụm thông tin bên phải Header sát về mép phải và làm đầy đủ chiều rộng */
+header {
+  padding-left: 1.75rem !important;
+  padding-right: 1.75rem !important;
+}
+header > div {
+  max-width: 100% !important;
+  width: 100% !important;
+  justify-content: space-between !important;
+}
+</style>
+
+
+<style id="sidebar-no-flicker">
+html.sidebar-preload-collapsed aside,
+html.sidebar-preload-collapsed header,
+html.sidebar-preload-collapsed .md\:pl-64,
+html.sidebar-preload-collapsed .pl-64,
+html.sidebar-preload-collapsed .lg\:pl-64,
+html.sidebar-preload-collapsed .main-content-shift {
+  transition: none !important;
+}
+</style>
+
+</head>
+
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex" th:with="active=${active}">
+<script>
+if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage.getItem("adminSidebarCollapsed") === "true") {
+  document.documentElement.classList.add("sidebar-preload-collapsed");
+  document.body.classList.add("sidebar-collapsed");
+}
+</script>
+  <!-- SideNavBar -->
+  <aside
+    class="hidden md:flex flex-col h-screen w-64 p-space-gutter bg-white border-r border-outline-variant shadow-md fixed top-0 left-0 z-20">
+    <div class="flex items-center gap-space-sm mb-space-xl">
+      <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold">
+        <span class="material-symbols-outlined">school</span>
+      </div>
+      <div>
+        <h1 class="text-headline-md font-headline-md font-extrabold text-primary">UniPortal</h1>
+        <p class="text-body-sm text-on-surface-variant">Hệ thống quản lý</p>
+      </div>
+    </div>
+    <!-- User Mini Profile -->
+    <div class="flex items-center gap-3 p-3 mb-space-lg rounded-xl bg-surface border border-outline-variant/50">
+      <img class="w-10 h-10 rounded-full object-cover"
+        data-alt="A professional headshot portrait of a young Vietnamese university student named Nguyen Van An with a friendly expression, wearing a crisp dark polo shirt against a neutral soft grey office background with studio softbox lighting."
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ9xGZ_ThPVNus0d5-rgenIF4Ib4UPZmApzRexB2t9zUJ_4hwq2pmx1z7Z24AGCO9DADuij1EAgxufITIGCfgMtSjLchWFg7fsVHgQzhriL64KpELFtaFaH7O1jywerq0rVgkysQHYIrMAhGZkca1ZOdeVo0Ng5aU5Wo38FM-oVlx4AZecSkQ39ctTtB0dfRFe9QNXf1sP2dkE_NWlZXMNUPljvF2CJuAZPp436TL8"  th:src="${me?.avatarUrl != null ? me.avatarUrl : 'https://lh3.googleusercontent.com/aida-public/AB6AXuCJ9xGZ_ThPVNus0d5-rgenIF4Ib4UPZmApzRexB2t9zUJ_4hwq2pmx1z7Z24AGCO9DADuij1EAgxufITIGCfgMtSjLchWFg7fsVHgQzhriL64KpELFtaFaH7O1jywerq0rVgkysQHYIrMAhGZkca1ZOdeVo0Ng5aU5Wo38FM-oVlx4AZecSkQ39ctTtB0dfRFe9QNXf1sP2dkE_NWlZXMNUPljvF2CJuAZPp436TL8'}" />
+      <div class="overflow-hidden">
+        <h4 class="text-label-md font-label-md text-on-surface truncate">[[${me?.fullName}]]</h4>
+        <p class="text-body-sm text-on-surface-variant truncate">[[${me?.username}]]</p>
+      </div>
+    </div>
+    <!-- Nav Items -->
+    <nav class="flex-1 space-y-1 overflow-y-auto pr-1">
+      <!-- Tổng quan (Active) -->
+      <a th:href="@{/sv}"
+        th:class="${active == 'home'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="text-label-md">Tổng quan</span>
+      </a>
+      <!-- Danh sách học phần -->
+      <a th:href="@{/sv/courses}"
+        th:class="${active == 'courses'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
+        <span class="material-symbols-outlined">list</span>
+        <span class="text-label-md">Danh sách học phần</span>
+      </a>
+      <!-- Đăng ký học phần -->
+      <a th:href="@{/sv/register}"
+        th:class="${active == 'register'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
+        <span class="material-symbols-outlined">edit_calendar</span>
+        <span class="text-label-md">Đăng ký học phần</span>
+      </a>
+      <!-- Thời khóa biểu -->
+      <a th:href="@{/sv/schedule}"
+        th:class="${active == 'schedule'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
+        <span class="material-symbols-outlined">calendar_today</span>
+        <span class="text-label-md">Thời khóa biểu</span>
+      </a>
+      <!-- Lịch sử đăng ký -->
+      <a th:href="@{/sv/history}"
+        th:class="${active == 'history'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
+        <span class="material-symbols-outlined">history</span>
+        <span class="text-label-md">Lịch sử đăng ký</span>
+      </a>
+      <!-- Kết quả học tập -->
+      <a th:href="@{/sv/grades}"
+        th:class="${active == 'grades'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
+        <span class="material-symbols-outlined">school</span>
+        <span class="text-label-md">Kết quả học tập</span>
+      </a>
+      <!-- Thông báo -->
+      <!-- Hồ sơ cá nhân -->
+      <a th:href="@{/sv/profile}"
+        th:class="${active == 'profile'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
+        <span class="material-symbols-outlined">person</span>
+        <span class="text-label-md">Hồ sơ cá nhân</span>
+      </a>
+    </nav>
+    <!-- Logout -->
+    <div class="pt-4 border-t border-outline-variant/30">
+      <form th:action="@{/logout}" method="post" class="m-0"><button type="submit"
+          class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200 w-full text-left">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="text-label-md">Đăng xuất</span>
+        </button></form>
+    </div>
+  </aside>
+  <!-- Main Wrapper -->
+  <div class="flex-1 flex flex-col md:pl-64">
+    <!-- TopAppBar -->
+    <header style="position: fixed; top: 0; right: 0; z-index: 40; height: 4rem; background-color: #ffffff; border-bottom: 1px solid rgba(203, 213, 225, 0.5);" class="flex items-center px-8">
+      <div class="flex items-center justify-between w-full gap-6">
+        <div class="flex items-center gap-6 flex-1 min-w-0">
+          <div class="font-bold text-base text-slate-900 whitespace-nowrap shrink-0">Cổng thông tin sinh viên</div>
+          <form action="/sv/courses" method="get" class="relative flex-1 max-w-xl m-0">
+            <span class="material-symbols-outlined text-slate-400 text-[19px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="text" name="q" th:value="${q}" placeholder="Tìm kiếm môn học, mã lớp..." class="w-full h-9 pl-10 pr-4 rounded-xl bg-slate-100 border border-slate-200/70 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary transition-all" /></form>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          
+          <div class="hidden md:flex items-center gap-2">
+            <a href="/sv/register" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-primary bg-blue-50 hover:bg-blue-100 border border-blue-200/70 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">edit_calendar</span>
+              <span>Đăng ký học phần</span>
+            </a>
+            <a href="/sv/schedule" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">calendar_month</span>
+              <span>Thời khóa biểu</span>
+            </a>
+          </div>
+          <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-primary border border-blue-200/70">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>HK1 · 2026–2027</span>
+          </span>
+
+          <div class="relative" id="bell-wrapper">
+            <button onclick="document.getElementById('bell-dropdown').classList.toggle('hidden'); document.querySelectorAll('.bell-dot').forEach(el => el.remove());" aria-label="Thông báo" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" type="button">
+              <span class="material-symbols-outlined text-[21px]">notifications</span>
+              <span th:if="${hasNotes}" class="bell-dot absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-600 ring-2 ring-white"></span>
+            </button>
+            <div id="bell-dropdown" style="z-index: 9999;" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden text-left">
+              <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                <span class="font-bold text-sm text-slate-900">Thông báo của bạn</span>
+                <span th:if="${notes != null}" class="text-xs font-medium text-primary" th:text="${notes.size() + ' thông báo'}">0 thông báo</span>
+              </div>
+              <div th:if="${notes == null or notes.isEmpty()}" class="py-8 px-4 text-center text-xs text-slate-500">
+                Chưa có thông báo mới.
+              </div>
+              <div th:if="${notes != null and !notes.isEmpty()}" class="divide-y divide-slate-100 max-h-80 overflow-y-auto">
+                <a th:href="@{${item.label == 'Điểm mới' ? '/sv/grades' : (item.label == 'Nhắc nhở hạn ĐK' ? '/sv/register' : (item.value.contains('hủy') ? '/sv/history' : '/sv/schedule'))}}" th:each="item : ${notes}" class="p-3.5 hover:bg-slate-50 transition-colors flex items-start gap-3 block">
+                  <div class="w-8 h-8 rounded-full bg-blue-50 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-base">notifications_active</span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="text-xs font-medium text-slate-800" th:text="${item.value}">Nội dung</p>
+                    <span class="text-[11px] text-slate-500 mt-0.5 block" th:text="${item.label}">Loại</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          </div>
+      </div>
+    </header>
+    <!-- Content Canvas -->
+    <main class="flex-1 p-space-gutter md:p-margin space-y-space-lg max-w-7xl mx-auto w-full">
+      <div class="flex flex-col gap-space-lg">
+        <div th:if="${msg}" class="mb-4 p-3 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-body-md"
+          th:text="${msg}"></div>
+        <div th:if="${error}" class="mb-4 p-3 rounded-lg bg-error-container text-on-error-container text-body-md"
+          th:text="${error}"></div>
+        <div>
+          <h1 class="text-headline-md font-headline-md text-primary">Thời khóa biểu</h1>
+          <p class="text-body-md text-on-surface-variant"
+            th:text="${semester != null ? semester.name + ' - ' + semester.academicYear + ' · ' + credits + ' tín chỉ' : 'Chưa có học kỳ đang mở'}">
+          </p>
+        </div>
+        
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/30 shadow-sm mb-5">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-view-grid" onclick="switchScheduleView('grid')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-semibold shadow-sm transition-all">
+            <span class="material-symbols-outlined text-[17px]">calendar_view_week</span>
+            <span>TKB Tuần (Thứ - Tiết)</span>
+          </button>
+
+          <button type="button" id="btn-view-list" onclick="switchScheduleView('list')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-secondary-fixed text-xs font-semibold transition-all">
+            <span class="material-symbols-outlined text-[17px]">view_agenda</span>
+            <span>Danh sách theo thứ</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="shiftWeek(-7)" class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center hover:bg-primary-container transition-colors" title="Tuần trước">
+            <span class="material-symbols-outlined text-base">chevron_left</span>
+          </button>
+
+          <button type="button" onclick="resetWeek()" class="px-3 h-8 rounded-lg bg-secondary-fixed text-secondary text-xs font-bold hover:bg-secondary-fixed/80 transition-colors inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">today</span>
+            <span>Tuần hiện tại</span>
+          </button>
+
+          <button type="button" onclick="shiftWeek(7)" class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center hover:bg-primary-container transition-colors" title="Tuần sau">
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="printCleanTable()" class="ml-1 px-3 h-8 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors inline-flex items-center gap-1 print:hidden">
+            <span class="material-symbols-outlined text-sm">print</span>
+            <span>In TKB</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="schedule-grid-wrapper" class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/40 overflow-hidden mb-6">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse table-fixed min-w-[920px] text-xs">
+            <thead>
+              <tr class="bg-primary text-white text-center">
+                <th class="w-16 py-3 px-2 border-r border-white/15 font-bold">Tiết</th>
+
+                <th class="py-2.5 px-2 border-r border-white/15" data-day="2">
+                  <div class="font-bold text-sm">Thứ 2</div>
+                  <div class="text-[11px] text-blue-200 font-normal day-date"></div>
+                </th>
+
+                <th class="py-2.5 px-2 border-r border-white/15" data-day="3">
+                  <div class="font-bold text-sm">Thứ 3</div>
+                  <div class="text-[11px] text-blue-200 font-normal day-date"></div>
+                </th>
+
+                <th class="py-2.5 px-2 border-r border-white/15" data-day="4">
+                  <div class="font-bold text-sm">Thứ 4</div>
+                  <div class="text-[11px] text-blue-200 font-normal day-date"></div>
+                </th>
+
+                <th class="py-2.5 px-2 border-r border-white/15" data-day="5">
+                  <div class="font-bold text-sm">Thứ 5</div>
+                  <div class="text-[11px] text-blue-200 font-normal day-date"></div>
+                </th>
+
+                <th class="py-2.5 px-2 border-r border-white/15" data-day="6">
+                  <div class="font-bold text-sm">Thứ 6</div>
+                  <div class="text-[11px] text-blue-200 font-normal day-date"></div>
+                </th>
+
+                <th class="py-2.5 px-2 border-r border-white/15" data-day="7">
+                  <div class="font-bold text-sm">Thứ 7</div>
+                  <div class="text-[11px] text-blue-200 font-normal day-date"></div>
+                </th>
+
+                <th class="py-2.5 px-2" data-day="8">
+                  <div class="font-bold text-sm">Chủ nhật</div>
+                  <div class="text-[11px] text-blue-200 font-normal day-date"></div>
+                </th>
+              </tr>
+            </thead>
+
+            <tbody id="timetable-matrix-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+<div id="schedule-list-wrapper">
+<div th:each="g : ${days}"
+          class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+          <div class="px-4 py-3 bg-primary-container text-white text-label-md" th:text="${g.label}"></div>
+          <ul class="divide-y divide-outline-variant/20">
+            <li th:each="e : ${g.items}" class="p-4 grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+              <span class="font-semibold text-primary sm:col-span-2"
+                th:text="${e.section.subject.name + ' (' + e.section.code + ')'}"></span>
+              <span class="text-body-md text-on-surface-variant"
+                th:text="${e.section.periodLabel + (e.section.room == null ? '' : ' · ' + e.section.room)}"></span>
+              <span class="text-body-md text-on-surface-variant"
+                th:text="${e.section.lecturer == null ? 'Chưa phân công' : e.section.lecturer.fullName}"></span>
+            </li>
+          </ul>
+        </div>
+</div>
+
+        <div th:if="${#lists.isEmpty(days)}"
+          class="bg-surface-container-lowest rounded-xl p-8 text-center text-body-md text-on-surface-variant border border-outline-variant/30">
+          Bạn chưa có lớp học phần nào trong thời khóa biểu.
+        </div>
+      </div>
+
+    </main>
+    <!-- Footer -->
+    <footer
+      class="bg-surface-container-low border-t border-outline-variant/30 py-6 px-space-gutter text-center text-body-sm text-on-surface-variant mt-auto">
+      <p>© 2026 UniPortal — Cổng thông tin đào tạo & đăng ký tín chỉ.</p>
+    </footer>
+  </div>
+
+<script id="notification-close-script">
+
+document.addEventListener("click", function(e) {
+
+    [
+        "bell-wrapper",
+        "gv-bell-wrapper",
+        "admin-bell-wrapper"
+    ].forEach(function(id) {
+
+        var wrapper = document.getElementById(id);
+
+        if (wrapper && !wrapper.contains(e.target)) {
+
+            var dropdown =
+                wrapper.querySelector("[id$='-dropdown']");
+
+            if (dropdown) {
+                dropdown.classList.add("hidden");
+            }
+        }
+    });
+});
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+
+        [
+            "bell-wrapper",
+            "gv-bell-wrapper",
+            "admin-bell-wrapper"
+        ].forEach(function(id) {
+
+            var wrapper = document.getElementById(id);
+
+            if (wrapper) {
+
+                var dropdown =
+                    wrapper.querySelector("[id$='-dropdown']");
+
+                if (dropdown) {
+                    dropdown.classList.add("hidden");
+                }
+            }
+        });
+    }
+});
+
+</script>
+
+
+<script id="unified-sidebar-script">
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(function(){ document.documentElement.classList.remove("sidebar-preload-collapsed"); }, 80);
+  if (localStorage.getItem("uniportalSidebarCollapsed") === "true") {
+    document.body.classList.add("sidebar-collapsed");
+  }
+  var aside = document.querySelector("aside");
+  if (!aside || document.getElementById("sidebar-toggle-btn")) return;
+
+  var logoutForm = aside.querySelector('form[action$="/logout"]');
+  if (logoutForm && logoutForm.parentElement) {
+    var footerBox = logoutForm.parentElement;
+    footerBox.id = "sidebar-footer-row";
+    footerBox.className = "pt-3 mt-auto border-t border-outline-variant/30 flex items-center justify-between gap-2 w-full";
+    logoutForm.className = "m-0 flex-1";
+
+    var btn = document.createElement("button");
+    btn.id = "sidebar-toggle-btn";
+    btn.type = "button";
+    btn.title = "Thu gọn / Mở rộng menu";
+    btn.className = "hidden md:flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-low hover:bg-secondary-fixed text-on-surface-variant hover:text-secondary border border-outline-variant/40 transition-colors shrink-0";
+    var isCollapsed = document.body.classList.contains("sidebar-collapsed");
+    btn.innerHTML = '<span class="material-symbols-outlined text-[20px]" id="sidebar-toggle-icon">' + (isCollapsed ? "menu" : "menu_open") + '</span>';
+
+    btn.addEventListener("click", function() {
+      var collapsed = document.body.classList.toggle("sidebar-collapsed");
+      localStorage.setItem("uniportalSidebarCollapsed", collapsed);
+      document.getElementById("sidebar-toggle-icon").innerText = collapsed ? "menu" : "menu_open";
+    });
+    footerBox.appendChild(btn);
+  }
+});
+</script>
+
+
+
+<script id="timetable-matrix-script">
+
+var weekOffsetDays = 0;
+
+function switchScheduleView(mode) {
+  var grid = document.getElementById("schedule-grid-wrapper");
+  var list = document.getElementById("schedule-list-wrapper");
+  var btnG = document.getElementById("btn-view-grid");
+  var btnL = document.getElementById("btn-view-list");
+
+  if (!grid || !list || !btnG || !btnL) return;
+
+  if (mode === "grid") {
+    grid.classList.remove("hidden");
+    list.classList.add("hidden");
+
+    btnG.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-semibold shadow-sm transition-all";
+
+    btnL.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-secondary-fixed text-xs font-semibold transition-all";
+  } else {
+    grid.classList.add("hidden");
+    list.classList.remove("hidden");
+
+    btnL.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-semibold shadow-sm transition-all";
+
+    btnG.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-secondary-fixed text-xs font-semibold transition-all";
+  }
+}
+
+function updateWeekDates() {
+  var now = new Date();
+
+  now.setDate(now.getDate() + weekOffsetDays);
+
+  var day = now.getDay();
+  var diffToMon = (day === 0 ? -6 : 1 - day);
+  var monday = new Date(now);
+
+  monday.setDate(now.getDate() + diffToMon);
+
+  document.querySelectorAll("#schedule-grid-wrapper thead th[data-day]").forEach(function(th, idx) {
+    var d = new Date(monday);
+
+    d.setDate(monday.getDate() + idx);
+
+    var str = String(d.getDate()).padStart(2, "0") + "/" +
+              String(d.getMonth() + 1).padStart(2, "0") + "/" +
+              d.getFullYear();
+
+    var span = th.querySelector(".day-date");
+
+    if (span) span.innerText = str;
+  });
+}
+
+function shiftWeek(days) {
+  weekOffsetDays += days;
+  updateWeekDates();
+}
+
+function resetWeek() {
+  weekOffsetDays = 0;
+  updateWeekDates();
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(function(){ document.documentElement.classList.remove("sidebar-preload-collapsed"); }, 80);
+
+  document.querySelectorAll("main p").forEach(function(p) {
+    if (p.innerText.includes(" - 202")) {
+      p.innerText = p.innerText.replace(
+        /(- Năm học \d{4}-\d{4})\s*-\s*\d{4}-\d{4}/,
+        "$1"
+      );
+    }
+  });
+
+  var listContainer = document.getElementById("schedule-list-wrapper");
+  var events = [];
+
+  if (listContainer) {
+
+    listContainer.querySelectorAll("div").forEach(function(box) {
+
+      if (box.children.length < 2) return;
+
+      var header = box.firstElementChild;
+      var headerText = header.innerText.trim();
+      var mDay = headerText.match(/Thứ\s*(\d)/i);
+
+      var currentDay;
+
+      if (mDay) {
+        currentDay = parseInt(mDay[1]);
+      } else if (/^Chủ nhật/i.test(headerText)) {
+        currentDay = 8;
+      } else {
+        return;
+      }
+
+      for (var i = 1; i < box.children.length; i++) {
+
+        var rowText = box.children[i].innerText.trim();
+
+        var mTitle = rowText.match(/^([^\(\n]+)\(([^\)]+)\)/);
+
+        var mPeriod = rowText.match(/Tiết\s*(\d+)\s*-\s*(\d+)/i);
+
+        var mRoom = rowText.match(/·\s*([^\n]+)/);
+
+        var lines = rowText.split("\n").map(function(s) {
+          return s.trim();
+        }).filter(Boolean);
+
+        var lecturer = lines.length > 0
+          ? lines[lines.length - 1]
+          : "";
+
+        if (mTitle && mPeriod) {
+
+          events.push({
+            day: currentDay,
+            subject: mTitle[1].trim(),
+            code: mTitle[2].trim(),
+            start: parseInt(mPeriod[1]),
+            end: parseInt(mPeriod[2]),
+            room: mRoom ? mRoom[1].trim() : "P.Học",
+            lecturer: lecturer.includes("Tiết") ? "" : lecturer
+          });
+
+        }
+      }
+    });
+  }
+
+  var startTimes = {
+    1: "07g00",
+    2: "07g55",
+    3: "08g50",
+    4: "09g50",
+    5: "10g45",
+    6: "11g40",
+    7: "13g30",
+    8: "14g25",
+    9: "15g20",
+    10: "16g20",
+    11: "17g15",
+    12: "18g10"
+  };
+
+  var tbody = document.getElementById("timetable-matrix-body");
+
+  if (tbody) {
+
+    var skipCell = {};
+    var maxPeriod = 12;
+
+    events.forEach(function(ev) {
+      if (ev.end > maxPeriod) {
+        maxPeriod = ev.end;
+      }
+    });
+
+    for (var p = 1; p <= maxPeriod; p++) {
+
+      var tr = document.createElement("tr");
+
+      tr.className = (p === 6)
+        ? "border-b-2 border-slate-300"
+        : "";
+
+      var tdP = document.createElement("td");
+
+      tdP.className = "py-2.5 px-2 text-center font-bold text-slate-600 bg-slate-50/90 border-r border-slate-200";
+
+      tdP.innerText = p;
+
+      tr.appendChild(tdP);
+
+      for (var d = 2; d <= 8; d++) {
+
+        if (skipCell[p + "-" + d]) continue;
+
+        var ev = events.find(function(item) {
+          return item.day === d && item.start === p;
+        });
+
+        var td = document.createElement("td");
+
+        td.className = "p-1.5 border-r border-slate-200 align-top h-11";
+
+        if (ev) {
+
+          var span = Math.max(1, ev.end - ev.start + 1);
+
+          td.rowSpan = span;
+
+          for (var k = p + 1; k <= ev.end; k++) {
+            skipCell[k + "-" + d] = true;
+          }
+
+          td.innerHTML =
+            '<div class="h-full rounded-xl bg-blue-50/90 border-l-4 border-primary p-2.5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-1 text-left">' +
+
+              '<div>' +
+
+                '<div class="font-bold text-slate-900 text-xs"></div>' +
+
+                '<div class="font-bold text-rose-600 text-xs leading-snug mt-0.5"></div>' +
+
+              '</div>' +
+
+              '<div class="text-[11px] text-slate-600 space-y-0.5 mt-1 pt-1 border-t border-blue-200/60">' +
+
+                '<div>LHP: <span class="font-mono font-semibold text-primary"></span></div>' +
+
+                '<div>Số tiết: ' + span + ' | Tiết: ' + ev.start + '-' + ev.end + '</div>' +
+
+                '<div>Giờ bắt đầu: ' + (startTimes[ev.start] || "07g00") + '</div>' +
+
+                (ev.lecturer ? '<div class="lecturer-name"></div>' : '') +
+
+              '</div>' +
+
+            '</div>';
+
+          td.querySelector(".text-slate-900").textContent = ev.room;
+
+          td.querySelector(".text-rose-600").textContent = ev.subject;
+
+          td.querySelector(".font-mono").textContent = ev.code;
+
+          if (ev.lecturer) {
+            td.querySelector(".lecturer-name").textContent = "GV: " + ev.lecturer;
+          }
+
+        }
+
+        tr.appendChild(td);
+
+      }
+
+      tbody.appendChild(tr);
+
+    }
+  }
+
+  updateWeekDates();
+
+  if (listContainer && events.length > 0) {
+    switchScheduleView("grid");
+  } else if (listContainer) {
+    switchScheduleView("list");
+  }
+
+});
+
+</script>
+
+
+<script id="clean-print-script">
+function printCleanTable() {
+  var title = document.querySelector("main h1")?.innerText.trim() || "Thời khóa biểu";
+  var sub = document.querySelector("main p")?.innerText.trim() || "";
+  var grid = document.getElementById("schedule-grid-wrapper");
+  var tableEl = grid ? grid.querySelector("table") : document.querySelector("main table");
+  if (!tableEl) { window.print(); return; }
+
+  var win = window.open("", "_blank", "width=1150,height=800");
+  win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + title + '</title>');
+  win.document.write('<style>');
+  win.document.write('@page { size: landscape; margin: 10mm; }');
+  win.document.write('body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 0; padding: 12px; }');
+  win.document.write('h1 { font-size: 20px; margin: 0 0 4px 0; color: #0f172a; }');
+  win.document.write('p { font-size: 12px; color: #475569; margin: 0 0 14px 0; }');
+  win.document.write('table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; }');
+  win.document.write('th { background-color: #0f294a !important; color: #ffffff !important; padding: 8px 4px; border: 1px solid #cbd5e1; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }');
+  win.document.write('td { border: 1px solid #cbd5e1; padding: 4px; vertical-align: top; height: 34px; }');
+  win.document.write('td:first-child { text-align: center; font-weight: bold; background-color: #f8fafc !important; width: 42px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }');
+  win.document.write('td > div { background-color: #eff6ff !important; border-left: 3px solid #1d4ed8; padding: 6px; border-radius: 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }');
+  win.document.write('.text-rose-600 { color: #e11d48; font-weight: bold; }');
+  win.document.write('.text-primary { color: #1d4ed8; font-weight: bold; }');
+  win.document.write('</style></head><body>');
+  win.document.write('<h1>' + title + '</h1><p>' + sub + '</p>');
+  win.document.write(tableEl.outerHTML);
+  win.document.write('
+
+<script id="sync-hdr-user-js">
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(function(){ document.documentElement.classList.remove("sidebar-preload-collapsed"); }, 80);
+  var nameEl = document.getElementById("hdr-user-name");
+  if (nameEl) {
+    if (nameEl.innerText.trim() !== "Tài khoản") {
+      var av0 = document.getElementById("hdr-user-avatar");
+      if (av0) av0.innerText = nameEl.innerText.trim().split(" ").pop().charAt(0).toUpperCase();
+    }
+  }
+  if (nameEl && nameEl.innerText.trim() === "Tài khoản") {
+    var sideCard = document.querySelector("aside > div:nth-child(2)");
+    if (sideCard) {
+      var texts = sideCard.innerText.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+      if (texts.length >= 1) {
+        nameEl.innerText = texts[0];
+        var avEl = document.getElementById("hdr-user-avatar");
+        if (avEl) avEl.innerText = texts[0].split(" ").pop().charAt(0).toUpperCase();
+      }
+      if (texts.length >= 2) {
+        var codeEl = document.getElementById("hdr-user-code");
+        if (codeEl) codeEl.innerText = texts[1];
+      }
+    }
+  }
+});
+document.addEventListener("click", function(e) {
+  var w = document.getElementById("bell-wrapper");
+  if (w && !w.contains(e.target)) {
+    var d = document.getElementById("bell-dropdown");
+    if (d) d.classList.add("hidden");
+  }
+});
+</script>
+
+
+</body></html>');
+  win.document.close();
+  win.focus();
+  setTimeout(function() { win.print(); win.close(); }, 250);
+}
+</script>
+
+</body>
+
+</html>

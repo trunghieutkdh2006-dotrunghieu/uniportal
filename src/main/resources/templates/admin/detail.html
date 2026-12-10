@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title th:text="${pageTitle != null ? pageTitle + ' - Cổng Quản Trị Đào Tạo' : 'Cổng Quản Trị Đào Tạo'}">Cổng Quản Trị Đào Tạo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#dbe1ff",
+            "on-surface-variant": "#45464f",
+            "surface-variant": "#e0e3e5",
+            "on-primary-container": "#808dc2",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#374475",
+            "on-background": "#191c1e",
+            "secondary": "#0051d5",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#454747",
+            "primary": "#000f3f",
+            "tertiary": "#121515",
+            "secondary-container": "#316bf3",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-high": "#e6e8ea",
+            "inverse-primary": "#b7c4fd",
+            "outline": "#767680",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#fefcff",
+            "on-surface": "#191c1e",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "primary-container": "#172554",
+            "surface-container": "#eceef0",
+            "inverse-on-surface": "#eff1f3",
+            "tertiary-container": "#272929",
+            "surface-bright": "#f7f9fb",
+            "surface-tint": "#4f5c8e",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "tertiary-fixed": "#e2e2e2",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#1a1c1c",
+            "primary-fixed": "#dce1ff",
+            "surface-container-highest": "#e0e3e5",
+            "on-tertiary-container": "#8f9090",
+            "outline-variant": "#c6c5d0",
+            "surface-dim": "#d8dadc",
+            "surface-container-low": "#f2f4f6",
+            "surface": "#f7f9fb",
+            "error": "#ba1a1a",
+            "background": "#f7f9fb",
+            "on-primary-fixed": "#071747",
+            "primary-fixed-dim": "#b7c4fd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+html, body {
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+header {
+  position: fixed !important;
+  top: 0px !important;
+  right: 0px !important;
+  left: 0px !important;
+  height: 4rem !important;
+  z-index: 9999 !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.5) !important;
+}
+@media (min-width: 1024px) {
+  header { left: 16rem !important; }
+}
+.lg\:pl-64 {
+  height: 100vh !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  padding-top: 4rem !important;
+}
+</style>
+
+
+
+
+<style id="sidebar-master-style">
+aside {
+  position: fixed !important;
+  top: 0px !important;
+  left: 0px !important;
+  bottom: 0px !important;
+  height: 100vh !important;
+  width: 16rem !important;
+  margin: 0 !important;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: 50 !important;
+}
+body.sidebar-collapsed aside {
+  width: 5rem !important;
+  overflow: visible !important;
+}
+body.sidebar-collapsed aside > div,
+body.sidebar-collapsed aside > div > div:first-child,
+body.sidebar-collapsed aside nav {
+  overflow: visible !important;
+}
+/* Khóa cố định khối Logo trên cùng để không bị tụt xuống hay cắt chữ */
+aside > div > div:first-child > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  min-height: 2.75rem !important;
+}
+aside > div > div:first-child > div:first-child > div:first-child {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  min-width: 2.5rem !important;
+  flex-shrink: 0 !important;
+}
+body.sidebar-collapsed aside > div > div:first-child > div:first-child > div:not(:first-child) {
+  display: none !important;
+}
+/* Khóa cố định tọa độ X và Y của các biểu tượng trong <nav> */
+aside nav a,
+body.sidebar-collapsed aside nav a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding-left: 0.85rem !important;
+  padding-right: 0.85rem !important;
+}
+body.sidebar-collapsed aside nav a span:not(.material-symbols-outlined) {
+  display: none !important;
+}
+/* Hiện Tooltip nổi sang bên phải khi di chuột qua icon lúc thu gọn */
+body.sidebar-collapsed aside nav a:hover span:not(.material-symbols-outlined) {
+  display: block !important;
+  position: absolute !important;
+  left: 4.5rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  padding: 0.4rem 0.75rem !important;
+  border-radius: 0.5rem !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2) !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+}
+body.sidebar-collapsed aside nav a:hover::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 4.2rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  border-width: 5px !important;
+  border-style: solid !important;
+  border-color: transparent #0f172a transparent transparent !important;
+  z-index: 99999 !important;
+}
+/* Căn hàng ngang Đăng xuất và nút Thu gọn/Mở rộng ở đáy */
+#sidebar-footer-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.5rem !important;
+}
+body.sidebar-collapsed #sidebar-footer-row {
+  justify-content: flex-start !important;
+  padding-left: 0.45rem !important;
+}
+body.sidebar-collapsed #sidebar-footer-row form {
+  display: none !important;
+}
+/* Dịch chuyển phần nội dung bên phải khớp với chiều rộng Sidebar */
+header, .main-content-shift {
+  transition: padding-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), left 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+@media (min-width: 1024px) {
+  body.sidebar-collapsed .main-content-shift {
+    padding-left: 5rem !important;
+  }
+  body.sidebar-collapsed header {
+    left: 5rem !important;
+  }
+}
+</style>
+
+
+
+<style id="sidebar-smooth-expand">
+/* Chống rớt dòng (nháy dọc) trong lúc thanh menu đang trượt mở rộng từ trái sang phải */
+aside nav a span:not(.material-symbols-outlined),
+aside > div > div:first-child > div:first-child > div:not(:first-child),
+aside > div > div:first-child > div:first-child > div:not(:first-child) > *,
+#sidebar-footer-row button span:not(.material-symbols-outlined) {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+aside > div > div:first-child {
+  overflow-x: hidden !important;
+}
+body.sidebar-collapsed aside > div > div:first-child {
+  overflow: visible !important;
+}
+</style>
+
+
+
+<style id="sidebar-no-flicker">
+html.sidebar-preload-collapsed aside,
+html.sidebar-preload-collapsed header,
+html.sidebar-preload-collapsed .md\:pl-64,
+html.sidebar-preload-collapsed .pl-64,
+html.sidebar-preload-collapsed .lg\:pl-64,
+html.sidebar-preload-collapsed .main-content-shift {
+  transition: none !important;
+}
+</style>
+
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed" th:with="active=${active}">
+<script>
+if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage.getItem("adminSidebarCollapsed") === "true") {
+  document.documentElement.classList.add("sidebar-preload-collapsed");
+  document.body.classList.add("sidebar-collapsed");
+}
+</script>
+<!-- Left SideNavBar -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none z-40 transition-transform duration-200 -translate-x-full lg:translate-x-0" id="sidebar">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<!-- Top Brand & Nav Links -->
+<div class="flex flex-col gap-6 overflow-hidden">
+<!-- Brand Anchor -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight leading-snug">Cổng Quản Trị Đào Tạo</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">[[${me?.fullName}]]</span>
+</div>
+</div>
+<!-- Navigation Tabs (12 items) -->
+<nav class="flex flex-col gap-1 overflow-y-auto nav-scrollbar pr-1">
+<a th:href="@{/admin}" th:class="${active == 'dashboard'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md leading-snug">Dashboard</span>
+</a>
+<a th:href="@{/admin/accounts}" th:class="${active == 'accounts'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý tài khoản</span>
+</a>
+<a th:href="@{/admin/students}" th:class="${active == 'students'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý sinh viên</span>
+</a>
+<a th:href="@{/admin/lecturers}" th:class="${active == 'lecturers'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">person_search</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý giảng viên</span>
+</a>
+<a th:href="@{/admin/faculties}" th:class="${active == 'faculties'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý khoa</span>
+</a>
+<a th:href="@{/admin/majors}" th:class="${active == 'majors'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý ngành</span>
+</a>
+<a th:href="@{/admin/subjects}" th:class="${active == 'subjects'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý môn học</span>
+</a>
+<a th:href="@{/admin/semesters}" th:class="${active == 'semesters'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý học kỳ</span>
+</a>
+<a th:href="@{/admin/sections}" th:class="${active == 'sections'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">class</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý lớp học phần</span>
+</a>
+<a th:href="@{/admin/enrollments}" th:class="${active == 'enrollments'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">how_to_reg</span>
+<span class="font-label-md text-label-md leading-snug">Quản lý đăng ký</span>
+</a>
+<a th:href="@{/admin/reports}" th:class="${active == 'reports'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md text-label-md leading-snug">Thống kê báo cáo</span>
+</a>
+<a th:href="@{/admin/settings}" th:class="${active == 'settings'} ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98'">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md leading-snug">Cài đặt hệ thống</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4">
+<form th:action="@{/logout}" method="post" class="m-0"><button type="submit" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-error hover:bg-error-container/40 transition-all duration-200 active:scale-98 w-full text-left">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Đăng xuất</span>
+</button></form>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="lg:pl-64 main-content-shift flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 docked full-width bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto">
+<!-- Left: Mobile Menu Toggle + Search Bar -->
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<button class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<form method="get" th:action="@{/search}" class="w-full m-0"><input name="q" th:value="${q}" class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low border-none focus:ring-2 focus:ring-secondary text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant transition-all" placeholder="Tìm kiếm sinh viên, mã lớp học phần, giảng viên..." type="text"/></form>
+</div>
+</div>
+<!-- Right: Product Name (subtle on desktop) + Notifications + Admin Avatar -->
+<div class="flex items-center gap-5">
+<span class="hidden xl:inline-block font-headline-sm text-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight">Cổng Quản Trị Đào Tạo</span>
+<div class="relative mr-4" id="admin-bell-wrapper">
+  <button onclick="document.getElementById('admin-bell-dropdown').classList.toggle('hidden'); fetch('/admin/notifications/mark-read'); document.querySelectorAll('.admin-bell-dot').forEach(el => el.remove());" aria-label="Thông báo" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-98" type="button">
+    <span class="material-symbols-outlined">notifications</span>
+    <span th:if="${hasNotes}" class="admin-bell-dot absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+  </button>
+  <div id="admin-bell-dropdown" style="z-index: 9999;" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-surface-variant overflow-hidden">
+    <div class="px-4 py-3 border-b border-surface-variant flex items-center justify-between">
+      <span class="font-bold text-base text-on-surface">Thông báo hệ thống</span>
+      <span th:if="${hasNotes}" class="text-xs font-medium text-secondary" th:text="${notes.size() + ' thông báo'}">0 thông báo</span>
+    </div>
+    <div th:if="${notes == null or notes.isEmpty()}" class="py-10 px-4 text-center text-sm text-on-surface-variant">
+      Chưa có hoạt động mới.
+    </div>
+    <div th:if="${notes != null and !notes.isEmpty()}" class="divide-y divide-surface-variant max-h-80 overflow-y-auto">
+      <div th:each="item : ${notes}" class="p-4 hover:bg-surface-container-low transition-colors flex items-start gap-3" th:attr="data-notification-link=@{${item.label == 'Cảnh báo sĩ số' ? '/admin/sections' : '/admin/enrollments'}}" role="link" tabindex="0" style="cursor:pointer;" onclick="window.location.href=this.dataset.notificationLink" onkeydown="if(event.key==='Enter'){window.location.href=this.dataset.notificationLink;}">
+        <div class="w-8 h-8 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center shrink-0 mt-0.5" th:classappend="${item.label == 'Cảnh báo sĩ số' or item.label == 'Nhắc nhở hạn ĐK' ? '!bg-amber-100 !text-amber-700' : ''}">
+          <span class="material-symbols-outlined text-base">notifications_active</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-on-surface" th:text="${item.value}">Nội dung thông báo</p>
+          <span class="text-xs text-on-surface-variant mt-1 block" th:text="${item.label}">Thời gian</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="flex items-center gap-3 pl-2 border-l border-outline-variant/40">
+    <img alt="Admin" class="w-9 h-9 rounded-full object-cover ring-2 ring-secondary-fixed" src="https://googleusercontent.com" th:src="${me?.avatarUrl != null ? me.avatarUrl : 'https://googleusercontent.com'}" />
+  </div>
+
+</div>
+</div>
+</header>
+<!-- Main Dashboard Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 lg:px-8 py-8 flex flex-col gap-8">
+<div class="flex flex-col gap-6">
+  <div th:if="${msg}" class="mb-4 p-3 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-body-md" th:text="${msg}"></div>
+<div th:if="${error}" class="mb-4 p-3 rounded-lg bg-error-container text-on-error-container text-body-md" th:text="${error}"></div>
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <a th:href="${base}" class="text-label-md text-secondary hover:underline">← Quay lại danh sách</a>
+      <h1 class="text-headline-md font-headline-md text-primary mt-1" th:text="${detail.title}">Chi tiết</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <a th:if="${canEdit}" th:href="${base + '/' + id + '/edit'}" class="px-4 py-2 rounded-lg bg-secondary text-on-secondary text-label-md hover:bg-primary-container transition-colors">Chỉnh sửa</a>
+      <form th:if="${canDelete}" th:action="${base + '/' + id + '/delete'}" method="post" class="m-0"
+            onsubmit="return confirm('Bạn có chắc chắn muốn thực hiện thao tác này?');">
+        <button type="submit" class="px-4 py-2 rounded-lg bg-error-container text-on-error-container text-label-md" th:text="${deleteLabel}">Xóa</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-6">
+    <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+      <div th:each="kv : ${detail.items}" class="flex flex-col gap-1 border-b border-outline-variant/20 pb-3">
+        <dt class="text-label-sm text-on-surface-variant" th:text="${kv.label}"></dt>
+        <dd class="text-body-md text-primary font-medium" th:text="${kv.value}"></dd>
+      </div>
+    </dl>
+  </div>
+
+  <div th:if="${detail.relatedTitle != null}" class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+    <div class="p-4 border-b border-outline-variant/30">
+      <h2 class="text-headline-sm font-headline-sm text-primary" th:text="${detail.relatedTitle}">Liên quan</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-container-low text-label-sm text-on-surface-variant">
+          <tr><th class="p-3.5 pl-4" th:each="h : ${detail.relatedHeaders}" th:text="${h}">Cột</th><th class="p-3.5 pr-4 text-right">Xem</th></tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/20 text-body-md">
+          <tr th:each="r : ${detail.related}" class="hover:bg-surface-container-low/60">
+            <td class="p-3.5 pl-4" th:each="c : ${r.cells}" th:text="${c}"></td>
+            <td class="p-3.5 pr-4 text-right"><a th:href="${detail.relatedBase + '/' + r.id}" class="text-secondary hover:underline text-label-md">Mở</a></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(detail.related)}"><td class="p-6 text-center text-on-surface-variant" colspan="6">Chưa có dữ liệu.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    if (mobileMenuBtn && sidebar) {
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+      });
+    }
+  </script>
+
+<script id="notification-close-script">
+
+document.addEventListener("click", function(e) {
+
+    [
+        "bell-wrapper",
+        "gv-bell-wrapper",
+        "admin-bell-wrapper"
+    ].forEach(function(id) {
+
+        var wrapper = document.getElementById(id);
+
+        if (wrapper && !wrapper.contains(e.target)) {
+
+            var dropdown =
+                wrapper.querySelector("[id$='-dropdown']");
+
+            if (dropdown) {
+                dropdown.classList.add("hidden");
+            }
+        }
+    });
+});
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+
+        [
+            "bell-wrapper",
+            "gv-bell-wrapper",
+            "admin-bell-wrapper"
+        ].forEach(function(id) {
+
+            var wrapper = document.getElementById(id);
+
+            if (wrapper) {
+
+                var dropdown =
+                    wrapper.querySelector("[id$='-dropdown']");
+
+                if (dropdown) {
+                    dropdown.classList.add("hidden");
+                }
+            }
+        });
+    }
+});
+
+</script>
+
+
+
+
+<script id="sidebar-collapse-script">
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(function(){ document.documentElement.classList.remove("sidebar-preload-collapsed"); }, 80);
+  if (localStorage.getItem("adminSidebarCollapsed") === "true") {
+    document.body.classList.add("sidebar-collapsed");
+  }
+  var aside = document.querySelector("aside");
+  if (!aside) return;
+
+  var oldBtn = document.getElementById("sidebar-toggle-btn");
+  if (oldBtn) oldBtn.remove();
+
+  var logoutForm = aside.querySelector('form[action$="/logout"]');
+  if (logoutForm && logoutForm.parentElement) {
+    var footerBox = logoutForm.parentElement;
+    footerBox.id = "sidebar-footer-row";
+    footerBox.className = "pt-3 mt-auto border-t border-outline-variant/30 flex items-center justify-between gap-2 w-full";
+    logoutForm.className = "m-0 flex-1";
+
+    var btn = document.createElement("button");
+    btn.id = "sidebar-toggle-btn";
+    btn.type = "button";
+    btn.title = "Thu gọn / Mở rộng menu";
+    btn.className = "hidden lg:flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-low hover:bg-secondary-fixed text-on-surface-variant hover:text-secondary border border-outline-variant/40 transition-colors shrink-0 cursor-pointer";
+    var isCollapsed = document.body.classList.contains("sidebar-collapsed");
+    btn.innerHTML = '<span class="material-symbols-outlined text-[20px]" id="sidebar-toggle-icon">' + (isCollapsed ? "menu" : "menu_open") + '</span>';
+
+    btn.addEventListener("click", function() {
+      var collapsed = document.body.classList.toggle("sidebar-collapsed");
+      localStorage.setItem("adminSidebarCollapsed", collapsed);
+      document.getElementById("sidebar-toggle-icon").innerText = collapsed ? "menu" : "menu_open";
+    });
+    footerBox.appendChild(btn);
+  }
+});
+</script>
+
+
+<script id="clean-print-script">
+function printCleanTable() {
+  var title = document.querySelector("main h1")?.innerText.trim() || "Thời khóa biểu";
+  var sub = document.querySelector("main p")?.innerText.trim() || "";
+  var grid = document.getElementById("schedule-grid-wrapper");
+  var tableEl = grid ? grid.querySelector("table") : document.querySelector("main table");
+  if (!tableEl) { window.print(); return; }
+
+  var win = window.open("", "_blank", "width=1150,height=800");
+  win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + title + '</title>');
+  win.document.write('<style>');
+  win.document.write('@page { size: landscape; margin: 10mm; }');
+  win.document.write('body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 0; padding: 12px; }');
+  win.document.write('h1 { font-size: 20px; margin: 0 0 4px 0; color: #0f172a; }');
+  win.document.write('p { font-size: 12px; color: #475569; margin: 0 0 14px 0; }');
+  win.document.write('table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; }');
+  win.document.write('th { background-color: #0f294a !important; color: #ffffff !important; padding: 8px 4px; border: 1px solid #cbd5e1; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }');
+  win.document.write('td { border: 1px solid #cbd5e1; padding: 4px; vertical-align: top; height: 34px; }');
+  win.document.write('td:first-child { text-align: center; font-weight: bold; background-color: #f8fafc !important; width: 42px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }');
+  win.document.write('td > div { background-color: #eff6ff !important; border-left: 3px solid #1d4ed8; padding: 6px; border-radius: 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }');
+  win.document.write('.text-rose-600 { color: #e11d48; font-weight: bold; }');
+  win.document.write('.text-primary { color: #1d4ed8; font-weight: bold; }');
+  win.document.write('</style></head><body>');
+  win.document.write('<h1>' + title + '</h1><p>' + sub + '</p>');
+  win.document.write(tableEl.outerHTML);
+  win.document.write('</body></html>');
+  win.document.close();
+  win.focus();
+  setTimeout(function() { win.print(); win.close(); }, 250);
+}
+</script>
+
+</body></html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý tài khoản - Cổng Quản Trị Đào Tạo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "tertiary": "#121515",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef0",
+            "error": "#ba1a1a",
+            "surface-bright": "#f7f9fb",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e0e3e5",
+            "on-error-container": "#93000a",
+            "primary-container": "#172554",
+            "outline-variant": "#c6c5d0",
+            "on-tertiary-fixed": "#1a1c1c",
+            "on-primary-fixed": "#071747",
+            "inverse-on-surface": "#eff1f3",
+            "surface-dim": "#d8dadc",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#0051d5",
+            "inverse-primary": "#b7c4fd",
+            "on-surface": "#191c1e",
+            "tertiary-container": "#272929",
+            "on-surface-variant": "#45464f",
+            "outline": "#767680",
+            "secondary-fixed": "#dbe1ff",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "surface-container-low": "#f2f4f6",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-tertiary-fixed-variant": "#454747",
+            "on-secondary-container": "#fefcff",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "on-secondary-fixed": "#00174b",
+            "surface": "#f7f9fb",
+            "on-primary-fixed-variant": "#374475",
+            "background": "#f7f9fb",
+            "on-tertiary-container": "#8f9090",
+            "secondary-container": "#316bf3",
+            "primary-fixed": "#dce1ff",
+            "surface-tint": "#4f5c8e",
+            "inverse-surface": "#2d3133",
+            "tertiary-fixed": "#e2e2e2",
+            "on-background": "#191c1e",
+            "primary-fixed-dim": "#b7c4fd",
+            "on-primary": "#ffffff",
+            "primary": "#000f3f",
+            "on-primary-container": "#808dc2",
+            "surface-container-high": "#e6e8ea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none z-30 flex flex-col justify-between">
+<div class="flex flex-col justify-between h-full px-4 py-6 overflow-y-auto">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-headline-sm">school</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md font-bold text-primary dark:text-inverse-primary truncate">Cổng Quản Trị Đào Tạo</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Quản trị viên Hệ thống</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">dashboard</span>
+<span class="truncate">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-fixed/50 text-secondary dark:text-secondary-fixed font-bold transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+<span class="truncate">Quản lý tài khoản</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">school</span>
+<span class="truncate">Quản lý sinh viên</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">person_search</span>
+<span class="truncate">Quản lý giảng viên</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">account_balance</span>
+<span class="truncate">Quản lý khoa</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">category</span>
+<span class="truncate">Quản lý ngành</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">menu_book</span>
+<span class="truncate">Quản lý môn học</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">calendar_month</span>
+<span class="truncate">Quản lý học kỳ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">class</span>
+<span class="truncate">Quản lý lớp học phần</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">how_to_reg</span>
+<span class="truncate">Quản lý đăng ký</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">bar_chart</span>
+<span class="truncate">Thống kê báo cáo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">settings</span>
+<span class="truncate">Cài đặt hệ thống</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4 mt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-error hover:bg-error-container/40 transition-all duration-200 active:scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-title-md">logout</span>
+<span>Đăng xuất</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto">
+<!-- Left: Search Bar -->
+<div class="flex items-center gap-6">
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low rounded-lg border border-outline-variant/50 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:bg-surface-container-lowest transition-all" placeholder="Tìm kiếm nhanh chức năng, mã số..." type="text"/>
+</div>
+</div>
+<!-- Right: Notifications & Admin Profile -->
+<div class="flex items-center gap-4">
+<button aria-label="Thông báo" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md font-bold">
+              QT
+            </div>
+<div class="text-left">
+<div class="font-label-md text-label-md font-semibold text-on-surface">Quản trị viên Hệ thống</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Phòng Đào tạo</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-8 py-6 space-y-6">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<a class="hover:text-secondary transition-colors" href="#">Trang chủ</a>
+<span class="material-symbols-outlined text-body-sm">chevron_right</span>
+<span class="text-on-surface font-semibold">Quản lý tài khoản</span>
+</nav>
+<!-- Page Header -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">QUẢN LÝ TÀI KHOẢN</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Quản lý tài khoản truy cập, phân quyền vai trò và trạng thái bảo mật của người dùng toàn hệ thống.
+          </p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary hover:bg-surface-container-low font-label-md text-label-md font-semibold transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-title-md">download</span>
+<span>Xuất Excel</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-secondary text-on-secondary hover:bg-primary-container font-label-md text-label-md font-semibold shadow-sm transition-all duration-200 active:scale-98" onclick="openCreateModal()" type="button">
+<span class="material-symbols-outlined text-title-md">add</span>
+<span>Tạo tài khoản mới</span>
+</button>
+</div>
+</div>
+<!-- Quick KPI / Summary Row (4 compact cards) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Tổng số tài khoản -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Tổng số tài khoản</div>
+<div class="font-headline-md text-headline-md text-primary mt-1">15.520</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">group</span>
+</div>
+</div>
+<!-- Card 2: Đang hoạt động -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Đang hoạt động</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-headline-md text-headline-md text-on-surface">15.180</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+</div>
+<!-- Card 3: Tạm khóa -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Tạm khóa</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="font-headline-md text-headline-md text-on-surface">285</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined">lock</span>
+</div>
+</div>
+<!-- Card 4: Chờ kích hoạt -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Chờ kích hoạt</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-headline-md text-headline-md text-on-surface">55</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined">hourglass_top</span>
+</div>
+</div>
+</section>
+<!-- Filter & Search Bar Card -->
+<section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+<div class="md:col-span-6 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" id="tableSearch" placeholder="Tìm kiếm theo tên đăng nhập, họ tên hoặc email..." type="text"/>
+</div>
+<div class="md:col-span-3">
+<select class="w-full px-3 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" id="roleFilter">
+<option value="all">Tất cả vai trò</option>
+<option value="Quản trị viên">Admin</option>
+<option value="Giảng viên">Giảng viên</option>
+<option value="Sinh viên">Sinh viên</option>
+<option value="Chuyên viên ĐT">Phòng Đào tạo</option>
+</select>
+</div>
+<div class="md:col-span-3">
+<select class="w-full px-3 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" id="statusFilter">
+<option value="all">Tất cả trạng thái</option>
+<option value="Đang hoạt động">Đang hoạt động</option>
+<option value="Tạm khóa">Tạm khóa</option>
+<option value="Chờ kích hoạt">Chờ kích hoạt</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Data Table Card -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/60">
+<th class="py-3.5 px-4 font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider w-14">STT</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider">Tên đăng nhập</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider">Họ và tên</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider">Email</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider">Vai trò</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider">Trạng thái</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider">Lần đăng nhập cuối</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider text-right">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40" id="accountTableBody">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-role="Quản trị viên" data-status="Đang hoạt động">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">1</td>
+<td class="py-3.5 px-4 font-label-md text-label-md font-semibold text-primary">admin01</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0">AD</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">Nguyễn Hoàng Nam</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">admin@vnu.edu.vn</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-primary-fixed text-on-primary-fixed">Quản trị viên</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Đang hoạt động
+                  </span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">14/05/2024 15:30</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Xem chi tiết" type="button">
+<span class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" title="Chỉnh sửa" type="button">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Đặt lại mật khẩu" type="button">
+<span class="material-symbols-outlined text-title-md">key</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-role="Giảng viên" data-status="Đang hoạt động">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">2</td>
+<td class="py-3.5 px-4 font-label-md text-label-md font-semibold text-primary">GV00124</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0">TM</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">Trần Văn Minh</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">minh.tv@vnu.edu.vn</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed-variant">Giảng viên</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Đang hoạt động
+                  </span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">14/05/2024 14:12</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Xem chi tiết" type="button">
+<span class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" title="Chỉnh sửa" type="button">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Khóa tài khoản" type="button">
+<span class="material-symbols-outlined text-title-md">lock</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-role="Sinh viên" data-status="Đang hoạt động">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">3</td>
+<td class="py-3.5 px-4 font-label-md text-label-md font-semibold text-primary">21020001</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0">NA</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">Nguyễn Văn An</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">an.nv21020001@vnu.edu.vn</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container-high text-on-surface-variant">Sinh viên</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Đang hoạt động
+                  </span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">14/05/2024 11:45</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Xem chi tiết" type="button">
+<span class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" title="Chỉnh sửa" type="button">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Khóa tài khoản" type="button">
+<span class="material-symbols-outlined text-title-md">lock</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-role="Chuyên viên ĐT" data-status="Đang hoạt động">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">4</td>
+<td class="py-3.5 px-4 font-label-md text-label-md font-semibold text-primary">pdt_huong</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0">LH</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">Lê Thị Thu Hương</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">huong.lt@vnu.edu.vn</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-primary-fixed text-on-primary-fixed-variant">Chuyên viên ĐT</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Đang hoạt động
+                  </span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">14/05/2024 09:20</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Xem chi tiết" type="button">
+<span class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" title="Chỉnh sửa" type="button">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Đặt lại mật khẩu" type="button">
+<span class="material-symbols-outlined text-title-md">key</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-role="Giảng viên" data-status="Tạm khóa">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">5</td>
+<td class="py-3.5 px-4 font-label-md text-label-md font-semibold text-primary">GV00158</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0">PD</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">Phạm Quốc Dũng</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">dung.pq@vnu.edu.vn</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed-variant">Giảng viên</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    Tạm khóa
+                  </span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">02/04/2024 16:05</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Xem chi tiết" type="button">
+<span class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" title="Chỉnh sửa" type="button">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary hover:bg-secondary-fixed transition-colors" title="Mở khóa tài khoản" type="button">
+<span class="material-symbols-outlined text-title-md">lock_open</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-role="Sinh viên" data-status="Chờ kích hoạt">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">6</td>
+<td class="py-3.5 px-4 font-label-md text-label-md font-semibold text-primary">21020045</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0">VT</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">Vũ Minh Tuấn</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">tuan.vm21020045@vnu.edu.vn</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container-high text-on-surface-variant">Sinh viên</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container-high text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    Chờ kích hoạt
+                  </span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant italic">Chưa đăng nhập</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Xem chi tiết" type="button">
+<span class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" title="Chỉnh sửa" type="button">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Đặt lại mật khẩu" type="button">
+<span class="material-symbols-outlined text-title-md">key</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-role="Giảng viên" data-status="Đang hoạt động">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">7</td>
+<td class="py-3.5 px-4 font-label-md text-label-md font-semibold text-primary">GV00203</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0">ĐL</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">Đỗ Thị Lan</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">lan.dt@vnu.edu.vn</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed-variant">Giảng viên</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Đang hoạt động
+                  </span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">13/05/2024 20:18</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Xem chi tiết" type="button">
+<span class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" title="Chỉnh sửa" type="button">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Khóa tài khoản" type="button">
+<span class="material-symbols-outlined text-title-md">lock</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-role="Sinh viên" data-status="Đang hoạt động">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">8</td>
+<td class="py-3.5 px-4 font-label-md text-label-md font-semibold text-primary">22020112</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-sm text-label-sm font-semibold shrink-0">BH</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">Bùi Gia Huy</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">huy.bg22020112@vnu.edu.vn</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-surface-container-high text-on-surface-variant">Sinh viên</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Đang hoạt động
+                  </span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">14/05/2024 08:05</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" title="Xem chi tiết" type="button">
+<span class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-colors" title="Chỉnh sửa" type="button">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Khóa tài khoản" type="button">
+<span class="material-symbols-outlined text-title-md">lock</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 bg-surface-container-low/50 border-t border-outline-variant/40">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+            Hiển thị <span class="font-semibold text-on-surface">1 - 8</span> trong tổng số <span class="font-semibold text-on-surface">15.520</span> tài khoản
+          </div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Trang trước" class="w-8 h-8 rounded-lg border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-title-md">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold flex items-center justify-center" type="button">1</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm font-medium flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm font-medium flex items-center justify-center transition-colors" type="button">3</button>
+<span class="px-1.5 font-label-sm text-label-sm text-on-surface-variant">...</span>
+<button class="px-2.5 h-8 rounded-lg border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm font-medium flex items-center justify-center transition-colors" type="button">1940</button>
+<button aria-label="Trang sau" class="w-8 h-8 rounded-lg border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-title-md">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Create Account Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-primary/40 backdrop-blur-sm p-4" id="createModal">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-lg overflow-hidden">
+<div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/50">
+<h2 class="font-headline-sm text-headline-sm text-primary">Tạo tài khoản mới</h2>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low" onclick="closeCreateModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="p-6 space-y-4" onsubmit="event.preventDefault(); closeCreateModal();">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Tên đăng nhập</label>
+<input class="w-full px-3 py-2 rounded-lg border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary" placeholder="VD: GV00210 hoặc 23020001" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Họ và tên</label>
+<input class="w-full px-3 py-2 rounded-lg border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary" placeholder="Nhập họ và tên đầy đủ" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Email</label>
+<input class="w-full px-3 py-2 rounded-lg border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary" placeholder="ten@vnu.edu.vn" required="" type="email"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Vai trò</label>
+<select class="w-full px-3 py-2 rounded-lg border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary">
+<option>Sinh viên</option>
+<option>Giảng viên</option>
+<option>Chuyên viên ĐT</option>
+<option>Quản trị viên</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Trạng thái</label>
+<select class="w-full px-3 py-2 rounded-lg border border-outline-variant font-body-md text-body-md focus:outline-none focus:border-secondary">
+<option>Đang hoạt động</option>
+<option>Chờ kích hoạt</option>
+</select>
+</div>
+</div>
+<div class="flex justify-end gap-3 pt-4">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-label-md" onclick="closeCreateModal()" type="button">Hủy bỏ</button>
+<button class="px-4 py-2 rounded-lg bg-secondary text-on-secondary hover:bg-primary-container font-label-md text-label-md font-semibold" type="submit">Lưu tài khoản</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const searchInput = document.getElementById('tableSearch');
+    const roleFilter = document.getElementById('roleFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const rows = document.querySelectorAll('#accountTableBody tr');
+
+    function filterTable() {
+      const query = searchInput.value.toLowerCase().trim();
+      const selectedRole = roleFilter.value;
+      const selectedStatus = statusFilter.value;
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowRole = row.getAttribute('data-role');
+        const rowStatus = row.getAttribute('data-status');
+
+        const matchesQuery = text.includes(query);
+        const matchesRole = selectedRole === 'all' || rowRole === selectedRole;
+        const matchesStatus = selectedStatus === 'all' || rowStatus === selectedStatus;
+
+        row.style.display = (matchesQuery && matchesRole && matchesStatus) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterTable);
+    roleFilter.addEventListener('change', filterTable);
+    statusFilter.addEventListener('change', filterTable);
+
+    function openCreateModal() {
+      document.getElementById('createModal').classList.remove('hidden');
+    }
+
+    function closeCreateModal() {
+      document.getElementById('createModal').classList.add('hidden');
+    }
+  </script>
+</body></html>
