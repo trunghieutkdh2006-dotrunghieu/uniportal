@@ -476,6 +476,36 @@ html.sidebar-preload-collapsed .main-content-shift {
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <link rel="preconnect" href="https://tailwindcss.com" crossorigin>
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
+
+<style id="sidebar-footer-fix">
+aside .border-t, #sidebar-footer-row {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#sidebar-footer-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+}
+body.sidebar-collapsed #sidebar-footer-row {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  padding-left: 0 !important;
+}
+body.sidebar-collapsed #sidebar-footer-row form button span:last-child {
+  display: none !important;
+}
+body.sidebar-collapsed #sidebar-footer-row form button {
+  justify-content: center !important;
+  padding: 0.5rem !important;
+}
+</style>
 </head>
 
 <body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex" th:with="active=${active}">
