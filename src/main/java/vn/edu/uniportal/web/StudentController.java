@@ -316,9 +316,17 @@ public class StudentController {
     @GetMapping("/history")
     public String history(Principal p, Model m) {
         Student s = current.student(p);
+        List<Enrollment> historyList = enrollments.findHistory(s);
+        int activeCredits = historyList.stream()
+                .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED)
+                .mapToInt(e -> e.getSection().getSubject().getCredits())
+                .sum();
+        long tuitionTotal = activeCredits * 550000L;
         m.addAttribute("active", "history");
         m.addAttribute("pageTitle", "Lịch sử đăng ký");
-        m.addAttribute("items", enrollments.findHistory(s));
+        m.addAttribute("items", historyList);
+        m.addAttribute("activeCredits", activeCredits);
+        m.addAttribute("tuitionTotal", tuitionTotal);
         return "student/history";
     }
 

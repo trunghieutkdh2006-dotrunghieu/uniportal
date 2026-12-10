@@ -679,9 +679,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
         </div>
 
         <div id="tuition-amount"
-             class="text-3xl font-bold mt-2">
-            0 VNĐ
-        </div>
+             class="text-3xl font-bold mt-2"><span th:text="${tuitionTotal != null ? #numbers.formatInteger(tuitionTotal, 1, \'POINT\') + \' VNĐ\' : \'0 VNĐ\'}">0 VNĐ</span></div>
 
     </div>
 
@@ -692,9 +690,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
         </div>
 
         <div id="tuition-credits"
-             class="text-2xl font-bold mt-2">
-            0 tín chỉ
-        </div>
+             class="text-2xl font-bold mt-2"><span th:text="${(activeCredits != null ? activeCredits : 0) + \' tín chỉ\'}">0 tín chỉ</span></div>
 
     </div>
 
