@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: uniportal
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:mysql://https://tidbcloud.com
+      - key: SPRING_DATASOURCE_USERNAME
+        value: 39B4usnEyWmWFT6.root
+      - key: SPRING_DATASOURCE_PASSWORD
+        value: ApMr7OGsZbvcX30T
