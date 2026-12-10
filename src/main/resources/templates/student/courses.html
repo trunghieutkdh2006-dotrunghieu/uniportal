@@ -554,14 +554,17 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
       </a>
     </nav>
     <!-- Logout -->
-    <div class="pt-4 border-t border-outline-variant/30">
-      <form th:action="@{/logout}" method="post" class="m-0"><button type="submit"
-          class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200 w-full text-left">
-          <span class="material-symbols-outlined">logout</span>
-          <span class="text-label-md">Đăng xuất</span>
-        </button></form>
-    </div>
-  </aside>
+          <div class="p-4 border-t border-slate-100 flex items-center justify-between gap-2">
+        <form th:action="@{/logout}" method="post" class="flex-1 m-0">
+          <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span class="sidebar-label">Đăng xuất</span>
+          </button>
+        </form>
+        <button type="button" onclick="toggleSidebar()" title="Thu gọn menu" class="p-2.5 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[18px]">menu_open</span>
+        </button>
+      </div></aside>
   <!-- Main Wrapper -->
   <div class="flex-1 flex flex-col md:pl-64">
     <!-- TopAppBar -->
