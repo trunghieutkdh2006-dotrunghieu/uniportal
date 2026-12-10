@@ -478,12 +478,7 @@ html.sidebar-preload-collapsed .main-content-shift {
 </head>
 
 <body class="bg-background text-on-background antialiased" th:with="active=${active}">
-<script>
-if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage.getItem("adminSidebarCollapsed") === "true") {
-  document.documentElement.classList.add("sidebar-preload-collapsed");
-  document.body.classList.add("sidebar-collapsed");
-}
-</script>
+
   <!-- SideNavBar -->
   <aside
     class="fixed docked left-0 top-0 h-screen w-64 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none z-30">
@@ -1142,6 +1137,13 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 });
+</script>
+
+<script>
+if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage.getItem("adminSidebarCollapsed") === "true") {
+  document.documentElement.classList.add("sidebar-preload-collapsed");
+  document.body.classList.add("sidebar-collapsed");
+}
 </script>
 </body></html>');
   win.document.close();
