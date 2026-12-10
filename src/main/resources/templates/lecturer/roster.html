@@ -1171,6 +1171,70 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
   document.body.classList.add("sidebar-collapsed");
 }
 </script>
+
+<script id="lecturer-sidebar-toggle-fix">
+document.addEventListener("DOMContentLoaded", function() {
+  const btn = document.getElementById("sidebar-toggle-btn");
+  const icon = document.getElementById("sidebar-toggle-icon");
+  const aside = document.querySelector("aside");
+  const mainShift = document.querySelector(".main-content-shift, .md\\:pl-64, .lg\\:pl-64");
+
+  function applyState(collapsed) {
+    if (!aside) return;
+    if (collapsed) {
+      document.body.classList.add("sidebar-collapsed");
+      aside.style.width = "5rem";
+      aside.style.paddingLeft = "0.75rem";
+      aside.style.paddingRight = "0.75rem";
+      if (mainShift) mainShift.style.paddingLeft = "5rem";
+      if (icon) icon.textContent = "menu";
+      // Ẩn chữ, chỉ giữ icon & avatar
+      aside.querySelectorAll("h1, h4, p, nav a span:last-child, form button span:last-child").forEach(el => el.style.display = "none");
+      aside.querySelectorAll("nav a, form button").forEach(el => {
+        el.style.justifyContent = "center";
+        el.style.paddingLeft = "0";
+        el.style.paddingRight = "0";
+      });
+      const footer = document.getElementById("sidebar-footer-row");
+      if (footer) {
+        footer.style.flexDirection = "column";
+        footer.style.alignItems = "center";
+      }
+    } else {
+      document.body.classList.remove("sidebar-collapsed");
+      aside.style.width = "16rem";
+      aside.style.paddingLeft = "";
+      aside.style.paddingRight = "";
+      if (mainShift) mainShift.style.paddingLeft = "";
+      if (icon) icon.textContent = "menu_open";
+      aside.querySelectorAll("h1, h4, p, nav a span:last-child, form button span:last-child").forEach(el => el.style.display = "");
+      aside.querySelectorAll("nav a, form button").forEach(el => {
+        el.style.justifyContent = "";
+        el.style.paddingLeft = "";
+        el.style.paddingRight = "";
+      });
+      const footer = document.getElementById("sidebar-footer-row");
+      if (footer) {
+        footer.style.flexDirection = "row";
+        footer.style.alignItems = "";
+      }
+    }
+  }
+
+  // Khôi phục trạng thái thu gọn/mở rộng đã lưu
+  const saved = localStorage.getItem("uniportal_sidebar_collapsed") === "true";
+  if (saved) applyState(true);
+
+  if (btn) {
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+      const nextState = !document.body.classList.contains("sidebar-collapsed");
+      localStorage.setItem("uniportal_sidebar_collapsed", nextState);
+      applyState(nextState);
+    });
+  }
+});
+</script>
 </body></html>');
   win.document.close();
   win.focus();
