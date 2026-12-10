@@ -345,4 +345,9 @@ public class LecturerController {
         ra.addFlashAttribute("msg", "Đã đổi mật khẩu thành công.");
         return "redirect:/gv/profile";
     }
+
+    @GetMapping("/grades")
+    public String gradesShortcut() {
+        return "redirect:/gv/classes";
+    }
 }
