@@ -34,6 +34,8 @@ public class JsonDataLoader implements CommandLineRunner {
     public void run(String... args) throws Exception {
         ClassPathResource res = new ClassPathResource("seed-data.json");
         if (!res.exists()) return;
+        Long existing = ((Number) em.createNativeQuery("SELECT COUNT(*) FROM users").getSingleResult()).longValue();
+        if (existing > 1) return;
 
         String encoded123456 = passwordEncoder.encode("123456");
         ObjectMapper mapper = new ObjectMapper();
