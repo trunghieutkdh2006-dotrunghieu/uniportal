@@ -6,14 +6,18 @@ spring:
     name: uniportal
   datasource:
     hikari:
-      maximum-pool-size: 3
-      minimum-idle: 1
+      maximum-pool-size: 5
+      minimum-idle: 3
       connection-timeout: 15000
       idle-timeout: 300000
     url: "${DB_URL:jdbc:mysql://localhost:3306/uniportal?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true&useSSL=false}"
     username: ${SPRING_DATASOURCE_USERNAME:root}
     password: ${SPRING_DATASOURCE_PASSWORD:}
   jpa:
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        jdbc.fetch_size: 100
     defer-datasource-initialization: true
     open-in-view: false
     hibernate:
