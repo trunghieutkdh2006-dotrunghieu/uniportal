@@ -661,17 +661,8 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 class="text-headline-md font-headline-md text-primary">Kết quả học tập</h1>
-        <button onclick="printCleanTable()" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-container transition-colors shadow-sm print:hidden">
-          <span class="material-symbols-outlined text-base">print</span>
-          <span>In bảng điểm (PDF)</span>
-        </button>
             <p class="text-body-md text-on-surface-variant">Điểm tổng kết = 40% giữa kỳ + 60% cuối kỳ. Thang điểm 10,
               đạt từ 4.0.</p>
-          </div>
-          <div class="bg-surface-container-lowest rounded-xl px-6 py-4 shadow-sm border border-outline-variant/30">
-            <p class="text-label-sm text-on-surface-variant">Điểm trung bình tích lũy (hệ 10)</p>
-            <p class="text-headline-md font-headline-md text-secondary" th:text="${gpa == null ? '—' : gpa}">—</p>
-            <p class="text-body-sm text-on-surface-variant" th:text="${gradedCredits + ' TC đã có điểm'}"></p>
           </div>
         </div>
         <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
