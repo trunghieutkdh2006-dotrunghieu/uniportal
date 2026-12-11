@@ -671,7 +671,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
         <div class="text-xs font-semibold">Tổng học phí tạm tính</div>
         <div class="text-sm mt-1">Đơn giá: 550.000 VNĐ / tín chỉ</div>
         <div id="tuition-amount" class="text-3xl font-bold mt-2"
-             th:text="${tuitionTotal != null and tuitionTotal > 0 ? #numbers.formatInteger(tuitionTotal, 1, 'POINT') + ' VNĐ' : '0 VNĐ'}">0 VNĐ</div>
+             th:text="${(tuitionTotal != null ? #numbers.formatInteger(tuitionTotal, 1, 'POINT') : '0') + ' VNĐ'}">0 VNĐ</div>
     </div>
     <div class="text-right">
         <div class="text-xs">Số tín chỉ hiệu lực</div>
