@@ -14,16 +14,14 @@ spring:
     username: ${SPRING_DATASOURCE_USERNAME:root}
     password: ${SPRING_DATASOURCE_PASSWORD:}
   jpa:
-    properties:
-      hibernate:
-        default_batch_fetch_size: 50
-        jdbc.fetch_size: 100
     defer-datasource-initialization: true
     open-in-view: false
     hibernate:
       ddl-auto: update
     properties:
       hibernate:
+        default_batch_fetch_size: 50
+        jdbc.fetch_size: 100
         jdbc:
           time_zone: Asia/Ho_Chi_Minh
   thymeleaf:
