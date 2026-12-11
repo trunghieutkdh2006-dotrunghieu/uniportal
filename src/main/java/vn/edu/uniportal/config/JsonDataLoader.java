@@ -32,6 +32,10 @@ public class JsonDataLoader implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws Exception {
+                String encoded123456 = passwordEncoder.encode("123456");
+        em.createNativeQuery("UPDATE users SET password = :pw, enabled = true WHERE username = 'admin'")
+          .setParameter("pw", encoded123456)
+          .executeUpdate();
         ClassPathResource res = new ClassPathResource("seed-data.json");
         if (!res.exists()) return;
         Long existing = ((Number) em.createNativeQuery("SELECT COUNT(*) FROM users").getSingleResult()).longValue();
