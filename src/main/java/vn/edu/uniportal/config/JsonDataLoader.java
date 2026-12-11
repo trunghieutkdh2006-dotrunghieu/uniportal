@@ -41,7 +41,7 @@ public class JsonDataLoader implements CommandLineRunner {
         Long existing = ((Number) em.createNativeQuery("SELECT COUNT(*) FROM users").getSingleResult()).longValue();
         if (existing > 1) return;
 
-        String encoded123456 = passwordEncoder.encode("123456");
+        encoded123456 = passwordEncoder.encode("123456");
         ObjectMapper mapper = new ObjectMapper();
         try (InputStream is = res.getInputStream()) {
             Map<String, List<Map<String, Object>>> data = mapper.readValue(is, new TypeReference<>() {});
