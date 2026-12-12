@@ -774,77 +774,7 @@ document.addEventListener("keydown", function(e) {
 </script>
 
 
-<script id="uniportal-tuition-script">
 
-function calculateTuition() {
-
-    const PRICE_PER_CREDIT = 550000;
-
-    const table = document.querySelector("table");
-
-    if (!table) return;
-
-    const headers = Array.from(
-        table.querySelectorAll("thead th")
-    ).map(function(th) {
-        return th.innerText.trim().toLowerCase();
-    });
-
-    let creditIndex = headers.findIndex(function(text) {
-        return /tín chỉ|^tc$|credits/.test(text);
-    });
-
-    const statusIndex = headers.findIndex(function(text) {
-        return /trạng thái|status/.test(text);
-    });
-
-    if (creditIndex < 0) creditIndex = 2;
-
-    let totalCredits = 0;
-
-    table.querySelectorAll("tbody tr").forEach(function(tr) {
-
-        const cells = tr.querySelectorAll("td");
-
-        if (cells.length <= creditIndex) return;
-
-        const status = statusIndex >= 0 && cells[statusIndex]
-            ? cells[statusIndex].innerText.trim()
-            : tr.innerText;
-
-        if (/đã hủy|đã huỷ|cancelled|canceled/i.test(status)) {
-            return;
-        }
-
-        if (!/đã đăng ký|đăng ký thành công|registered|hiệu lực/i.test(status)) {
-            return;
-        }
-
-        const credits = parseInt(
-            cells[creditIndex].innerText.trim(),
-            10
-        );
-
-        if (Number.isFinite(credits) && credits > 0) {
-            totalCredits += credits;
-        }
-    });
-
-    const amount = totalCredits * PRICE_PER_CREDIT;
-
-    document.getElementById("tuition-credits").innerText =
-        totalCredits + " tín chỉ";
-
-    document.getElementById("tuition-amount").innerText =
-        amount.toLocaleString("vi-VN") + " VNĐ";
-}
-
-document.addEventListener(
-    "DOMContentLoaded",
-    calculateTuition
-);
-
-</script>
 
 
 <script id="unified-sidebar-script">
