@@ -8,11 +8,13 @@
   <title th:text="${pageTitle != null ? pageTitle + ' - Cổng thông tin sinh viên' : 'Cổng thông tin sinh viên'}">Cổng
     thông tin sinh viên</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
   <script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
@@ -473,39 +475,6 @@ html.sidebar-preload-collapsed .main-content-shift {
 }
 </style>
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
-<link rel="preconnect" href="https://tailwindcss.com" crossorigin>
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-
-<style id="sidebar-footer-fix">
-aside .border-t, #sidebar-footer-row {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-#sidebar-footer-row {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  padding-right: 0 !important;
-  margin-right: 0 !important;
-}
-body.sidebar-collapsed #sidebar-footer-row {
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.75rem !important;
-  padding-left: 0 !important;
-}
-body.sidebar-collapsed #sidebar-footer-row form button span:last-child {
-  display: none !important;
-}
-body.sidebar-collapsed #sidebar-footer-row form button {
-  justify-content: center !important;
-  padding: 0.5rem !important;
-}
-</style>
 </head>
 
 <body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex" th:with="active=${active}">
@@ -667,7 +636,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
               <p class="text-label-md text-on-primary-container">Xin chào, <span class="text-white font-semibold"
                   th:text="${student.fullName}">Sinh viên</span></p>
               <h2 class="text-headline-md font-headline-md mt-1"
-                th:text="${semester != null ? semester.name : 'Chưa có học kỳ đang mở'}">
+                th:text="${semester != null ? semester.name + ' - Năm học ' + semester.academicYear : 'Chưa có học kỳ đang mở'}">
                 Học kỳ</h2>
               <p class="text-body-md text-on-primary-container mt-2">
                 <span th:if="${open}">Đang trong đợt đăng ký học phần (<span
@@ -682,7 +651,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
           </div>
         </section>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
           <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
             <p class="text-label-sm text-on-surface-variant">Tín chỉ đã đăng ký</p>
             <p class="text-headline-md font-headline-md text-primary mt-1"><span th:text="${credits}">0</span> / <span
@@ -708,17 +677,6 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
           </div>
           <div id="today-classes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm"></div>
         </div>
-        <div id="today-schedule-box" class="mb-6 bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-secondary text-[22px]">today</span>
-              <h2 class="text-title-md font-bold text-primary">Lịch học hôm nay</h2>
-              <span id="today-label" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed"></span>
-            </div>
-            <a th:href="@{/sv/schedule}" class="text-label-md text-secondary font-semibold hover:underline">Thời khóa biểu tuần →</a>
-          </div>
-          <div id="today-classes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm"></div>
-        </div>
         <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
             <p class="text-label-sm text-on-surface-variant">Lớp học phần đang mở</p>
             <p class="text-headline-md font-headline-md text-primary mt-1" th:text="${sectionCount}">0</p>
@@ -731,29 +689,6 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
             <div class="p-4 border-b border-outline-variant/30 flex items-center justify-between">
               <h3 class="text-headline-sm font-headline-sm text-primary">Học phần đã đăng ký</h3>
               <a th:href="@{/sv/schedule}" class="text-label-md text-secondary hover:underline">Xem thời khóa biểu</a>
-        <a th:href="@{/sv/history}" class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30 hover:border-primary/40 transition-all flex flex-col justify-between group">
-          <div class="flex items-center justify-between text-on-surface-variant text-label-md">
-            <span>Học phí tạm tính</span>
-            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">receipt_long</span>
-          </div>
-          <p id="home-tuition-val" th:attr="data-credits=${credits}" class="text-headline-md font-headline-md text-primary mt-1">0 VNĐ</p>
-          <p class="text-label-sm text-secondary font-medium mt-2 flex items-center gap-1">
-            <span>Xem & In hóa đơn</span>
-            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-          </p>
-        </a>
-        <a th:href="@{/sv/history}" class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30 hover:border-primary/40 transition-all flex flex-col justify-between group">
-          <div class="flex items-center justify-between text-on-surface-variant text-label-md">
-            <span>Học phí tạm tính</span>
-            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">receipt_long</span>
-          </div>
-          <p class="text-headline-sm font-bold text-primary mt-1"
-             th:text="${#numbers.formatInteger((credits != null ? credits : 0) * 550000, 1, 'POINT') + ' VNĐ'}">0 VNĐ</p>
-          <p class="text-label-sm text-secondary font-medium mt-2 flex items-center gap-1">
-            <span>Xem chi tiết & In hóa đơn</span>
-            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-          </p>
-        </a>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -1006,89 +941,8 @@ document.addEventListener("click", function(e) {
 </script>
 
 
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  // Tìm nút chuông thông báo ở thanh header (chứa icon notifications)
-  const bellBtns = Array.from(document.querySelectorAll('button, a')).filter(el => 
-    el.innerHTML.includes('notifications') || (el.getAttribute('href') && el.getAttribute('href').includes('/notifications'))
-  );
-
-  bellBtns.forEach(btn => {
-    // Tìm chấm đỏ / badge số lượng nằm bên trong hoặc ngay cạnh nút chuông
-    const container = btn.closest('.relative') || btn;
-    const badges = container.querySelectorAll('span.rounded-full, span[class*="bg-red"], span[class*="bg-rose"], .animate-ping');
-    
-    // Lấy chữ số hoặc nội dung danh sách thông báo hiện tại để nhận biết khi nào có thông báo mới hơn
-    const notifPanel = container.querySelector('[class*="dropdown"], [id*="notif"], ul, .divide-y');
-    const currentSig = (notifPanel ? notifPanel.innerText.trim().length : 0) + '_' + btn.innerText.replace(/\D/g, '');
-    const storageKey = 'uniportal_bell_seen_' + window.location.pathname.split('/')[1];
-
-    // Nếu người dùng đã bấm chuông xem rồi và chưa có thông báo mới thì ẩn toàn bộ chấm đỏ
-    if (localStorage.getItem(storageKey) === currentSig) {
-      badges.forEach(b => b.style.display = 'none');
-    }
-
-    // Khi bấm vào nút chuông thì ẩn ngay chấm đỏ và lưu trạng thái đã xem vào trình duyệt
-    btn.addEventListener('click', function() {
-      localStorage.setItem(storageKey, currentSig);
-      badges.forEach(b => b.style.display = 'none');
-    });
-  });
-});
-</script>
 <script id="home-enhancements-script">
 document.addEventListener("DOMContentLoaded", function() {
-    const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-    const now = new Date();
-    const todayStr = dayNames[now.getDay()];
-    const lbl = document.getElementById("today-label");
-    if (lbl) lbl.innerText = todayStr + ", " + now.toLocaleDateString("vi-VN");
-
-    const listEl = document.getElementById("today-classes-list");
-    if (listEl) {
-        const rows = Array.from(document.querySelectorAll("main table tbody tr"));
-        const matches = [];
-        rows.forEach(tr => {
-            const tds = tr.querySelectorAll("td");
-            if (tds.length >= 4) {
-                const code = tds[0].innerText.trim();
-                const name = tds[1].innerText.trim();
-                const sched = tds[3].innerText.trim();
-                if (sched.toLowerCase().includes(todayStr.toLowerCase())) {
-                    matches.push({ code, name, sched });
-                }
-            }
-        });
-        if (matches.length === 0) {
-            listEl.innerHTML = '<div class="col-span-full py-3 px-4 rounded-lg bg-surface-container-low/60 text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">event_available</span><span>Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</span></div>';
-        } else {
-            listEl.innerHTML = matches.map(m =>
-                '<div class="p-3.5 rounded-xl bg-secondary-fixed/30 border border-secondary/20 flex items-center justify-between gap-3">' +
-                '<div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div>' +
-                '<div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div>' +
-                '<span class="px-2.5 py-1 rounded-lg bg-white text-primary text-xs font-semibold shadow-xs shrink-0">' + m.sched + '</span></div>'
-            ).join("");
-        }
-    }
-
-    const searchInput = document.querySelector('header input[type="text"], input[placeholder*="Tìm kiếm môn học"]');
-    if (searchInput) {
-        searchInput.addEventListener("keydown", function(e) {
-            if (e.key === "Enter" && this.value.trim()) {
-                window.location.href = "/sv/courses?q=" + encodeURIComponent(this.value.trim());
-            }
-        });
-    }
-});
-</script>
-<script id="home-enhancements-script">
-document.addEventListener("DOMContentLoaded", function() {
-    const tEl = document.getElementById("home-tuition-val");
-    if (tEl) {
-        const tc = parseInt(tEl.dataset.credits || "0", 10);
-        tEl.innerText = (tc * 550000).toLocaleString("vi-VN") + " VNĐ";
-    }
     const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
     const now = new Date();
     const todayStr = dayNames[now.getDay()];
@@ -1125,56 +979,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
 <script id="home-enhancements-script">
 document.addEventListener("DOMContentLoaded", function() {
-    const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-    const now = new Date();
-    const todayStr = dayNames[now.getDay()];
-    const lbl = document.getElementById("today-label");
-    if (lbl) lbl.innerText = todayStr + ", " + now.toLocaleDateString("vi-VN");
-
-    const listEl = document.getElementById("today-classes-list");
-    if (listEl) {
-        const rows = Array.from(document.querySelectorAll("main table tbody tr"));
-        const matches = [];
-        rows.forEach(tr => {
-            const tds = tr.querySelectorAll("td");
-            if (tds.length >= 4) {
-                const code = tds[0].innerText.trim();
-                const name = tds[1].innerText.trim();
-                const sched = tds[3].innerText.trim();
-                if (sched.toLowerCase().includes(todayStr.toLowerCase())) {
-                    matches.push({ code, name, sched });
-                }
-            }
-        });
-        if (matches.length === 0) {
-            listEl.innerHTML = '<div class="col-span-full py-3 px-4 rounded-lg bg-surface-container-low/60 text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">event_available</span><span>Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</span></div>';
-        } else {
-            listEl.innerHTML = matches.map(m =>
-                '<div class="p-3.5 rounded-xl bg-secondary-fixed/30 border border-secondary/20 flex items-center justify-between gap-3">' +
-                '<div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div>' +
-                '<div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div>' +
-                '<span class="px-2.5 py-1 rounded-lg bg-white text-primary text-xs font-semibold shadow-xs shrink-0">' + m.sched + '</span></div>'
-            ).join("");
-        }
-    }
-
-    const searchInput = document.querySelector('header input[type="text"], input[placeholder*="Tìm kiếm môn học"]');
-    if (searchInput) {
-        searchInput.addEventListener("keydown", function(e) {
-            if (e.key === "Enter" && this.value.trim()) {
-                window.location.href = "/sv/courses?q=" + encodeURIComponent(this.value.trim());
-            }
-        });
-    }
-});
-</script>
-<script id="home-enhancements-script">
-document.addEventListener("DOMContentLoaded", function() {
-    const tEl = document.getElementById("home-tuition-val");
-    if (tEl) {
-        const tc = parseInt(tEl.dataset.credits || "0", 10);
-        tEl.innerText = (tc * 550000).toLocaleString("vi-VN") + " VNĐ";
-    }
     const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
     const now = new Date();
     const todayStr = dayNames[now.getDay()];
