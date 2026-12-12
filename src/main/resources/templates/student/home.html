@@ -666,16 +666,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
             <p class="text-label-sm text-on-surface-variant">Lớp học phần đã đăng ký</p>
             <p class="text-headline-md font-headline-md text-primary mt-1" th:text="${#lists.size(regs)}">0</p>
           </div>
-          <div id="today-schedule-box" class="mb-6 bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-secondary text-[22px]">today</span>
-              <h2 class="text-title-md font-bold text-primary">Lịch học hôm nay</h2>
-              <span id="today-label" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed"></span>
-            </div>
-          </div>
-          <div id="today-classes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm"></div>
-        </div>
+          
         
             
         <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
@@ -948,22 +939,38 @@ document.addEventListener("DOMContentLoaded", function() {
     const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
     const now = new Date();
     const todayStr = dayNames[now.getDay()];
-    const lbl = document.getElementById("today-label");
-    if (lbl) lbl.innerText = todayStr + ", " + now.toLocaleDateString("vi-VN");
+    const dateText = todayStr + ", " + now.toLocaleDateString("vi-VN");
 
-    const listEl = document.getElementById("today-classes-list");
-    if (listEl) {
+    const tbl = document.querySelector("main table");
+    if (tbl && !document.getElementById("today-schedule-box")) {
         const matches = [];
-        document.querySelectorAll("main table tbody tr").forEach(tr => {
+        tbl.querySelectorAll("tbody tr").forEach(tr => {
             const tds = tr.querySelectorAll("td");
             if (tds.length >= 4 && tds[3].innerText.toLowerCase().includes(todayStr.toLowerCase())) {
                 matches.push({ code: tds[0].innerText.trim(), name: tds[1].innerText.trim(), sched: tds[3].innerText.trim() });
             }
         });
-        listEl.innerHTML = matches.length === 0
-            ? '<div class="col-span-full py-3 px-4 rounded-lg bg-surface-container-low/60 text-on-surface-variant">Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</div>'
-            : matches.map(m => '<div class="p-3.5 rounded-xl bg-secondary-fixed/30 border border-secondary/20 flex items-center justify-between gap-3"><div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div><div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div><span class="px-2.5 py-1 rounded-lg bg-white text-primary text-xs font-semibold shrink-0">' + m.sched + '</span></div>').join("");
+
+        const box = document.createElement("div");
+        box.id = "today-schedule-box";
+        box.className = "px-5 py-4 bg-surface-container-low/40 border-b border-outline-variant/20";
+        box.innerHTML =
+            '<div class="flex items-center gap-2 mb-3">' +
+            '<span class="material-symbols-outlined text-secondary text-[20px]">today</span>' +
+            '<h3 class="text-title-sm font-bold text-primary">Lịch học hôm nay</h3>' +
+            '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">' + dateText + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm">' +
+            (matches.length === 0
+                ? '<div class="col-span-full py-2.5 px-3.5 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/20">Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</div>'
+                : matches.map(m => '<div class="p-3 rounded-xl bg-white border border-secondary/25 flex items-center justify-between gap-3 shadow-2xs"><div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div><div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div><span class="px-2.5 py-1 rounded-lg bg-secondary-fixed/50 text-primary text-xs font-semibold shrink-0">' + m.sched + '</span></div>').join("")
+            ) +
+            '</div>';
+
+        const tblWrapper = tbl.closest(".overflow-x-auto") || tbl;
+        tblWrapper.parentNode.insertBefore(box, tblWrapper);
     }
+
     const searchInput = document.querySelector('header input[type="text"], input[placeholder*="Tìm kiếm môn học"]');
     if (searchInput) {
         searchInput.addEventListener("keydown", function(e) {
@@ -984,22 +991,38 @@ document.addEventListener("DOMContentLoaded", function() {
     const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
     const now = new Date();
     const todayStr = dayNames[now.getDay()];
-    const lbl = document.getElementById("today-label");
-    if (lbl) lbl.innerText = todayStr + ", " + now.toLocaleDateString("vi-VN");
+    const dateText = todayStr + ", " + now.toLocaleDateString("vi-VN");
 
-    const listEl = document.getElementById("today-classes-list");
-    if (listEl) {
+    const tbl = document.querySelector("main table");
+    if (tbl && !document.getElementById("today-schedule-box")) {
         const matches = [];
-        document.querySelectorAll("main table tbody tr").forEach(tr => {
+        tbl.querySelectorAll("tbody tr").forEach(tr => {
             const tds = tr.querySelectorAll("td");
             if (tds.length >= 4 && tds[3].innerText.toLowerCase().includes(todayStr.toLowerCase())) {
                 matches.push({ code: tds[0].innerText.trim(), name: tds[1].innerText.trim(), sched: tds[3].innerText.trim() });
             }
         });
-        listEl.innerHTML = matches.length === 0
-            ? '<div class="col-span-full py-3 px-4 rounded-lg bg-surface-container-low/60 text-on-surface-variant">Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</div>'
-            : matches.map(m => '<div class="p-3.5 rounded-xl bg-secondary-fixed/30 border border-secondary/20 flex items-center justify-between gap-3"><div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div><div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div><span class="px-2.5 py-1 rounded-lg bg-white text-primary text-xs font-semibold shrink-0">' + m.sched + '</span></div>').join("");
+
+        const box = document.createElement("div");
+        box.id = "today-schedule-box";
+        box.className = "px-5 py-4 bg-surface-container-low/40 border-b border-outline-variant/20";
+        box.innerHTML =
+            '<div class="flex items-center gap-2 mb-3">' +
+            '<span class="material-symbols-outlined text-secondary text-[20px]">today</span>' +
+            '<h3 class="text-title-sm font-bold text-primary">Lịch học hôm nay</h3>' +
+            '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">' + dateText + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm">' +
+            (matches.length === 0
+                ? '<div class="col-span-full py-2.5 px-3.5 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/20">Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</div>'
+                : matches.map(m => '<div class="p-3 rounded-xl bg-white border border-secondary/25 flex items-center justify-between gap-3 shadow-2xs"><div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div><div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div><span class="px-2.5 py-1 rounded-lg bg-secondary-fixed/50 text-primary text-xs font-semibold shrink-0">' + m.sched + '</span></div>').join("")
+            ) +
+            '</div>';
+
+        const tblWrapper = tbl.closest(".overflow-x-auto") || tbl;
+        tblWrapper.parentNode.insertBefore(box, tblWrapper);
     }
+
     const searchInput = document.querySelector('header input[type="text"], input[placeholder*="Tìm kiếm môn học"]');
     if (searchInput) {
         searchInput.addEventListener("keydown", function(e) {
