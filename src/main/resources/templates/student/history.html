@@ -665,51 +665,61 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
         <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
           <div class="overflow-x-auto">
             
-<div id="tuition-box"
-     class="mb-6 bg-primary text-white rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+<div id="tuition-box" class="mb-6 bg-primary text-white rounded-2xl p-6 shadow-sm flex flex-wrap items-center justify-between gap-6">
     <div>
-        <div class="text-xs font-semibold">Tổng học phí tạm tính</div>
-        <div class="text-sm mt-1">Đơn giá: 550.000 VNĐ / tín chỉ</div>
-        <div id="tuition-amount" class="text-3xl font-bold mt-2"
-             th:text="${tuitionTotal != null ? #numbers.formatInteger(tuitionTotal, 1, 'POINT') + ' VNĐ' : '0 VNĐ'}">0 VNĐ</div>
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-white/80">Tổng học phí tạm tính</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/15 text-white">Chưa quyết toán</span>
+        </div>
+        <div class="text-sm mt-1 text-white/80">Đơn giá: 550.000 VNĐ / tín chỉ</div>
+        <div id="tuition-amount" class="text-3xl font-bold mt-2" th:text="${tuitionTotal != null ? #numbers.formatInteger(tuitionTotal, 1, 'POINT') + ' VNĐ' : '0 VNĐ'}">0 VNĐ</div>
     </div>
-    <div class="text-right">
-        <div class="text-xs">Số tín chỉ hiệu lực</div>
-        <div id="tuition-credits" class="text-2xl font-bold mt-2"
-             th:text="${(activeCredits != null ? activeCredits : 0) + ' tín chỉ'}">0 tín chỉ</div>
+    <div class="flex flex-wrap items-center gap-6 ml-auto">
+        <div class="text-right">
+            <div class="text-xs uppercase tracking-wider text-white/80">Số tín chỉ hiệu lực</div>
+            <div id="tuition-credits" class="text-2xl font-bold mt-1" th:text="${(activeCredits != null ? activeCredits : 0) + ' tín chỉ'}">0 tín chỉ</div>
+        </div>
+        <button type="button" onclick="printTuitionInvoice()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-primary font-semibold text-sm shadow-sm hover:bg-slate-100 cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">print</span><span>In hóa đơn</span>
+        </button>
     </div>
 </div>
-<table class="w-full text-left border-collapse">
-              <thead class="bg-surface-container-low text-label-sm text-on-surface-variant">
-                <tr>
-                  <th class="p-3.5 pl-4">Thời gian</th>
-                  <th class="p-3.5">Mã lớp</th>
-                  <th class="p-3.5">Học phần</th>
-                  <th class="p-3.5">Học kỳ</th>
-                  <th class="p-3.5 pr-4">Trạng thái</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-outline-variant/20 text-body-md">
-                <tr th:each="e : ${items}" th:attr="data-credits=${e.section.subject.credits}">
-                  <td class="p-3.5 pl-4 text-on-surface-variant"
-                    th:text="${#temporals.format(e.registeredAt, 'dd/MM/yyyy HH:mm')}"></td>
-                  <td class="p-3.5 font-mono text-secondary" th:text="${e.section.code}"></td>
-                  <td class="p-3.5 text-primary font-medium" th:text="${e.section.subject.name}"></td>
-                  <td class="p-3.5" th:text="${e.section.semester.code}"></td>
-                  <td class="p-3.5 pr-4">
-                    <span th:if="${e.status.name() == 'REGISTERED'}"
-                      class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm"
-                      th:text="${e.status.label}"></span>
-                    <span th:unless="${e.status.name() == 'REGISTERED'}"
-                      class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm"
-                      th:text="${e.status.label}"></span>
-                  </td>
-                </tr>
-                <tr th:if="${#lists.isEmpty(items)}">
-                  <td colspan="5" class="p-6 text-center text-on-surface-variant">Chưa có lịch sử đăng ký.</td>
-                </tr>
-              </tbody>
-            </table>
+<div class="px-4 py-3 bg-surface-container-low/60 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-1.5">
+        <button type="button" onclick="filterHistory('ALL', this)" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white">Tất cả (<span th:text="${#lists.size(items)}">0</span>)</button>
+        <button type="button" onclick="filterHistory('REGISTERED', this)" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40">Đã đăng ký</button>
+        <button type="button" onclick="filterHistory('CANCELLED', this)" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40">Đã hủy</button>
+    </div>
+    <input id="history-search-input" type="text" oninput="applyHistoryFilters()" placeholder="Tìm mã lớp, tên học phần..." class="w-full sm:w-64 px-3 py-1.5 text-xs rounded-lg bg-surface-container-lowest border border-outline-variant/50" />
+</div>
+<table id="history-table" class="w-full text-left border-collapse">
+  <thead class="bg-surface-container-low text-label-sm text-on-surface-variant">
+    <tr>
+      <th class="p-3.5 pl-4">Thời gian</th><th class="p-3.5">Mã lớp</th><th class="p-3.5">Học phần</th>
+      <th class="p-3.5 text-center">Học kỳ</th><th class="p-3.5 text-center">Số TC</th>
+      <th class="p-3.5 text-right">Học phí</th><th class="p-3.5 pr-4 text-right">Trạng thái</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-outline-variant/20 text-body-md">
+    <tr th:each="e : ${items}" class="history-row hover:bg-surface-container-low/40"
+        th:attr="data-status=${e.status.name()},data-credits=${e.section.subject.credits},data-code=${e.section.code},data-name=${e.section.subject.name},data-semester=${e.section.semester.code}">
+      <td class="p-3.5 pl-4 text-on-surface-variant text-xs" th:text="${#temporals.format(e.registeredAt, 'dd/MM/yyyy HH:mm')}"></td>
+      <td class="p-3.5 font-mono text-secondary font-medium" th:text="${e.section.code}"></td>
+      <td class="p-3.5 text-primary font-medium" th:text="${e.section.subject.name}"></td>
+      <td class="p-3.5 text-center" th:text="${e.section.semester.code}"></td>
+      <td class="p-3.5 text-center font-semibold" th:text="${e.section.subject.credits}"></td>
+      <td class="p-3.5 text-right font-semibold">
+        <span th:if="${e.status.name() == 'REGISTERED'}" class="text-primary" th:text="${#numbers.formatInteger(e.section.subject.credits * 550000, 1, 'POINT') + ' VNĐ'}"></span>
+        <span th:unless="${e.status.name() == 'REGISTERED'}" class="text-on-surface-variant/60 line-through font-normal" th:text="${#numbers.formatInteger(e.section.subject.credits * 550000, 1, 'POINT') + ' VNĐ'}"></span>
+      </td>
+      <td class="p-3.5 pr-4 text-right">
+        <span th:if="${e.status.name() == 'REGISTERED'}" class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm" th:text="${e.status.label}"></span>
+        <span th:unless="${e.status.name() == 'REGISTERED'}" class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm" th:text="${e.status.label}"></span>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(items)}"><td colspan="7" class="p-6 text-center text-on-surface-variant">Chưa có lịch sử đăng ký.</td></tr>
+  </tbody>
+</table>
           </div>
         </div>
       </div>
@@ -907,6 +917,52 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 </script>
+<script id="invoice-and-filter-script">
+let currentStatusFilter = 'ALL';
+function filterHistory(status, btn) {
+    currentStatusFilter = status;
+    document.querySelectorAll('.filter-tab').forEach(el => el.className = 'filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40');
+    if (btn) btn.className = 'filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white';
+    applyHistoryFilters();
+}
+function applyHistoryFilters() {
+    const q = (document.getElementById('history-search-input')?.value || '').trim().toLowerCase();
+    document.querySelectorAll('#history-table tbody tr.history-row').forEach(r => {
+        const text = ((r.dataset.code || '') + ' ' + (r.dataset.name || '')).toLowerCase();
+        r.style.display = ((currentStatusFilter === 'ALL' || r.dataset.status === currentStatusFilter) && (!q || text.includes(q))) ? '' : 'none';
+    });
+}
+function moneyWords(n) {
+    if (!n) return 'Không đồng';
+    const u = ['', 'nghìn', 'triệu', 'tỷ'], d = ['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+    const blk = (x, f) => {
+        let s = '', h = Math.floor(x/100), t = Math.floor((x%100)/10), o = x%10;
+        if (h > 0 || f) s += d[h] + ' trăm ' + (t === 0 && o > 0 ? 'lẻ ' : '');
+        if (t > 1) s += d[t] + ' mươi ' + (o === 1 ? 'mốt' : o === 5 ? 'lăm' : o > 0 ? d[o] : '');
+        else if (t === 1) s += 'mười ' + (o === 5 ? 'lăm' : o > 0 ? d[o] : '');
+        else if (o > 0) s += d[o];
+        return s.trim();
+    };
+    let res = [], i = 0;
+    while (n > 0) { if (n % 1000 > 0) res.unshift(blk(n % 1000, n >= 1000) + ' ' + u[i]); n = Math.floor(n/1000); i++; }
+    const out = res.join(' ').replace(/\s+/g, ' ').trim();
+    return out.charAt(0).toUpperCase() + out.slice(1) + ' đồng chẵn.';
+}
+function printTuitionInvoice() {
+    const rows = Array.from(document.querySelectorAll('#history-table tbody tr.history-row')).filter(r => r.dataset.status === 'REGISTERED');
+    if (!rows.length) return alert('Không có môn Đã đăng ký để in hóa đơn.');
+    const name = document.getElementById('hdr-user-name')?.innerText.trim() || 'Sinh viên UniPortal';
+    const code = document.getElementById('hdr-user-code')?.innerText.trim() || '---';
+    let tc = 0, sum = 0, trs = '';
+    rows.forEach((r, i) => {
+        const c = parseInt(r.dataset.credits || '0', 10), f = c * 550000; tc += c; sum += f;
+        trs += `<tr><td style="text-align:center">${i+1}</td><td>${r.dataset.code}</td><td>${r.dataset.name}</td><td style="text-align:center">${r.dataset.semester}</td><td style="text-align:center">${c}</td><td style="text-align:right">${f.toLocaleString('vi-VN')}</td></tr>`;
+    });
+    const w = window.open('', '_blank', 'width=900,height=750');
+    w.document.write(`<html><head><title>Hóa đơn học phí</title><style>@page{size:A4;margin:15mm}body{font-family:"Times New Roman",serif;padding:20px}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{border:1px solid #94a3b8;padding:7px}th{background:#0f294a;color:#fff;-webkit-print-color-adjust:exact}</style></head><body><h2 style="text-align:center;color:#0f294a">PHIẾU BÁO THU HỌC PHÍ TẠM TÍNH</h2><p><b>Sinh viên:</b> ${name} &nbsp;|&nbsp; <b>MSSV:</b> ${code} &nbsp;|&nbsp; <b>Ngày lập:</b> ${new Date().toLocaleString('vi-VN')}</p><table><thead><tr><th>STT</th><th>Mã lớp</th><th>Tên học phần</th><th>Học kỳ</th><th>Số TC</th><th>Thành tiền (VNĐ)</th></tr></thead><tbody>${trs}</tbody></table><p><b>Tổng tín chỉ hiệu lực:</b> ${tc} TC</p><p style="font-size:18px"><b>Tổng tiền: ${sum.toLocaleString('vi-VN')} VNĐ</b></p><p><i>Bằng chữ: ${moneyWords(sum)}</i></p><div style="display:flex;justify-content:space-between;margin-top:40px;text-align:center"><div><b>Sinh viên nộp tiền</b><br><br><br>${name}</div><div><b>Phòng Tài chính - Kế toán</b><br><br><br>(Ký, đóng dấu)</div></div><script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.close();
+}
+</script>
 </body></html>');
   win.document.close();
   win.focus();
@@ -914,6 +970,52 @@ document.addEventListener("DOMContentLoaded", function() {
 }
 </script>
 
+<script id="invoice-and-filter-script">
+let currentStatusFilter = 'ALL';
+function filterHistory(status, btn) {
+    currentStatusFilter = status;
+    document.querySelectorAll('.filter-tab').forEach(el => el.className = 'filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40');
+    if (btn) btn.className = 'filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white';
+    applyHistoryFilters();
+}
+function applyHistoryFilters() {
+    const q = (document.getElementById('history-search-input')?.value || '').trim().toLowerCase();
+    document.querySelectorAll('#history-table tbody tr.history-row').forEach(r => {
+        const text = ((r.dataset.code || '') + ' ' + (r.dataset.name || '')).toLowerCase();
+        r.style.display = ((currentStatusFilter === 'ALL' || r.dataset.status === currentStatusFilter) && (!q || text.includes(q))) ? '' : 'none';
+    });
+}
+function moneyWords(n) {
+    if (!n) return 'Không đồng';
+    const u = ['', 'nghìn', 'triệu', 'tỷ'], d = ['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+    const blk = (x, f) => {
+        let s = '', h = Math.floor(x/100), t = Math.floor((x%100)/10), o = x%10;
+        if (h > 0 || f) s += d[h] + ' trăm ' + (t === 0 && o > 0 ? 'lẻ ' : '');
+        if (t > 1) s += d[t] + ' mươi ' + (o === 1 ? 'mốt' : o === 5 ? 'lăm' : o > 0 ? d[o] : '');
+        else if (t === 1) s += 'mười ' + (o === 5 ? 'lăm' : o > 0 ? d[o] : '');
+        else if (o > 0) s += d[o];
+        return s.trim();
+    };
+    let res = [], i = 0;
+    while (n > 0) { if (n % 1000 > 0) res.unshift(blk(n % 1000, n >= 1000) + ' ' + u[i]); n = Math.floor(n/1000); i++; }
+    const out = res.join(' ').replace(/\s+/g, ' ').trim();
+    return out.charAt(0).toUpperCase() + out.slice(1) + ' đồng chẵn.';
+}
+function printTuitionInvoice() {
+    const rows = Array.from(document.querySelectorAll('#history-table tbody tr.history-row')).filter(r => r.dataset.status === 'REGISTERED');
+    if (!rows.length) return alert('Không có môn Đã đăng ký để in hóa đơn.');
+    const name = document.getElementById('hdr-user-name')?.innerText.trim() || 'Sinh viên UniPortal';
+    const code = document.getElementById('hdr-user-code')?.innerText.trim() || '---';
+    let tc = 0, sum = 0, trs = '';
+    rows.forEach((r, i) => {
+        const c = parseInt(r.dataset.credits || '0', 10), f = c * 550000; tc += c; sum += f;
+        trs += `<tr><td style="text-align:center">${i+1}</td><td>${r.dataset.code}</td><td>${r.dataset.name}</td><td style="text-align:center">${r.dataset.semester}</td><td style="text-align:center">${c}</td><td style="text-align:right">${f.toLocaleString('vi-VN')}</td></tr>`;
+    });
+    const w = window.open('', '_blank', 'width=900,height=750');
+    w.document.write(`<html><head><title>Hóa đơn học phí</title><style>@page{size:A4;margin:15mm}body{font-family:"Times New Roman",serif;padding:20px}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{border:1px solid #94a3b8;padding:7px}th{background:#0f294a;color:#fff;-webkit-print-color-adjust:exact}</style></head><body><h2 style="text-align:center;color:#0f294a">PHIẾU BÁO THU HỌC PHÍ TẠM TÍNH</h2><p><b>Sinh viên:</b> ${name} &nbsp;|&nbsp; <b>MSSV:</b> ${code} &nbsp;|&nbsp; <b>Ngày lập:</b> ${new Date().toLocaleString('vi-VN')}</p><table><thead><tr><th>STT</th><th>Mã lớp</th><th>Tên học phần</th><th>Học kỳ</th><th>Số TC</th><th>Thành tiền (VNĐ)</th></tr></thead><tbody>${trs}</tbody></table><p><b>Tổng tín chỉ hiệu lực:</b> ${tc} TC</p><p style="font-size:18px"><b>Tổng tiền: ${sum.toLocaleString('vi-VN')} VNĐ</b></p><p><i>Bằng chữ: ${moneyWords(sum)}</i></p><div style="display:flex;justify-content:space-between;margin-top:40px;text-align:center"><div><b>Sinh viên nộp tiền</b><br><br><br>${name}</div><div><b>Phòng Tài chính - Kế toán</b><br><br><br>(Ký, đóng dấu)</div></div><script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.close();
+}
+</script>
 </body>
 
 </html>
