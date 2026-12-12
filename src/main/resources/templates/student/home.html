@@ -936,35 +936,30 @@ document.addEventListener("click", function(e) {
 
 <script id="home-enhancements-script">
 document.addEventListener("DOMContentLoaded", function() {
-    const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-    const now = new Date();
-    const todayStr = dayNames[now.getDay()];
-    const dateText = todayStr + ", " + now.toLocaleDateString("vi-VN");
-
     const tbl = document.querySelector("main table");
-    if (tbl && !document.getElementById("today-schedule-box")) {
-        const matches = [];
+    if (tbl && !document.getElementById("week-overview-box")) {
+        const days = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+        const counts = { "Thứ 2": 0, "Thứ 3": 0, "Thứ 4": 0, "Thứ 5": 0, "Thứ 6": 0, "Thứ 7": 0 };
         tbl.querySelectorAll("tbody tr").forEach(tr => {
             const tds = tr.querySelectorAll("td");
-            if (tds.length >= 4 && tds[3].innerText.toLowerCase().includes(todayStr.toLowerCase())) {
-                matches.push({ code: tds[0].innerText.trim(), name: tds[1].innerText.trim(), sched: tds[3].innerText.trim() });
+            if (tds.length >= 4) {
+                const sched = tds[3].innerText;
+                days.forEach(d => { if (sched.includes(d)) counts[d]++; });
             }
         });
 
         const box = document.createElement("div");
-        box.id = "today-schedule-box";
-        box.className = "px-5 py-4 bg-surface-container-low/40 border-b border-outline-variant/20";
+        box.id = "week-overview-box";
+        box.className = "px-5 py-3.5 bg-surface-container-low/40 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-3";
         box.innerHTML =
-            '<div class="flex items-center gap-2 mb-3">' +
-            '<span class="material-symbols-outlined text-secondary text-[20px]">today</span>' +
-            '<h3 class="text-title-sm font-bold text-primary">Lịch học hôm nay</h3>' +
-            '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">' + dateText + '</span>' +
-            '</div>' +
-            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm">' +
-            (matches.length === 0
-                ? '<div class="col-span-full py-2.5 px-3.5 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/20">Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</div>'
-                : matches.map(m => '<div class="p-3 rounded-xl bg-white border border-secondary/25 flex items-center justify-between gap-3 shadow-2xs"><div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div><div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div><span class="px-2.5 py-1 rounded-lg bg-secondary-fixed/50 text-primary text-xs font-semibold shrink-0">' + m.sched + '</span></div>').join("")
-            ) +
+            '<div class="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">' +
+            '<span class="material-symbols-outlined text-secondary text-[18px]">calendar_view_week</span>' +
+            '<span>Phân bố lịch dự kiến:</span></div>' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+            days.map(d => counts[d] > 0
+                ? '<span class="px-2.5 py-1 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold">' + d + ' (' + counts[d] + ' lớp)</span>'
+                : '<span class="px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface-variant/60 border border-outline-variant/30 text-xs">' + d + ' · Trống</span>'
+            ).join("") +
             '</div>';
 
         const tblWrapper = tbl.closest(".overflow-x-auto") || tbl;
@@ -988,35 +983,30 @@ document.addEventListener("DOMContentLoaded", function() {
 
 <script id="home-enhancements-script">
 document.addEventListener("DOMContentLoaded", function() {
-    const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-    const now = new Date();
-    const todayStr = dayNames[now.getDay()];
-    const dateText = todayStr + ", " + now.toLocaleDateString("vi-VN");
-
     const tbl = document.querySelector("main table");
-    if (tbl && !document.getElementById("today-schedule-box")) {
-        const matches = [];
+    if (tbl && !document.getElementById("week-overview-box")) {
+        const days = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+        const counts = { "Thứ 2": 0, "Thứ 3": 0, "Thứ 4": 0, "Thứ 5": 0, "Thứ 6": 0, "Thứ 7": 0 };
         tbl.querySelectorAll("tbody tr").forEach(tr => {
             const tds = tr.querySelectorAll("td");
-            if (tds.length >= 4 && tds[3].innerText.toLowerCase().includes(todayStr.toLowerCase())) {
-                matches.push({ code: tds[0].innerText.trim(), name: tds[1].innerText.trim(), sched: tds[3].innerText.trim() });
+            if (tds.length >= 4) {
+                const sched = tds[3].innerText;
+                days.forEach(d => { if (sched.includes(d)) counts[d]++; });
             }
         });
 
         const box = document.createElement("div");
-        box.id = "today-schedule-box";
-        box.className = "px-5 py-4 bg-surface-container-low/40 border-b border-outline-variant/20";
+        box.id = "week-overview-box";
+        box.className = "px-5 py-3.5 bg-surface-container-low/40 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-3";
         box.innerHTML =
-            '<div class="flex items-center gap-2 mb-3">' +
-            '<span class="material-symbols-outlined text-secondary text-[20px]">today</span>' +
-            '<h3 class="text-title-sm font-bold text-primary">Lịch học hôm nay</h3>' +
-            '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">' + dateText + '</span>' +
-            '</div>' +
-            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm">' +
-            (matches.length === 0
-                ? '<div class="col-span-full py-2.5 px-3.5 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant/20">Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</div>'
-                : matches.map(m => '<div class="p-3 rounded-xl bg-white border border-secondary/25 flex items-center justify-between gap-3 shadow-2xs"><div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div><div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div><span class="px-2.5 py-1 rounded-lg bg-secondary-fixed/50 text-primary text-xs font-semibold shrink-0">' + m.sched + '</span></div>').join("")
-            ) +
+            '<div class="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">' +
+            '<span class="material-symbols-outlined text-secondary text-[18px]">calendar_view_week</span>' +
+            '<span>Phân bố lịch dự kiến:</span></div>' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+            days.map(d => counts[d] > 0
+                ? '<span class="px-2.5 py-1 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold">' + d + ' (' + counts[d] + ' lớp)</span>'
+                : '<span class="px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface-variant/60 border border-outline-variant/30 text-xs">' + d + ' · Trống</span>'
+            ).join("") +
             '</div>';
 
         const tblWrapper = tbl.closest(".overflow-x-auto") || tbl;
