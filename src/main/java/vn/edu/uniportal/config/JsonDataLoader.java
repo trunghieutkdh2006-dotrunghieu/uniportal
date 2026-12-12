@@ -53,6 +53,10 @@ public class JsonDataLoader implements CommandLineRunner {
                     em.createNativeQuery("INSERT INTO enrollments (id, registered_at, status, midterm, final_score, student_id, section_id) SELECT 903, '2026-01-15 09:32:00', 'REGISTERED', 9.0, 9.5, 1, 903 WHERE NOT EXISTS (SELECT 1 FROM enrollments WHERE id = 903)").executeUpdate();
                     em.createNativeQuery("INSERT INTO enrollments (id, registered_at, status, midterm, final_score, student_id, section_id) SELECT 904, '2026-01-15 09:33:00', 'REGISTERED', 7.5, 8.5, 1, 904 WHERE NOT EXISTS (SELECT 1 FROM enrollments WHERE id = 904)").executeUpdate();
                 }
+                em.createNativeQuery("UPDATE course_sections SET code = 'INT1003-HK2', subject_id = 3 WHERE id = 901").executeUpdate();
+                em.createNativeQuery("UPDATE course_sections SET code = 'INT1004-HK2', subject_id = 4 WHERE id = 902").executeUpdate();
+                em.createNativeQuery("UPDATE course_sections SET code = 'INT1005-HK2', subject_id = 5 WHERE id = 903").executeUpdate();
+                em.createNativeQuery("UPDATE course_sections SET code = 'INT1006-HK2', subject_id = 6 WHERE id = 904").executeUpdate();
             } catch (Exception ignored) {}
             return;
         }
