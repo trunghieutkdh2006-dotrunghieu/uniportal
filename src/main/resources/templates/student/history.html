@@ -669,7 +669,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
     <div>
         <div class="flex items-center gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-white/80">Tổng học phí tạm tính</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/15 text-white">Chưa quyết toán</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/15 text-white">Tạm tính</span>
         </div>
         <div class="text-sm mt-1 text-white/80">Đơn giá: 550.000 VNĐ / tín chỉ</div>
         <div id="tuition-amount" class="text-3xl font-bold mt-2" th:text="${tuitionTotal != null ? #numbers.formatInteger(tuitionTotal, 1, 'POINT') + ' VNĐ' : '0 VNĐ'}">0 VNĐ</div>
@@ -680,7 +680,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
             <div id="tuition-credits" class="text-2xl font-bold mt-1" th:text="${(activeCredits != null ? activeCredits : 0) + ' tín chỉ'}">0 tín chỉ</div>
         </div>
         <button type="button" onclick="printTuitionInvoice()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-primary font-semibold text-sm shadow-sm hover:bg-slate-100 cursor-pointer">
-            <span class="material-symbols-outlined text-[20px]">print</span><span>In hóa đơn</span>
+            <span class="material-symbols-outlined text-[20px]">print</span><span>In phiếu đăng ký</span>
         </button>
     </div>
 </div>
@@ -976,7 +976,7 @@ function printTuitionInvoice() {
         trs += `<tr><td style="text-align:center">${i+1}</td><td>${r.dataset.code}</td><td>${r.dataset.name}</td><td style="text-align:center">${r.dataset.semester}</td><td style="text-align:center">${c}</td><td style="text-align:right">${f.toLocaleString('vi-VN')}</td></tr>`;
     });
     const w = window.open('', '_blank', 'width=900,height=750');
-    w.document.write(`<html><head><title>Hóa đơn học phí</title><style>@page{size:A4;margin:15mm}body{font-family:"Times New Roman",serif;padding:20px}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{border:1px solid #94a3b8;padding:7px}th{background:#0f294a;color:#fff;-webkit-print-color-adjust:exact}</style></head><body><h2 style="text-align:center;color:#0f294a">PHIẾU BÁO THU HỌC PHÍ TẠM TÍNH</h2><p><b>Sinh viên:</b> ${name} &nbsp;|&nbsp; <b>MSSV:</b> ${code} &nbsp;|&nbsp; <b>Ngày lập:</b> ${new Date().toLocaleString('vi-VN')}</p><table><thead><tr><th>STT</th><th>Mã lớp</th><th>Tên học phần</th><th>Học kỳ</th><th>Số TC</th><th>Thành tiền (VNĐ)</th></tr></thead><tbody>${trs}</tbody></table><p><b>Tổng tín chỉ hiệu lực:</b> ${tc} TC</p><p style="font-size:18px"><b>Tổng tiền: ${sum.toLocaleString('vi-VN')} VNĐ</b></p><p><i>Bằng chữ: ${moneyWords(sum)}</i></p><div style="display:flex;justify-content:space-between;margin-top:40px;text-align:center"><div><b>Sinh viên nộp tiền</b><br><br><br>${name}</div><div><b>Phòng Tài chính - Kế toán</b><br><br><br>(Ký, đóng dấu)</div></div><script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.write(`<html><head><title>Phiếu xác nhận đăng ký học phần</title><style>@page{size:A4;margin:15mm}body{font-family:"Times New Roman",serif;padding:20px}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{border:1px solid #94a3b8;padding:7px}th{background:#0f294a;color:#fff;-webkit-print-color-adjust:exact}</style></head><body><h2 style="text-align:center;color:#0f294a">PHIẾU XÁC NHẬN ĐĂNG KÝ HỌC PHẦN</h2><p><b>Sinh viên:</b> ${name} &nbsp;|&nbsp; <b>MSSV:</b> ${code} &nbsp;|&nbsp; <b>Ngày lập:</b> ${new Date().toLocaleString('vi-VN')}</p><table><thead><tr><th>STT</th><th>Mã lớp</th><th>Tên học phần</th><th>Học kỳ</th><th>Số TC</th><th>Thành tiền (VNĐ)</th></tr></thead><tbody>${trs}</tbody></table><p><b>Tổng tín chỉ hiệu lực:</b> ${tc} TC</p><p style="font-size:18px"><b>Tổng học phí tạm tính: ${sum.toLocaleString('vi-VN')} VNĐ</b></p><p><i>Bằng chữ: ${moneyWords(sum)}</i></p><div style="display:flex;justify-content:space-between;margin-top:40px;text-align:center"><div><b>Sinh viên đăng ký</b><br><br><br>${name}</div><div><b>Xác nhận Phòng Đào tạo</b><br><br><br>(Ký, đóng dấu)</div></div><script>window.onload=()=>window.print()<\/script></body></html>`);
     w.document.close();
 }
 </script>
@@ -1029,7 +1029,7 @@ function printTuitionInvoice() {
         trs += `<tr><td style="text-align:center">${i+1}</td><td>${r.dataset.code}</td><td>${r.dataset.name}</td><td style="text-align:center">${r.dataset.semester}</td><td style="text-align:center">${c}</td><td style="text-align:right">${f.toLocaleString('vi-VN')}</td></tr>`;
     });
     const w = window.open('', '_blank', 'width=900,height=750');
-    w.document.write(`<html><head><title>Hóa đơn học phí</title><style>@page{size:A4;margin:15mm}body{font-family:"Times New Roman",serif;padding:20px}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{border:1px solid #94a3b8;padding:7px}th{background:#0f294a;color:#fff;-webkit-print-color-adjust:exact}</style></head><body><h2 style="text-align:center;color:#0f294a">PHIẾU BÁO THU HỌC PHÍ TẠM TÍNH</h2><p><b>Sinh viên:</b> ${name} &nbsp;|&nbsp; <b>MSSV:</b> ${code} &nbsp;|&nbsp; <b>Ngày lập:</b> ${new Date().toLocaleString('vi-VN')}</p><table><thead><tr><th>STT</th><th>Mã lớp</th><th>Tên học phần</th><th>Học kỳ</th><th>Số TC</th><th>Thành tiền (VNĐ)</th></tr></thead><tbody>${trs}</tbody></table><p><b>Tổng tín chỉ hiệu lực:</b> ${tc} TC</p><p style="font-size:18px"><b>Tổng tiền: ${sum.toLocaleString('vi-VN')} VNĐ</b></p><p><i>Bằng chữ: ${moneyWords(sum)}</i></p><div style="display:flex;justify-content:space-between;margin-top:40px;text-align:center"><div><b>Sinh viên nộp tiền</b><br><br><br>${name}</div><div><b>Phòng Tài chính - Kế toán</b><br><br><br>(Ký, đóng dấu)</div></div><script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.write(`<html><head><title>Phiếu xác nhận đăng ký học phần</title><style>@page{size:A4;margin:15mm}body{font-family:"Times New Roman",serif;padding:20px}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{border:1px solid #94a3b8;padding:7px}th{background:#0f294a;color:#fff;-webkit-print-color-adjust:exact}</style></head><body><h2 style="text-align:center;color:#0f294a">PHIẾU XÁC NHẬN ĐĂNG KÝ HỌC PHẦN</h2><p><b>Sinh viên:</b> ${name} &nbsp;|&nbsp; <b>MSSV:</b> ${code} &nbsp;|&nbsp; <b>Ngày lập:</b> ${new Date().toLocaleString('vi-VN')}</p><table><thead><tr><th>STT</th><th>Mã lớp</th><th>Tên học phần</th><th>Học kỳ</th><th>Số TC</th><th>Thành tiền (VNĐ)</th></tr></thead><tbody>${trs}</tbody></table><p><b>Tổng tín chỉ hiệu lực:</b> ${tc} TC</p><p style="font-size:18px"><b>Tổng học phí tạm tính: ${sum.toLocaleString('vi-VN')} VNĐ</b></p><p><i>Bằng chữ: ${moneyWords(sum)}</i></p><div style="display:flex;justify-content:space-between;margin-top:40px;text-align:center"><div><b>Sinh viên đăng ký</b><br><br><br>${name}</div><div><b>Xác nhận Phòng Đào tạo</b><br><br><br>(Ký, đóng dấu)</div></div><script>window.onload=()=>window.print()<\/script></body></html>`);
     w.document.close();
 }
 </script>
