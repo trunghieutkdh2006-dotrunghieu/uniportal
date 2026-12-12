@@ -564,174 +564,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
         <span class="text-label-md">Thời khóa biểu</span>
       </a>
       <!-- Lịch sử đăng ký -->
-      <a th:href="@{/sv/history}"
-        th:class="${active == 'history'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
-        <span class="material-symbols-outlined">history</span>
-        <span class="text-label-md">Lịch sử đăng ký</span>
-      </a>
-      <!-- Kết quả học tập -->
-      <a th:href="@{/sv/grades}"
-        th:class="${active == 'grades'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
-        <span class="material-symbols-outlined">school</span>
-        <span class="text-label-md">Kết quả học tập</span>
-      </a>
-      <!-- Thông báo -->
-      <!-- Hồ sơ cá nhân -->
-      <a th:href="@{/sv/profile}"
-        th:class="${active == 'profile'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
-        <span class="material-symbols-outlined">person</span>
-        <span class="text-label-md">Hồ sơ cá nhân</span>
-      </a>
-    </nav>
-    <!-- Logout -->
-    <div class="pt-4 border-t border-outline-variant/30">
-      <form th:action="@{/logout}" method="post" class="m-0"><button type="submit"
-          class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error-container hover:text-on-error-container rounded-lg transition-all duration-200 w-full text-left">
-          <span class="material-symbols-outlined">logout</span>
-          <span class="text-label-md">Đăng xuất</span>
-        </button></form>
-    </div>
-  </aside>
-  <!-- Main Wrapper -->
-  <div class="flex-1 flex flex-col md:pl-64">
-    <!-- TopAppBar -->
-    <header style="position: fixed; top: 0; right: 0; z-index: 40; height: 4rem; background-color: #ffffff; border-bottom: 1px solid rgba(203, 213, 225, 0.5);" class="flex items-center px-8">
-      <div class="flex items-center justify-between w-full gap-6">
-        <div class="flex items-center gap-6 flex-1 min-w-0">
-          <div class="font-bold text-base text-slate-900 whitespace-nowrap shrink-0">Cổng thông tin sinh viên</div>
-          <form action="/sv/courses" method="get" class="relative flex-1 max-w-xl m-0">
-            <span class="material-symbols-outlined text-slate-400 text-[19px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
-            <input type="text" name="q" th:value="${q}" placeholder="Tìm kiếm môn học, mã lớp..." class="w-full h-9 pl-10 pr-4 rounded-xl bg-slate-100 border border-slate-200/70 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary transition-all" /></form>
-        </div>
-
-        <div class="flex items-center gap-3 shrink-0">
-          
-          <div class="hidden md:flex items-center gap-2">
-            <a href="/sv/register" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-primary bg-blue-50 hover:bg-blue-100 border border-blue-200/70 transition-colors">
-              <span class="material-symbols-outlined text-[16px]">edit_calendar</span>
-              <span>Đăng ký học phần</span>
-            </a>
-            <a href="/sv/schedule" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition-colors">
-              <span class="material-symbols-outlined text-[16px]">calendar_month</span>
-              <span>Thời khóa biểu</span>
-            </a>
-          </div>
-          <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-primary border border-blue-200/70">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            <span>HK1 · 2026–2027</span>
-          </span>
-
-          <div class="relative" id="bell-wrapper">
-            <button onclick="document.getElementById('bell-dropdown').classList.toggle('hidden'); document.querySelectorAll('.bell-dot').forEach(el => el.remove());" aria-label="Thông báo" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" type="button">
-              <span class="material-symbols-outlined text-[21px]">notifications</span>
-              <span th:if="${hasNotes}" class="bell-dot absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-600 ring-2 ring-white"></span>
-            </button>
-            <div id="bell-dropdown" style="z-index: 9999;" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden text-left">
-              <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                <span class="font-bold text-sm text-slate-900">Thông báo của bạn</span>
-                <span th:if="${notes != null}" class="text-xs font-medium text-primary" th:text="${notes.size() + ' thông báo'}">0 thông báo</span>
-              </div>
-              <div th:if="${notes == null or notes.isEmpty()}" class="py-8 px-4 text-center text-xs text-slate-500">
-                Chưa có thông báo mới.
-              </div>
-              <div th:if="${notes != null and !notes.isEmpty()}" class="divide-y divide-slate-100 max-h-80 overflow-y-auto">
-                <a th:href="@{${item.label == 'Điểm mới' ? '/sv/grades' : (item.label == 'Nhắc nhở hạn ĐK' ? '/sv/register' : (item.value.contains('hủy') ? '/sv/history' : '/sv/schedule'))}}" th:each="item : ${notes}" class="p-3.5 hover:bg-slate-50 transition-colors flex items-start gap-3 block">
-                  <div class="w-8 h-8 rounded-full bg-blue-50 text-primary flex items-center justify-center shrink-0 mt-0.5">
-                    <span class="material-symbols-outlined text-base">notifications_active</span>
-                  </div>
-                  <div class="flex-1 min-w-0">
-                    <p class="text-xs font-medium text-slate-800" th:text="${item.value}">Nội dung</p>
-                    <span class="text-[11px] text-slate-500 mt-0.5 block" th:text="${item.label}">Loại</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          </div>
-      </div>
-    </header>
-    <!-- Content Canvas -->
-    <main class="flex-1 p-space-gutter md:p-margin space-y-space-lg max-w-7xl mx-auto w-full">
-      <div class="flex flex-col gap-space-lg">
-        <div th:if="${msg}" class="mb-4 p-3 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-body-md"
-          th:text="${msg}"></div>
-        <div th:if="${error}" class="mb-4 p-3 rounded-lg bg-error-container text-on-error-container text-body-md"
-          th:text="${error}"></div>
-        <section class="relative overflow-hidden rounded-xl bg-primary-container text-white p-6 md:p-8">
-          <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
-            <span class="material-symbols-outlined text-[180px]">school</span>
-          </div>
-          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <p class="text-label-md text-on-primary-container">Xin chào, <span class="text-white font-semibold"
-                  th:text="${student.fullName}">Sinh viên</span></p>
-              <h2 class="text-headline-md font-headline-md mt-1"
-                th:text="${semester != null ? semester.name : 'Chưa có học kỳ đang mở'}">
-                Học kỳ</h2>
-              <p class="text-body-md text-on-primary-container mt-2">
-                <span th:if="${open}">Đang trong đợt đăng ký học phần (<span
-                    th:text="${semester.regStart + ' → ' + semester.regEnd}"></span>).</span>
-                <span th:unless="${open}">Hiện chưa nằm trong đợt đăng ký học phần.</span>
-              </p>
-            </div>
-            <a th:href="@{/sv/register}"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-secondary-container text-on-secondary-container text-label-md hover:bg-secondary transition-colors">
-              <span class="material-symbols-outlined">edit_calendar</span> Đăng ký học phần
-            </a>
-          </div>
-        </section>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
-          <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
-            <p class="text-label-sm text-on-surface-variant">Tín chỉ đã đăng ký</p>
-            <p class="text-headline-md font-headline-md text-primary mt-1"><span th:text="${credits}">0</span> / <span
-                th:text="${semester == null ? 0 : semester.maxCredits}">0</span> TC</p>
-            <p class="text-body-sm mt-2" th:if="${semester != null}">
-              <span th:if="${credits < semester.minCredits}" class="text-error">Chưa đạt tối thiểu (<span
-                  th:text="${semester.minCredits}"></span> TC)</span>
-              <span th:unless="${credits < semester.minCredits}" class="text-secondary">Đạt số tín chỉ tối thiểu</span>
-            </p>
-          </div>
-          <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
-            <p class="text-label-sm text-on-surface-variant">Lớp học phần đã đăng ký</p>
-            <p class="text-headline-md font-headline-md text-primary mt-1" th:text="${#lists.size(regs)}">0</p>
-          </div>
-          <div id="today-schedule-box" class="mb-6 bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-secondary text-[22px]">today</span>
-              <h2 class="text-title-md font-bold text-primary">Lịch học hôm nay</h2>
-              <span id="today-label" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed"></span>
-            </div>
-            <a th:href="@{/sv/schedule}" class="text-label-md text-secondary font-semibold hover:underline">Thời khóa biểu tuần →</a>
-          </div>
-          <div id="today-classes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm"></div>
-        </div>
-        <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
-            <p class="text-label-sm text-on-surface-variant">Lớp học phần đang mở</p>
-            <p class="text-headline-md font-headline-md text-primary mt-1" th:text="${sectionCount}">0</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 xl:grid-cols-3 gap-space-lg">
-          <div
-            class="xl:col-span-2 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
-            <div class="p-4 border-b border-outline-variant/30 flex items-center justify-between">
-              <h3 class="text-headline-sm font-headline-sm text-primary">Học phần đã đăng ký</h3>
-              <a th:href="@{/sv/schedule}" class="text-label-md text-secondary hover:underline">Xem thời khóa biểu</a>
-        <a th:href="@{/sv/history}" class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30 hover:border-primary/40 transition-all flex flex-col justify-between group">
-          <div class="flex items-center justify-between text-on-surface-variant text-label-md">
-            <span>Học phí tạm tính</span>
-            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">receipt_long</span>
-          </div>
-          <p class="text-headline-sm font-bold text-primary mt-1"
-             th:text="${#numbers.formatInteger((credits != null ? credits : 0) * 550000, 1, 'POINT') + ' VNĐ'}">0 VNĐ</p>
-          <p class="text-label-sm text-secondary font-medium mt-2 flex items-center gap-1">
-            <span>Xem chi tiết & In hóa đơn</span>
-            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-          </p>
-        </a>
+      
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -759,7 +592,18 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
               </table>
             </div>
           </div>
-          <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-4">
+          <div id="today-schedule-box" class="mb-6 bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary text-[22px]">today</span>
+              <h2 class="text-title-md font-bold text-primary">Lịch học hôm nay</h2>
+              <span id="today-label" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed"></span>
+            </div>
+            <a th:href="@{/sv/schedule}" class="text-label-md text-secondary font-semibold hover:underline">Thời khóa biểu tuần →</a>
+          </div>
+          <div id="today-classes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm"></div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-4">
             <h3 class="text-headline-sm font-headline-sm text-primary mb-3">Hoạt động gần đây</h3>
             <ul class="flex flex-col gap-3">
               <li th:each="e : ${recent}" class="flex flex-col gap-0.5 border-b border-outline-variant/20 pb-3">
