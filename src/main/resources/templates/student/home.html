@@ -904,6 +904,35 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 </script>
+<script id="home-enhancements-script">
+document.addEventListener("DOMContentLoaded", function() {
+    const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+    const now = new Date();
+    const todayStr = dayNames[now.getDay()];
+    const lbl = document.getElementById("today-label");
+    if (lbl) lbl.innerText = todayStr + ", " + now.toLocaleDateString("vi-VN");
+
+    const listEl = document.getElementById("today-classes-list");
+    if (listEl) {
+        const matches = [];
+        document.querySelectorAll("main table tbody tr").forEach(tr => {
+            const tds = tr.querySelectorAll("td");
+            if (tds.length >= 4 && tds[3].innerText.toLowerCase().includes(todayStr.toLowerCase())) {
+                matches.push({ code: tds[0].innerText.trim(), name: tds[1].innerText.trim(), sched: tds[3].innerText.trim() });
+            }
+        });
+        listEl.innerHTML = matches.length === 0
+            ? '<div class="col-span-full py-3 px-4 rounded-lg bg-surface-container-low/60 text-on-surface-variant">Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</div>'
+            : matches.map(m => '<div class="p-3.5 rounded-xl bg-secondary-fixed/30 border border-secondary/20 flex items-center justify-between gap-3"><div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div><div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div><span class="px-2.5 py-1 rounded-lg bg-white text-primary text-xs font-semibold shrink-0">' + m.sched + '</span></div>').join("");
+    }
+    const searchInput = document.querySelector('header input[type="text"], input[placeholder*="Tìm kiếm môn học"]');
+    if (searchInput) {
+        searchInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" && this.value.trim()) window.location.href = "/sv/courses?q=" + encodeURIComponent(this.value.trim());
+        });
+    }
+});
+</script>
 </body></html>');
   win.document.close();
   win.focus();
@@ -956,6 +985,46 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 </script>
+<script id="home-enhancements-script">
+document.addEventListener("DOMContentLoaded", function() {
+    const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+    const now = new Date();
+    const todayStr = dayNames[now.getDay()];
+    const lbl = document.getElementById("today-label");
+    if (lbl) lbl.innerText = todayStr + ", " + now.toLocaleDateString("vi-VN");
+
+    const listEl = document.getElementById("today-classes-list");
+    if (listEl) {
+        const matches = [];
+        document.querySelectorAll("main table tbody tr").forEach(tr => {
+            const tds = tr.querySelectorAll("td");
+            if (tds.length >= 4 && tds[3].innerText.toLowerCase().includes(todayStr.toLowerCase())) {
+                matches.push({ code: tds[0].innerText.trim(), name: tds[1].innerText.trim(), sched: tds[3].innerText.trim() });
+            }
+        });
+        listEl.innerHTML = matches.length === 0
+            ? '<div class="col-span-full py-3 px-4 rounded-lg bg-surface-container-low/60 text-on-surface-variant">Hôm nay (' + todayStr + ') bạn không có lịch học trên lớp.</div>'
+            : matches.map(m => '<div class="p-3.5 rounded-xl bg-secondary-fixed/30 border border-secondary/20 flex items-center justify-between gap-3"><div><div class="font-mono text-xs font-bold text-secondary">' + m.code + '</div><div class="font-semibold text-primary mt-0.5">' + m.name + '</div></div><span class="px-2.5 py-1 rounded-lg bg-white text-primary text-xs font-semibold shrink-0">' + m.sched + '</span></div>').join("");
+    }
+    const searchInput = document.querySelector('header input[type="text"], input[placeholder*="Tìm kiếm môn học"]');
+    if (searchInput) {
+        searchInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" && this.value.trim()) window.location.href = "/sv/courses?q=" + encodeURIComponent(this.value.trim());
+        });
+    }
+});
+</script>
 </body>
 
-</html>
+</html<div id="today-schedule-box" class="mb-6 bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary text-[22px]">today</span>
+              <h2 class="text-title-md font-bold text-primary">Lịch học hôm nay</h2>
+              <span id="today-label" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed"></span>
+            </div>
+            <a th:href="@{/sv/schedule}" class="text-label-md text-secondary font-semibold hover:underline">Thời khóa biểu tuần →</a>
+          </div>
+          <div id="today-classes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm"></div>
+        </div>
+        >
