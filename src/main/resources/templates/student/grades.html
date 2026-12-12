@@ -695,6 +695,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
                 <tr>
                   <th class="p-3.5 pl-4">Mã lớp</th>
                   <th class="p-3.5">Học phần</th>
+                  <th class="p-3.5 text-center">Học kỳ</th>
                   <th class="p-3.5 text-center">TC</th>
                   <th class="p-3.5 text-center">Giữa kỳ</th>
                   <th class="p-3.5 text-center">Cuối kỳ</th>
@@ -706,6 +707,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
                 <tr th:each="e : ${items}">
                   <td class="p-3.5 pl-4 font-mono text-secondary" th:text="${e.section.code}"></td>
                   <td class="p-3.5 text-primary font-medium" th:text="${e.section.subject.name}"></td>
+                  <td class="p-3.5 text-center text-on-surface-variant" th:text="${e.section.semester.code}"></td>
                   <td class="p-3.5 text-center" th:text="${e.section.subject.credits}"></td>
                   <td class="p-3.5 text-center" th:text="${e.midterm == null ? '—' : e.midterm}"></td>
                   <td class="p-3.5 text-center" th:text="${e.finalScore == null ? '—' : e.finalScore}"></td>
@@ -723,7 +725,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
                   </td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(items)}">
-                  <td colspan="7" class="p-6 text-center text-on-surface-variant">Bạn chưa có học phần nào.</td>
+                  <td colspan="8" class="p-6 text-center text-on-surface-variant">Bạn chưa có học phần nào.</td>
                 </tr>
               </tbody>
             </table>

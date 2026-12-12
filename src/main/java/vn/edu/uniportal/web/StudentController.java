@@ -334,7 +334,8 @@ public class StudentController {
     public String grades(Principal p, Model m) {
         Student s = current.student(p);
         List<Enrollment> items = enrollments.findHistory(s).stream()
-                .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED).toList();
+                .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED && e.getTotal() != null)
+                .toList();
         double weighted = 0;
         int credits = 0;
         for (Enrollment e : items) {
