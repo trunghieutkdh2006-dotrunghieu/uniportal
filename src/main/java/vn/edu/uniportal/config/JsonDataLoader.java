@@ -39,7 +39,15 @@ public class JsonDataLoader implements CommandLineRunner {
         ClassPathResource res = new ClassPathResource("seed-data.json");
         if (!res.exists()) return;
         Long existing = ((Number) em.createNativeQuery("SELECT COUNT(*) FROM users").getSingleResult()).longValue();
-        if (existing > 1) return;
+        if (existing > 1) {
+            em.createNativeQuery("UPDATE enrollments SET midterm = NULL, final_score = NULL WHERE section_id IN (SELECT id FROM course_sections WHERE semester_id = 1)").executeUpdate();
+            Long pastGrades = ((Number) em.createNativeQuery("SELECT COUNT(*) FROM enrollments e JOIN course_sections cs ON e.section_id = cs.id WHERE e.student_id = 1 AND cs.semester_id = 2 AND e.final_score IS NOT NULL").getSingleResult()).longValue();
+            if (pastGrades == 0) {
+                em.createNativeQuery("MERGE INTO course_sections (id, code, room, day_of_week, start_period, end_period, capacity, semester_id, subject_id, lecturer_id) KEY(id) VALUES (901, 'MAT1001-HK2', 'A2-301', 2, 1, 3, 50, 2, 1, 1), (902, 'MAT1002-HK2', 'A2-302', 3, 1, 3, 50, 2, 2, 1), (903, 'PHY1001-HK2', 'A2-303', 4, 1, 3, 50, 2, 3, 1), (904, 'INT1000-HK2', 'A2-304', 5, 1, 3, 50, 2, 4, 1)").executeUpdate();
+                em.createNativeQuery("MERGE INTO enrollments (id, registered_at, status, midterm, final_score, student_id, section_id) KEY(id) VALUES (901, '2026-01-15 09:30:00', 'REGISTERED', 8.5, 9.0, 1, 901), (902, '2026-01-15 09:31:00', 'REGISTERED', 8.0, 8.5, 1, 902), (903, '2026-01-15 09:32:00', 'REGISTERED', 9.0, 9.5, 1, 903), (904, '2026-01-15 09:33:00', 'REGISTERED', 7.5, 8.5, 1, 904)").executeUpdate();
+            }
+            return;
+        }
 
         encoded123456 = passwordEncoder.encode("123456");
         ObjectMapper mapper = new ObjectMapper();
