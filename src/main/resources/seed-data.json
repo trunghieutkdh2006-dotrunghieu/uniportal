@@ -1204,6 +1204,54 @@
       "semester_id": 1,
       "subject_id": 14,
       "lecturer_id": 6
+    },
+    {
+      "id": 16,
+      "code": "INT1001-HK2",
+      "room": "A2-301",
+      "day_of_week": 2,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 50,
+      "semester_id": 2,
+      "subject_id": 1,
+      "lecturer_id": 1
+    },
+    {
+      "id": 17,
+      "code": "INT1002-HK2",
+      "room": "A2-302",
+      "day_of_week": 3,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 50,
+      "semester_id": 2,
+      "subject_id": 2,
+      "lecturer_id": 1
+    },
+    {
+      "id": 18,
+      "code": "INT1003-HK2",
+      "room": "A2-303",
+      "day_of_week": 4,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 50,
+      "semester_id": 2,
+      "subject_id": 3,
+      "lecturer_id": 1
+    },
+    {
+      "id": 19,
+      "code": "INT1004-HK2",
+      "room": "A2-304",
+      "day_of_week": 5,
+      "start_period": 1,
+      "end_period": 3,
+      "capacity": 50,
+      "semester_id": 2,
+      "subject_id": 4,
+      "lecturer_id": 1
     }
   ],
   "enrollments": [
@@ -1211,8 +1259,8 @@
       "id": 1,
       "registered_at": "2026-12-09 11:48:59",
       "status": "REGISTERED",
-      "midterm": 8.5,
-      "final_score": 9.0,
+      "midterm": null,
+      "final_score": null,
       "student_id": 1,
       "section_id": 1
     },
@@ -1229,8 +1277,8 @@
       "id": 3,
       "registered_at": "2026-12-09 11:48:59",
       "status": "REGISTERED",
-      "midterm": 8.0,
-      "final_score": 8.5,
+      "midterm": null,
+      "final_score": null,
       "student_id": 2,
       "section_id": 1
     },
@@ -1238,7 +1286,7 @@
       "id": 4,
       "registered_at": "2026-12-09 11:48:59",
       "status": "REGISTERED",
-      "midterm": 7.5,
+      "midterm": null,
       "final_score": null,
       "student_id": 2,
       "section_id": 3
@@ -1247,8 +1295,8 @@
       "id": 5,
       "registered_at": "2026-12-09 11:48:59",
       "status": "REGISTERED",
-      "midterm": 9.0,
-      "final_score": 9.5,
+      "midterm": null,
+      "final_score": null,
       "student_id": 3,
       "section_id": 2
     },
@@ -1256,8 +1304,8 @@
       "id": 6,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 8.0,
-      "final_score": 8.5,
+      "midterm": null,
+      "final_score": null,
       "student_id": 4,
       "section_id": 1
     },
@@ -1265,8 +1313,8 @@
       "id": 7,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 7.5,
-      "final_score": 8.0,
+      "midterm": null,
+      "final_score": null,
       "student_id": 4,
       "section_id": 2
     },
@@ -1274,7 +1322,7 @@
       "id": 8,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 9.0,
+      "midterm": null,
       "final_score": null,
       "student_id": 5,
       "section_id": 2
@@ -1283,8 +1331,8 @@
       "id": 9,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 8.5,
-      "final_score": 9.0,
+      "midterm": null,
+      "final_score": null,
       "student_id": 6,
       "section_id": 3
     },
@@ -1292,8 +1340,8 @@
       "id": 10,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 7.0,
-      "final_score": 7.5,
+      "midterm": null,
+      "final_score": null,
       "student_id": 7,
       "section_id": 8
     },
@@ -1310,8 +1358,8 @@
       "id": 12,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 8.5,
-      "final_score": 8.0,
+      "midterm": null,
+      "final_score": null,
       "student_id": 9,
       "section_id": 14
     },
@@ -1319,8 +1367,8 @@
       "id": 13,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 9.5,
-      "final_score": 9.5,
+      "midterm": null,
+      "final_score": null,
       "student_id": 10,
       "section_id": 11
     },
@@ -1337,8 +1385,8 @@
       "id": 15,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 7.5,
-      "final_score": 8.0,
+      "midterm": null,
+      "final_score": null,
       "student_id": 11,
       "section_id": 6
     },
@@ -1346,7 +1394,7 @@
       "id": 16,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 8.0,
+      "midterm": null,
       "final_score": null,
       "student_id": 12,
       "section_id": 9
@@ -1355,8 +1403,8 @@
       "id": 17,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 8.5,
-      "final_score": 9.0,
+      "midterm": null,
+      "final_score": null,
       "student_id": 13,
       "section_id": 14
     },
@@ -1364,8 +1412,8 @@
       "id": 18,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 7.0,
-      "final_score": 8.0,
+      "midterm": null,
+      "final_score": null,
       "student_id": 14,
       "section_id": 10
     },
@@ -1373,8 +1421,8 @@
       "id": 19,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 9.0,
-      "final_score": 9.0,
+      "midterm": null,
+      "final_score": null,
       "student_id": 15,
       "section_id": 12
     },
@@ -1382,8 +1430,8 @@
       "id": 20,
       "registered_at": "2026-12-09 11:49:54",
       "status": "REGISTERED",
-      "midterm": 8.0,
-      "final_score": 8.5,
+      "midterm": null,
+      "final_score": null,
       "student_id": 16,
       "section_id": 15
     },
@@ -1404,6 +1452,42 @@
       "final_score": null,
       "student_id": 1,
       "section_id": 9
+    },
+    {
+      "id": 23,
+      "registered_at": "2026-01-15 09:30:00",
+      "status": "REGISTERED",
+      "midterm": 8.5,
+      "final_score": 9.0,
+      "student_id": 1,
+      "section_id": 7
+    },
+    {
+      "id": 24,
+      "registered_at": "2026-01-15 09:30:00",
+      "status": "REGISTERED",
+      "midterm": 8.0,
+      "final_score": 8.5,
+      "student_id": 1,
+      "section_id": 16
+    },
+    {
+      "id": 25,
+      "registered_at": "2026-01-15 09:30:00",
+      "status": "REGISTERED",
+      "midterm": 9.0,
+      "final_score": 9.5,
+      "student_id": 1,
+      "section_id": 17
+    },
+    {
+      "id": 26,
+      "registered_at": "2026-01-15 09:30:00",
+      "status": "REGISTERED",
+      "midterm": 7.5,
+      "final_score": 8.5,
+      "student_id": 1,
+      "section_id": 18
     }
   ]
 }
