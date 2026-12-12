@@ -333,8 +333,11 @@ public class StudentController {
     @GetMapping("/grades")
     public String grades(Principal p, Model m) {
         Student s = current.student(p);
+        Semester currentSem = active();
         List<Enrollment> items = enrollments.findHistory(s).stream()
-                .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED && e.getTotal() != null)
+                .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED
+                        && e.getTotal() != null
+                        && (currentSem == null || !e.getSection().getSemester().getId().equals(currentSem.getId())))
                 .toList();
         double weighted = 0;
         int credits = 0;
