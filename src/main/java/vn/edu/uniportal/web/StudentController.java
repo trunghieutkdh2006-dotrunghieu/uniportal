@@ -316,7 +316,10 @@ public class StudentController {
     @GetMapping("/history")
     public String history(Principal p, Model m) {
         Student s = current.student(p);
-        List<Enrollment> historyList = enrollments.findHistory(s);
+        Semester curSem = active();
+        List<Enrollment> historyList = enrollments.findHistory(s).stream()
+                .filter(e -> curSem == null || e.getSection().getSemester().getId().equals(curSem.getId()))
+                .toList();
         int activeCredits = historyList.stream()
                 .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED)
                 .mapToInt(e -> e.getSection().getSubject().getCredits())

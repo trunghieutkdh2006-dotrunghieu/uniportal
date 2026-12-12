@@ -57,6 +57,10 @@ public class JsonDataLoader implements CommandLineRunner {
                 em.createNativeQuery("UPDATE course_sections SET code = 'INT1004-HK2', subject_id = 4 WHERE id = 902").executeUpdate();
                 em.createNativeQuery("UPDATE course_sections SET code = 'INT1005-HK2', subject_id = 5 WHERE id = 903").executeUpdate();
                 em.createNativeQuery("UPDATE course_sections SET code = 'INT1006-HK2', subject_id = 6 WHERE id = 904").executeUpdate();
+                            em.createNativeQuery("UPDATE course_sections SET code = 'MAT1001-HK2', subject_id = (SELECT id FROM subjects WHERE id NOT IN (SELECT subject_id FROM course_sections WHERE id IN (SELECT section_id FROM enrollments WHERE student_id = 1 AND semester_id = 1)) ORDER BY id LIMIT 1 OFFSET 0) WHERE id = 901").executeUpdate();
+                em.createNativeQuery("UPDATE course_sections SET code = 'MAT1002-HK2', subject_id = (SELECT id FROM subjects WHERE id NOT IN (SELECT subject_id FROM course_sections WHERE id IN (SELECT section_id FROM enrollments WHERE student_id = 1 AND semester_id = 1)) ORDER BY id LIMIT 1 OFFSET 1) WHERE id = 902").executeUpdate();
+                em.createNativeQuery("UPDATE course_sections SET code = 'PHY1001-HK2', subject_id = (SELECT id FROM subjects WHERE id NOT IN (SELECT subject_id FROM course_sections WHERE id IN (SELECT section_id FROM enrollments WHERE student_id = 1 AND semester_id = 1)) ORDER BY id LIMIT 1 OFFSET 2) WHERE id = 903").executeUpdate();
+                em.createNativeQuery("UPDATE course_sections SET code = 'INT1000-HK2', subject_id = (SELECT id FROM subjects WHERE id NOT IN (SELECT subject_id FROM course_sections WHERE id IN (SELECT section_id FROM enrollments WHERE student_id = 1 AND semester_id = 1)) ORDER BY id LIMIT 1 OFFSET 3) WHERE id = 904").executeUpdate();
             } catch (Exception ignored) {}
             return;
         }
