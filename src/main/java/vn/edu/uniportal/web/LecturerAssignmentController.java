@@ -426,4 +426,52 @@ return "redirect:/gv/assignments";
                 .body(bytes);
     }
 
+
+    @PostMapping("/{id}/edit")
+    public String edit(@PathVariable Long id,
+                       @RequestParam Long sectionId,
+                       @RequestParam String title,
+                       @RequestParam(required = false) String description,
+                       @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dueDate,
+                       @RequestParam(defaultValue = "15") int gracePeriodMinutes,
+                       @RequestParam(defaultValue = "10") double penaltyPercentPerUnit,
+                       @RequestParam(defaultValue = "3") int maxAttempts,
+                       RedirectAttributes ra) {
+        try {
+            Assignment a = assignments.findById(id)
+                    .orElseThrow(() -> new BusinessException("Không tìm thấy bài tập."));
+            CourseSection sec = sections.findById(sectionId)
+                    .orElseThrow(() -> new BusinessException("Không tìm thấy lớp học phần."));
+            a.setSection(sec);
+            a.setTitle(title);
+            a.setDescription(description);
+            a.setDueDate(dueDate);
+            a.setGracePeriodMinutes(gracePeriodMinutes);
+            a.setPenaltyPercentPerUnit(penaltyPercentPerUnit);
+            a.setMaxAttempts(maxAttempts);
+            assignments.save(a);
+            ra.addFlashAttribute("msg", "Đã cập nhật bài tập \"" + title + "\" thành công.");
+        } catch (Exception ex) {
+            ra.addFlashAttribute("err", ex.getMessage());
+        }
+        return "redirect:/gv/assignments";
+    }
+
+    @PostMapping("/{id}/delete")
+    public String delete(@PathVariable Long id, RedirectAttributes ra) {
+        try {
+            Assignment a = assignments.findById(id)
+                    .orElseThrow(() -> new BusinessException("Không tìm thấy bài tập."));
+            List<Submission> subs = submissions.findByAssignmentOrderByStudentIdAscAttemptNumberAsc(a);
+            if (!subs.isEmpty()) {
+                submissions.deleteAll(subs);
+            }
+            assignments.delete(a);
+            ra.addFlashAttribute("msg", "Đã xóa bài tập \"" + a.getTitle() + "\" thành công.");
+        } catch (Exception ex) {
+            ra.addFlashAttribute("err", "Không thể xóa bài tập: " + ex.getMessage());
+        }
+        return "redirect:/gv/assignments";
+    }
+
 }
