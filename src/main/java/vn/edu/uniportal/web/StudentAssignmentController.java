@@ -1,9 +1,9 @@
 package vn.edu.uniportal.web;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -12,8 +12,6 @@ import vn.edu.uniportal.domain.*;
 import vn.edu.uniportal.repo.*;
 import vn.edu.uniportal.service.*;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -29,17 +27,18 @@ public class StudentAssignmentController {
     private final SubmissionRepository submissions;
     private final AssignmentGradingService gradingService;
 
-    public record AssignmentItem(Assignment assignment, List<Submission> submissions, Double officialScore) {}
-    public record GradeSummary(Enrollment enrollment, CourseGradingPolicy policy, AssignmentGradingService.GradeEvaluation eval) {}
+    @Getter @AllArgsConstructor
+    public static class AssignmentItem {
+        private final Assignment assignment;
+        private final List<Submission> submissions;
+        private final Double officialScore;
+    }
 
-    @ExceptionHandler(Throwable.class)
-    @ResponseBody
-    public ResponseEntity<String> handleAnyError(Throwable ex) {
-        StringWriter sw = new StringWriter();
-        ex.printStackTrace(new PrintWriter(sw));
-        return ResponseEntity.ok()
-                .contentType(MediaType.TEXT_PLAIN)
-                .body("CHI TIẾT LỖI 500:\n\n" + sw.toString());
+    @Getter @AllArgsConstructor
+    public static class GradeSummary {
+        private final Enrollment enrollment;
+        private final CourseGradingPolicy policy;
+        private final AssignmentGradingService.GradeEvaluation eval;
     }
 
     @GetMapping

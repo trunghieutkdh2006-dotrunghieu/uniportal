@@ -120,5 +120,11 @@ public class AssignmentGradingService {
         return new GradeEvaluation(total, letter, passed, note);
     }
 
-    public record GradeEvaluation(Double total, String letter, boolean passed, String note) {}
+    @lombok.Getter @lombok.AllArgsConstructor
+    public static class GradeEvaluation {
+        private final Double total;
+        private final String letter;
+        private final boolean passed;
+        private final String note;
+    }
 }
