@@ -1,6 +1,7 @@
 package vn.edu.uniportal.web;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -26,33 +27,51 @@ public class StudentAssignmentController {
 
     @GetMapping
     public String list(Principal p, Model model) {
+        if (p == null) return "redirect:/login";
         Student s = current.student(p);
-        List<CourseSection> mySections = enrollments.findByStudent(s).stream()
+        if (s == null) return "redirect:/login";
+
+        List<Enrollment> myEnrs = enrollments.findByStudent(s).stream()
                 .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED)
-                .map(Enrollment::getSection).toList();
+                .toList();
+        List<CourseSection> mySections = myEnrs.stream().map(Enrollment::getSection).toList();
 
         List<Assignment> list = mySections.isEmpty() ? List.of() : assignments.findBySectionInOrderByDueDateAsc(mySections);
         List<Map<String, Object>> items = new ArrayList<>();
         for (Assignment a : list) {
-            Map<String, Object> row = new HashMap<>();
+            Map<String, Object> row = new LinkedHashMap<>();
             row.put("assignment", a);
             row.put("submissions", submissions.findByAssignmentAndStudentOrderByAttemptNumberAsc(a, s));
             row.put("officialScore", gradingService.resolveAssignmentScore(a, s));
             items.add(row);
         }
 
+        List<Map<String, Object>> gradeSummaries = new ArrayList<>();
+        for (Enrollment e : myEnrs) {
+            Map<String, Object> gs = new LinkedHashMap<>();
+            gs.put("enrollment", e);
+            gs.put("policy", gradingService.getOrCreatePolicy(e.getSection()));
+            gs.put("eval", gradingService.evaluateEnrollment(e));
+            gradeSummaries.add(gs);
+        }
+
         model.addAttribute("student", s);
         model.addAttribute("items", items);
+        model.addAttribute("gradeSummaries", gradeSummaries);
         model.addAttribute("active", "assignments");
         return "student/assignments";
     }
 
     @PostMapping("/{id}/submit")
-    public String submit(@PathVariable Long id, @RequestParam String content, Principal p, RedirectAttributes ra) {
+    public String submit(@PathVariable Long id,
+                         @RequestParam String content,
+                         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime simulatedTime,
+                         Principal p, RedirectAttributes ra) {
         try {
             Student s = current.student(p);
-            Submission sub = gradingService.submitAssignment(id, s, content, LocalDateTime.now());
-            ra.addFlashAttribute("msg", "Đã nộp bài thành công (Lần " + sub.getAttemptNumber() + ", mức trừ nộp muộn: " + sub.getPenaltyApplied() + "%).");
+            LocalDateTime submitAt = simulatedTime != null ? simulatedTime : LocalDateTime.now();
+            Submission sub = gradingService.submitAssignment(id, s, content, submitAt);
+            ra.addFlashAttribute("msg", "Đã nộp bài thành công (Lần " + sub.getAttemptNumber() + ", trừ nộp muộn: " + sub.getPenaltyApplied() + "%).");
         } catch (BusinessException ex) {
             ra.addFlashAttribute("err", ex.getMessage());
         }
