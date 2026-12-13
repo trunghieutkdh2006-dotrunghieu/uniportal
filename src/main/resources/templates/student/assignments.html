@@ -629,7 +629,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
           <div class="relative" id="bell-wrapper">
             <button onclick="document.getElementById('bell-dropdown').classList.toggle('hidden'); document.querySelectorAll('.bell-dot').forEach(el => el.remove());" aria-label="Thông báo" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" type="button">
               <span class="material-symbols-outlined text-[21px]">notifications</span>
-              <span th:if="${hasNotes}" class="bell-dot absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-600 ring-2 ring-white"></span>
+              <span th:if="${hasNotes}" class="bell-dot absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white" th:text="${(pendingCount ?: 0) > 0 ? pendingCount : 1}">1</span>
             </button>
             <div id="bell-dropdown" style="z-index: 9999;" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden text-left">
               <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
@@ -656,7 +656,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
           </div>
       </div>
     </header>
-    <main class="flex-1 overflow-y-auto pt-20 pb-8 px-6">
+        <main class="flex-1 overflow-y-auto pt-20 pb-8 px-6">
       <div th:if="${msg != null}" class="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium" th:text="${msg}"></div>
       <div th:if="${err != null}" class="mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium" th:text="${err}"></div>
 
@@ -664,7 +664,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
         <div class="flex-1 min-w-0 w-full space-y-5">
           <div class="rounded-2xl bg-gradient-to-r from-[#000f3f] via-[#172554] to-[#1e3a8a] p-6 text-white flex flex-wrap items-center justify-between gap-4 shadow-sm">
             <div>
-              <div class="text-xs text-blue-200 font-medium" th:text="${'Xin chào, ' + (student != null ? student.fullName : (me != null ? me.fullName : 'Sinh viên'))}">Xin chào</div>
+              <div class="text-xs text-blue-200 font-medium" th:text="${'Xin chào, ' + (student != null ? student.fullName : 'Sinh viên')}">Xin chào</div>
               <h2 class="text-2xl font-bold mt-1 tracking-tight" th:text="${activeSem != null ? activeSem.name : 'Học kỳ 1 - Năm học 2026-2027'}">Học kỳ 1 - Năm học 2026-2027</h2>
               <p class="text-xs text-slate-300 mt-1">Quản lý, theo dõi bài tập và nộp bài trực tuyến</p>
             </div>
@@ -674,30 +674,46 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+            <a th:href="@{/sv/assignments(tab='PENDING', sectionId=${sectionId}, q=${q})}"
+               th:classappend="${tab == 'PENDING'} ? 'ring-2 ring-rose-500 border-rose-300 bg-rose-50/20' : 'border-slate-200/80 bg-white hover:border-rose-300 hover:shadow-md'"
+               class="block rounded-2xl border p-4 shadow-xs transition">
               <div class="text-xs font-medium text-slate-500">Chưa nộp (Cần nộp gấp)</div>
               <div class="text-2xl font-extrabold text-slate-900 mt-1" th:text="${pendingCount ?: 0}">0</div>
-              <div class="text-[11px] text-rose-500 font-medium mt-1" th:text="${selected != null ? '• Hạn gần nhất: ' + #temporals.format(selected.assignment.dueDate, 'dd/MM/yyyy') : '• Không có hạn gấp'}"></div>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+              <div class="text-[11px] text-rose-500 font-medium mt-1" th:text="${selected != null ? '• Hạn gần nhất: ' + #temporals.format(selected.assignment.dueDate, 'dd/MM/yyyy') : '• Bấm để lọc bài chưa nộp'}"></div>
+            </a>
+            <a th:href="@{/sv/assignments(tab='SUBMITTED', sectionId=${sectionId}, q=${q})}"
+               th:classappend="${tab == 'SUBMITTED'} ? 'ring-2 ring-blue-500 border-blue-300 bg-blue-50/20' : 'border-slate-200/80 bg-white hover:border-blue-300 hover:shadow-md'"
+               class="block rounded-2xl border p-4 shadow-xs transition">
               <div class="text-xs font-medium text-slate-500">Đã nộp bài</div>
               <div class="text-2xl font-extrabold text-slate-900 mt-1" th:text="${submittedCount ?: 0}">0</div>
-              <div class="text-[11px] text-slate-400 mt-1" th:text="${((submittedCount ?: 0) - (gradedCount ?: 0)) + ' bài chờ chấm'}"></div>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+              <div class="text-[11px] text-slate-500 mt-1" th:text="${((submittedCount ?: 0) - (gradedCount ?: 0)) + ' bài chờ chấm · Bấm để xem'}"></div>
+            </a>
+            <a th:href="@{/sv/assignments(tab='GRADED', sectionId=${sectionId}, q=${q})}"
+               th:classappend="${tab == 'GRADED'} ? 'ring-2 ring-emerald-500 border-emerald-300 bg-emerald-50/20' : 'border-slate-200/80 bg-white hover:border-emerald-300 hover:shadow-md'"
+               class="block rounded-2xl border p-4 shadow-xs transition">
               <div class="text-xs font-medium text-slate-500">Đã chấm điểm</div>
               <div class="text-2xl font-extrabold text-slate-900 mt-1" th:text="${gradedCount ?: 0}">0</div>
               <div class="text-[11px] text-emerald-600 font-semibold mt-1" th:text="${avgScore != null ? 'Điểm trung bình: ' + avgScore + ' / 10' : 'Chưa có điểm trung bình'}"></div>
-            </div>
+            </a>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
-            <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3 mb-3 text-xs font-medium">
-              <a th:href="@{/sv/assignments(tab='ALL', q=${q})}" th:classappend="${tab == 'ALL'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Tất cả (' + (allItems != null ? #lists.size(allItems) : 0) + ')'}"></a>
-              <a th:href="@{/sv/assignments(tab='PENDING', q=${q})}" th:classappend="${tab == 'PENDING'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Chưa nộp (' + (pendingCount ?: 0) + ')'}"></a>
-              <a th:href="@{/sv/assignments(tab='SUBMITTED', q=${q})}" th:classappend="${tab == 'SUBMITTED'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Đã nộp (' + (submittedCount ?: 0) + ')'}"></a>
-              <a th:href="@{/sv/assignments(tab='GRADED', q=${q})}" th:classappend="${tab == 'GRADED'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Đã chấm (' + (gradedCount ?: 0) + ')'}"></a>
-              <a th:href="@{/sv/assignments(tab='OVERDUE', q=${q})}" th:classappend="${tab == 'OVERDUE'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Quá hạn (' + (overdueCount ?: 0) + ')'}"></a>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-3 text-xs font-medium">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <a th:href="@{/sv/assignments(tab='ALL', sectionId=${sectionId}, q=${q})}" th:classappend="${tab == 'ALL'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Tất cả (' + (allItems != null ? #lists.size(allItems) : 0) + ')'}"></a>
+                <a th:href="@{/sv/assignments(tab='PENDING', sectionId=${sectionId}, q=${q})}" th:classappend="${tab == 'PENDING'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Chưa nộp (' + (pendingCount ?: 0) + ')'}"></a>
+                <a th:href="@{/sv/assignments(tab='SUBMITTED', sectionId=${sectionId}, q=${q})}" th:classappend="${tab == 'SUBMITTED'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Đã nộp (' + (submittedCount ?: 0) + ')'}"></a>
+                <a th:href="@{/sv/assignments(tab='GRADED', sectionId=${sectionId}, q=${q})}" th:classappend="${tab == 'GRADED'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Đã chấm (' + (gradedCount ?: 0) + ')'}"></a>
+                <a th:href="@{/sv/assignments(tab='OVERDUE', sectionId=${sectionId}, q=${q})}" th:classappend="${tab == 'OVERDUE'} ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-3 py-1.5 rounded-lg" th:text="${'Quá hạn (' + (overdueCount ?: 0) + ')'}"></a>
+              </div>
+              <form th:action="@{/sv/assignments}" method="get" class="m-0">
+                <input type="hidden" name="tab" th:value="${tab}"/>
+                <input type="hidden" name="q" th:value="${q}"/>
+                <select name="sectionId" onchange="this.form.submit()" class="rounded-xl border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold py-1.5 pl-3 pr-8">
+                  <option value="">Tất cả học phần</option>
+                  <option th:each="sec : ${mySections}" th:value="${sec.id}" th:selected="${sectionId != null and sectionId == sec.id}" th:text="${sec.code + ' - ' + sec.subject.name}"></option>
+                </select>
+              </form>
             </div>
 
             <div class="overflow-x-auto">
@@ -713,134 +729,166 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
-                  <tr th:if="${#lists.isEmpty(items)}">
-                    <td colspan="6" class="py-10 text-center text-slate-400">Không có bài tập nào trong mục này.</td>
-                  </tr>
-                  <tr th:each="it : ${items}" th:classappend="${selected != null and selected.assignment.id == it.assignment.id} ? 'bg-blue-50/50' : 'hover:bg-slate-50/80'">
-                    <td class="py-3 px-2">
+                  <tr th:if="${#lists.isEmpty(items)}"><td colspan="6" class="py-10 text-center text-slate-400">Không có bài tập nào phù hợp với bộ lọc hiện tại.</td></tr>
+                  <tr th:each="it : ${items}" th:classappend="${selected != null and selected.assignment.id == it.assignment.id} ? 'bg-blue-50/60' : 'hover:bg-slate-50/80'">
+                    <td class="py-3 px-2 align-top">
                       <div class="font-bold text-blue-600" th:text="${it.assignment.section.code}">INT1004-01</div>
                       <div class="text-slate-400 text-[11px]" th:text="${it.assignment.section.subject.name}">Môn học</div>
                     </td>
-                    <td class="py-3 px-2 font-semibold text-slate-800" th:text="${it.assignment.title}">Lab 04</td>
-                    <td class="py-3 px-2 whitespace-nowrap">
-                      <div class="font-medium text-slate-700" th:text="${#temporals.format(it.assignment.dueDate, 'dd/MM/yyyy')}"></div>
-                      <div class="text-[11px] text-slate-400" th:text="${#temporals.format(it.assignment.dueDate, 'HH:mm')}"></div>
+                    <td class="py-3 px-2 align-top font-semibold text-slate-800" th:text="${it.assignment.title}">Lab 04</td>
+                    <td class="py-3 px-2 align-top whitespace-nowrap">
+                      <div class="font-medium text-slate-700" th:text="${#temporals.format(it.assignment.dueDate, 'dd/MM/yyyy HH:mm')}"></div>
+                      <span class="due-countdown inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600"
+                            th:attr="data-due=${#temporals.format(it.assignment.dueDate, 'yyyy-MM-dd')} + 'T' + ${#temporals.format(it.assignment.dueDate, 'HH:mm:ss')}, data-status=${it.statusCode}"></span>
                     </td>
-                    <td class="py-3 px-2 whitespace-nowrap">
+                    <td class="py-3 px-2 align-top whitespace-nowrap">
                       <span th:if="${it.statusCode == 'PENDING'}" class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-semibold">Chưa nộp</span>
                       <span th:if="${it.statusCode == 'OVERDUE'}" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">Quá hạn</span>
                       <span th:if="${it.statusCode == 'SUBMITTED'}" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold">Đã nộp</span>
                       <span th:if="${it.statusCode == 'GRADED'}" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold">Đã chấm</span>
                     </td>
-                    <td class="py-3 px-2 font-bold whitespace-nowrap" th:text="${it.officialScore != null ? it.officialScore + ' / 10' : (it.statusCode == 'SUBMITTED' ? 'Chờ chấm' : '-- / 10')}"></td>
-                    <td class="py-3 px-2 text-right whitespace-nowrap">
-                      <a th:href="@{/sv/assignments(tab=${tab}, q=${q}, selectedId=${it.assignment.id})}"
+                    <td class="py-3 px-2 align-top font-bold whitespace-nowrap" th:text="${it.officialScore != null ? it.officialScore + ' / 10' : (it.statusCode == 'SUBMITTED' ? 'Chờ chấm' : '-- / 10')}"></td>
+                    <td class="py-3 px-2 align-top text-right whitespace-nowrap">
+                      <a th:href="@{/sv/assignments(tab=${tab}, sectionId=${sectionId}, q=${q}, selectedId=${it.assignment.id})}"
                          th:class="${it.statusCode == 'PENDING' or it.statusCode == 'OVERDUE'} ? 'inline-block px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700' : 'inline-block px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-medium hover:bg-slate-50'"
-                         th:text="${it.statusCode == 'PENDING' or it.statusCode == 'OVERDUE' ? 'Nộp bài' : (it.statusCode == 'SUBMITTED' ? 'Xem / Nộp lại' : 'Chi tiết')}"></a>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+th:text="${it.statusCode == 'PENDING' or it.statusCode == 'OVERDUE' ? 'Nộp bài' : (it.statusCode == 'SUBMITTED' ? 'Xem / Nộp lại' : 'Chi tiết')}">
+
+
+
+
+
+
+
+        <div th:if="${selected != null}" class="w-full xl:w-[375px] bg-white rounded-2xl border border-slate-200/80 p-5 shrink-0 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-bold text-sm text-slate-900">Chi tiết &amp; Nộp bài</h3>
+            <a th:href="@{/sv/assignments(tab=${tab}, sectionId=${sectionId}, q=${q})}" class="text-slate-400 hover:text-slate-600 text-xs">✕</a>
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 text-sm" th:text="${selected.assignment.title}">Bài tập</div>
+            <div class="text-xs font-semibold text-blue-600 mt-0.5" th:text="${selected.assignment.section.code + ' · ' + selected.assignment.section.subject.name}"></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-2 border border-slate-100">
+            <div class="flex items-center gap-1.5 font-semibold text-slate-700">
+              <span class="material-symbols-outlined text-[15px] text-slate-500">schedule</span>
+              <span th:text="${'Hạn nộp: ' + #temporals.format(selected.assignment.dueDate, 'dd/MM/yyyy HH:mm')}"></span>
+            </div>
+            <div th:if="${selected.cleanDescription != null and !selected.cleanDescription.isEmpty()}" class="text-slate-600 leading-relaxed" th:text="${selected.cleanDescription}"></div>
+            <div th:if="${selected.attachmentName != null}" class="pt-1">
+              <a th:href="@{/sv/assignments/{id}/attachment(id=${selected.assignment.id})}"
+                 class="inline-flex items-center justify-between w-full px-3 py-2 rounded-lg bg-white border border-blue-200 hover:bg-blue-50 text-blue-700 font-semibold transition">
+                <span class="flex items-center gap-1.5 truncate">
+                  <span class="material-symbols-outlined text-[16px]">description</span>
+                  <span class="truncate" th:text="${selected.attachmentName}">de_bai.pdf</span>
+                </span>
+                <span class="inline-flex items-center gap-0.5 text-[11px] bg-blue-600 text-white px-2 py-0.5 rounded shrink-0">
+                  <span class="material-symbols-outlined text-[13px]">download</span> Tải đề
+                </span>
+              </a>
             </div>
           </div>
-        </div>
 
-        <div th:if="${selected != null}" class="w-full xl:w-[360px] bg-white rounded-2xl border border-slate-200/80 p-5 flex flex-col justify-between shrink-0 shadow-xs">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 class="font-bold text-sm text-slate-900">Chi tiết &amp; Nộp bài</h3>
-              <a th:href="@{/sv/assignments(tab=${tab}, q=${q})}" class="text-slate-400 hover:text-slate-600 text-xs">✕</a>
-            </div>
-
-            <div>
-              <h4 class="font-bold text-[15px] text-slate-900 leading-snug"
-                  th:text="${'NỘP BÀI: ' + (selected != null ? selected.assignment.title : 'Lab 04: Cây nhị phân tìm kiếm & Cân bằng')}">NỘP BÀI</h4>
-              <div class="flex items-center gap-2 mt-2 text-xs">
-                <span class="px-2 py-0.5 bg-slate-100 rounded font-semibold text-slate-700"
-                      th:text="${selected != null ? selected.assignment.section.code : 'INT1004-01'}">INT1004-01</span>
-                <span class="text-slate-500">Thực hành / Lab</span>
-              </div>
-            </div>
-
-            <div class="bg-slate-50 p-3.5 rounded-xl text-xs space-y-2 border border-slate-100">
-              <div class="font-medium text-slate-700">
-                <span class="material-symbols-outlined text-[15px] text-slate-400 mr-1">schedule</span>
-                Hạn nộp: <strong th:text="${selected != null ? #temporals.format(selected.assignment.dueDate, 'dd/MM/yyyy HH:mm') : '15/12/2026 23:59'}"></strong>
-              </div>
-              <p class="text-slate-600 leading-relaxed"
-                 th:text="${selected != null and selected.assignment.description != null ? selected.assignment.description : 'Sinh viên nộp mã nguồn (.cpp/.zip) và file báo cáo (.pdf). Đặt tên: A51294_DoTrungHieu_Lab04.zip'}"></p>
-
-          <div th:if="${selected != null and !#lists.isEmpty(selected.submissions)}" class="space-y-1.5">
-            <div class="text-xs font-semibold text-slate-700">Lịch sử nộp bài (<span th:text="${#lists.size(selected.submissions) + '/' + selected.assignment.maxAttempts}"></span>):</div>
-            <div th:each="sub : ${selected.submissions}" class="p-2.5 bg-blue-50/70 border border-blue-100 rounded-xl text-xs">
+          <div th:if="${!#lists.isEmpty(selected.submissions)}" class="space-y-2">
+            <div class="text-xs font-bold text-slate-700" th:text="${'Lịch sử nộp bài (' + #lists.size(selected.submissions) + '/' + selected.assignment.maxAttempts + '):'}"></div>
+            <div th:each="sub : ${selected.submissions}" class="p-2.5 bg-blue-50/60 border border-blue-100 rounded-xl text-xs space-y-1">
               <div class="flex items-center justify-between font-semibold text-blue-800">
                 <span th:text="${'Lần ' + sub.attemptNumber}"></span>
                 <div class="flex items-center gap-2">
                   <span th:text="${#temporals.format(sub.submittedAt, 'dd/MM HH:mm')}"></span>
                   <form th:if="${selected.statusCode == 'SUBMITTED' and !#temporals.createNow().isAfter(selected.assignment.cutoffDate != null ? selected.assignment.cutoffDate : selected.assignment.dueDate)}"
                         th:action="@{/sv/assignments/{id}/delete-submission(id=${selected.assignment.id})}" method="post" class="inline m-0"
-                        onsubmit="return confirm('Bạn có chắc muốn xóa lần nộp bài này không?');">
+                        onsubmit="return confirm('Xóa lần nộp bài này?');">
                     <input type="hidden" name="subId" th:value="${sub.id}"/>
-                    <button type="submit" title="Xóa lần nộp này" class="text-rose-600 hover:text-rose-800 font-bold px-1">✕</button>
+                    <button type="submit" class="text-rose-600 hover:text-rose-800 font-bold">✕</button>
                   </form>
                 </div>
               </div>
-              <div class="text-slate-600 truncate mt-0.5" th:text="${sub.content}"></div>
+              <div class="text-slate-700 break-words" th:text="${sub.content}"></div>
+              <div th:if="${sub.finalScore != null}" class="text-[11px] font-bold text-emerald-700 pt-1 border-t border-blue-100/80" th:text="${'Kết quả chấm: ' + sub.finalScore + ' / 10'}"></div>
+              <div th:if="${sub.feedback != null and !sub.feedback.isEmpty()}" class="p-2 rounded-lg bg-white border border-emerald-200/80 text-[11px] text-slate-700">
+                <span class="font-bold text-emerald-700">Nhận xét GV: </span><span th:text="${sub.feedback}"></span>
+              </div>
             </div>
-
             <form th:if="${selected.statusCode == 'SUBMITTED' and !#temporals.createNow().isAfter(selected.assignment.cutoffDate != null ? selected.assignment.cutoffDate : selected.assignment.dueDate)}"
-                  th:action="@{/sv/assignments/{id}/delete-submission(id=${selected.assignment.id})}" method="post" class="pt-1"
-                  onsubmit="return confirm('Bạn có chắc muốn xóa toàn bộ bài đã nộp để nộp lại từ đầu không?');">
-              <button type="submit" class="w-full py-2 px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                <span class="material-symbols-outlined text-[15px]">delete</span> Xóa bài đã nộp
+                  th:action="@{/sv/assignments/{id}/delete-submission(id=${selected.assignment.id})}" method="post"
+                  onsubmit="return confirm('Xóa toàn bộ bài đã nộp để nộp lại từ đầu?');">
+              <button type="submit" class="w-full py-1.5 px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold flex items-center justify-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">delete</span> Xóa toàn bộ bài đã nộp
               </button>
             </form>
           </div>
 
-          <form th:if="${selected == null or #lists.size(selected.submissions) < selected.assignment.maxAttempts}"
-                th:action="@{/sv/assignments/{id}/submit(id=${selected != null ? selected.assignment.id : 0})}" method="post" enctype="multipart/form-data" class="space-y-3 pt-1">
-            <label class="border-2 border-dashed border-slate-300 rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-slate-50 transition">
-              <span class="material-symbols-outlined text-blue-600 text-2xl mb-1.5">cloud_upload</span>
-              <span class="text-xs font-medium text-slate-700">Kéo thả tệp vào đây hoặc<br/><span class="text-blue-600 font-semibold">Chọn tệp từ máy tính</span></span>
-              <span id="fileNamePreview" class="text-[11px] text-slate-400 mt-1">Hỗ trợ .zip, .rar, .pdf, .docx (Tối đa 50MB)</span>
-              <input type="file" name="file" class="hidden" onchange="document.getElementById('fileNamePreview').textContent = this.files[0]?.name || ''"/>
-            </label>
-
-            <input type="text" name="content" placeholder="Ghi chú cho giảng viên (tùy chọn)..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"/>
-
+          <form th:if="${#lists.size(selected.submissions) < selected.assignment.maxAttempts}"
+                th:action="@{/sv/assignments/{id}/submit(id=${selected.assignment.id})}" method="post" enctype="multipart/form-data" class="space-y-3 pt-1">
+            <div id="dropZoneNew" onclick="document.getElementById('fileInputNew').click()"
+                 class="border-2 border-dashed border-slate-200 hover:border-blue-400 rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer transition bg-slate-50/40">
+              <span class="material-symbols-outlined text-slate-400 text-2xl mb-1">cloud_upload</span>
+              <span class="text-xs font-semibold text-slate-700">Kéo thả tệp vào đây hoặc bấm để chọn tệp</span>
+              <span id="fileNamePreview" class="text-[11px] text-slate-400 mt-1">Hỗ trợ .zip, .rar, .pdf, .docx (Tối đa 20MB)</span>
+              <input id="fileInputNew" type="file" name="file" class="hidden" onchange="document.getElementById('fileNamePreview').textContent = this.files[0]?.name || ''"/>
+            </div>
+            <input type="text" name="content" placeholder="Ghi chú bài làm hoặc dán link Google Drive / GitHub..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"/>
             <button type="submit" class="w-full bg-[#0F172A] hover:bg-slate-800 text-white py-2.5 rounded-xl text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-sm">
-              <span class="material-symbols-outlined text-[16px]">upload</span> XÁC NHẬN NỘP BÀI
+              <span class="material-symbols-outlined text-[16px]">upload</span>
+              <span th:text="${#lists.isEmpty(selected.submissions) ? 'NỘP BÀI' : 'NỘP LẠI BÀI'}">NỘP BÀI</span>
+            </button>
+          </form>
+
+          <form th:if="${!#lists.isEmpty(selected.submissions) and #lists.size(selected.submissions) >= selected.assignment.maxAttempts and selected.statusCode == 'SUBMITTED' and !#temporals.createNow().isAfter(selected.assignment.cutoffDate != null ? selected.assignment.cutoffDate : selected.assignment.dueDate)}"
+                th:action="@{/sv/assignments/{id}/edit-submission(id=${selected.assignment.id})}" method="post" enctype="multipart/form-data" class="space-y-3 pt-2 border-t border-slate-100">
+            <div class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+              Đã dùng hết lượt nộp mới — kéo thả tệp hoặc sửa nội dung lần nộp gần nhất trước hạn chót:
+            </div>
+            <div id="dropZoneEdit" onclick="document.getElementById('fileInputEdit').click()"
+                 class="border-2 border-dashed border-amber-300 hover:border-amber-500 rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition bg-amber-50/30">
+              <span class="material-symbols-outlined text-amber-600 text-xl mb-1">edit_document</span>
+              <span class="text-xs font-semibold text-slate-700">Kéo thả tệp mới hoặc bấm chọn tệp thay thế</span>
+              <span id="editFileNamePreview" class="text-[11px] text-slate-400 mt-0.5">Hỗ trợ .zip, .rar, .pdf, .docx</span>
+              <input id="fileInputEdit" type="file" name="file" class="hidden" onchange="document.getElementById('editFileNamePreview').textContent = this.files[0]?.name || ''"/>
+            </div>
+            <input type="text" name="content" placeholder="Cập nhật ghi chú / nội dung bài làm..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"/>
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-2.5 rounded-xl text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-[16px]">save</span> CẬP NHẬT BÀI NỘP
             </button>
           </form>
         </div>
-
-          <form th:if="${selected != null and !#lists.isEmpty(selected.submissions) and #lists.size(selected.submissions) >= selected.assignment.maxAttempts and selected.statusCode == 'SUBMITTED' and !#temporals.createNow().isAfter(selected.assignment.cutoffDate != null ? selected.assignment.cutoffDate : selected.assignment.dueDate)}"
-                th:action="@{/sv/assignments/{id}/edit-submission(id=${selected.assignment.id})}" method="post" enctype="multipart/form-data" class="space-y-3 pt-2 border-t border-slate-100">
-            <div class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2">
-              Đã dùng hết lượt nộp mới, nhưng còn hạn chót — bạn có thể chỉnh sửa lại lần nộp gần nhất:
-            </div>
-            <label class="border-2 border-dashed border-amber-300 rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-amber-50/40 transition">
-              <span class="material-symbols-outlined text-amber-600 text-xl mb-1">edit_document</span>
-              <span class="text-xs font-medium text-slate-700">Chọn tệp mới để thay thế (tùy chọn)</span>
-              <span id="editFileNamePreview" class="text-[11px] text-slate-400 mt-0.5">Hỗ trợ .zip, .rar, .pdf, .docx</span>
-              <input type="file" name="file" class="hidden" onchange="document.getElementById('editFileNamePreview').textContent = this.files[0]?.name || ''"/>
-            </label>
-            <input type="text" name="content" placeholder="Cập nhật ghi chú / nội dung bài làm..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"/>
-            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-2.5 rounded-xl text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-sm">
-              <span class="material-symbols-outlined text-[16px]">save</span> LƯU CHỈNH SỬA BÀI NỘP
-            </button>
-          </form>
-
-        <div class="text-center text-[11px] text-slate-400 mt-4">Sinh viên có thể nộp lại hoặc sửa bài trước hạn chót</div>
       </div>
-    </div>
 
-      </div>
-    </div>
-    <footer class="mt-8 py-3 text-center text-[11px] text-slate-400 border-t border-slate-200/60">
-      © 2026 UniPortal — Cổng thông tin đào tạo &amp; đăng ký tín chỉ
-    </footer>
-  </main>
+      <footer class="mt-8 py-3 text-center text-[11px] text-slate-400 border-t border-slate-200/60">
+        © 2026 UniPortal — Cổng thông tin đào tạo &amp; đăng ký tín chỉ
+      </footer>
+      <script>
+        document.querySelectorAll('.due-countdown').forEach(el => {
+          const dueStr = el.dataset.due, st = el.dataset.status;
+          if (!dueStr) return;
+          const diffMs = new Date(dueStr) - new Date();
+          if (st === 'GRADED') { el.textContent = 'Đã hoàn thành'; el.className = 'due-countdown inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700'; return; }
+          if (diffMs <= 0) { el.textContent = 'Đã hết hạn'; el.className = 'due-countdown inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-100 text-rose-700'; return; }
+          const hours = Math.floor(diffMs / 3600000), days = Math.floor(hours / 24);
+if (hours < 24) { el.textContent = 'Còn ' + Math.max(1, hours) + ' giờ'; el.className = 'due-countdown inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700'; }
+else if (days <= 3) { el.textContent = 'Còn ' + days + ' ngày'; el.className = 'due-countdown inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800'; }
+else { el.textContent = 'Còn ' + days + ' ngày'; el.className = 'due-countdown inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700'; }
+});
+function bindDropZone(zId, iId, lId) {
+const z = document.getElementById(zId), inp = document.getElementById(iId), lbl = document.getElementById(lId);
+if (!z || !inp) return;
+['dragenter', 'dragover'].forEach(e => z.addEventListener(e, ev => { ev.preventDefault(); z.classList.add('border-blue-500', 'bg-blue-50/60'); }));
+['dragleave', 'drop'].forEach(e => z.addEventListener(e, ev => { ev.preventDefault(); z.classList.remove('border-blue-500', 'bg-blue-50/60'); }));
+z.addEventListener('drop', ev => {
+if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length > 0) {
+inp.files = ev.dataTransfer.files;
+if (lbl) lbl.textContent = 'Đã chọn: ' + ev.dataTransfer.files[0].name;
+}
+});
+}
+bindDropZone('dropZoneNew', 'fileInputNew', 'fileNamePreview');
+bindDropZone('dropZoneEdit', 'fileInputEdit', 'editFileNamePreview');
+
+
+
+      </script>
+    </main>
+
 </div>
 <script id="notification-close-script">
 
