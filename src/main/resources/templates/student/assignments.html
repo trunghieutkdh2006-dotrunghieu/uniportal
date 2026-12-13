@@ -798,7 +798,24 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
           </form>
         </div>
 
-        <div class="text-center text-[11px] text-slate-400 mt-4">Sinh viên có thể nộp lại trước hạn chót</div>
+          <form th:if="${selected != null and !#lists.isEmpty(selected.submissions) and #lists.size(selected.submissions) >= selected.assignment.maxAttempts and selected.statusCode == 'SUBMITTED' and !#temporals.createNow().isAfter(selected.assignment.cutoffDate != null ? selected.assignment.cutoffDate : selected.assignment.dueDate)}"
+                th:action="@{/sv/assignments/{id}/edit-submission(id=${selected.assignment.id})}" method="post" enctype="multipart/form-data" class="space-y-3 pt-2 border-t border-slate-100">
+            <div class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2">
+              Đã dùng hết lượt nộp mới, nhưng còn hạn chót — bạn có thể chỉnh sửa lại lần nộp gần nhất:
+            </div>
+            <label class="border-2 border-dashed border-amber-300 rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-amber-50/40 transition">
+              <span class="material-symbols-outlined text-amber-600 text-xl mb-1">edit_document</span>
+              <span class="text-xs font-medium text-slate-700">Chọn tệp mới để thay thế (tùy chọn)</span>
+              <span id="editFileNamePreview" class="text-[11px] text-slate-400 mt-0.5">Hỗ trợ .zip, .rar, .pdf, .docx</span>
+              <input type="file" name="file" class="hidden" onchange="document.getElementById('editFileNamePreview').textContent = this.files[0]?.name || ''"/>
+            </label>
+            <input type="text" name="content" placeholder="Cập nhật ghi chú / nội dung bài làm..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"/>
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-2.5 rounded-xl text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-[16px]">save</span> LƯU CHỈNH SỬA BÀI NỘP
+            </button>
+          </form>
+
+        <div class="text-center text-[11px] text-slate-400 mt-4">Sinh viên có thể nộp lại hoặc sửa bài trước hạn chót</div>
       </div>
     </div>
 

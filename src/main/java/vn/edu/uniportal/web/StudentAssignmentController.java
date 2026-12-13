@@ -154,4 +154,48 @@ public class StudentAssignmentController {
         }
         return "redirect:/sv/assignments?selectedId=" + id;
     }
+
+    @PostMapping("/{id}/edit-submission")
+    public String editSubmission(@PathVariable Long id,
+                                 @RequestParam(required = false) String content,
+                                 @RequestParam(required = false) MultipartFile file,
+                                 Principal p, RedirectAttributes ra) {
+        try {
+            Student s = current.student(p);
+            Assignment a = assignments.findById(id)
+                    .orElseThrow(() -> new BusinessException("Không tìm thấy bài tập."));
+            LocalDateTime now = LocalDateTime.now();
+            LocalDateTime hardLimit = a.getCutoffDate() != null ? a.getCutoffDate() : a.getDueDate();
+            if (hardLimit != null && now.isAfter(hardLimit)) {
+                throw new BusinessException("Đã quá hạn nộp bài, không thể chỉnh sửa.");
+            }
+            List<Submission> subs = submissions.findByAssignmentAndStudentOrderByAttemptNumberAsc(a, s);
+            if (subs.isEmpty()) {
+                throw new BusinessException("Bạn chưa có bài nộp nào để chỉnh sửa.");
+            }
+            Submission latest = subs.get(subs.size() - 1);
+            if (latest.getFinalScore() != null) {
+                throw new BusinessException("Bài nộp đã được giảng viên chấm điểm, không thể chỉnh sửa.");
+            }
+            String finalContent = (content != null && !content.isBlank()) ? content.trim() : "";
+            if (file != null && !file.isEmpty()) {
+                Path dir = Paths.get("uploads/submissions");
+                Files.createDirectories(dir);
+                String fname = s.getCode() + "_" + System.currentTimeMillis() + "_" + file.getOriginalFilename();
+                Files.copy(file.getInputStream(), dir.resolve(fname), StandardCopyOption.REPLACE_EXISTING);
+                finalContent = "[Tệp: " + file.getOriginalFilename() + "] " + finalContent;
+            }
+            if (finalContent.isBlank()) {
+                throw new BusinessException("Vui lòng chọn tệp mới hoặc nhập ghi chú cập nhật.");
+            }
+            latest.setContent(finalContent);
+            latest.setSubmittedAt(now);
+            submissions.save(latest);
+            ra.addFlashAttribute("msg", "Đã cập nhật lại bài nộp (Lần " + latest.getAttemptNumber() + ") thành công.");
+        } catch (Exception ex) {
+            ra.addFlashAttribute("err", ex.getMessage());
+        }
+        return "redirect:/sv/assignments?selectedId=" + id;
+    }
+
 }
