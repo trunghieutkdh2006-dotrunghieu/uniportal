@@ -10,7 +10,7 @@
     <div class="flex items-center justify-between mb-6">
       <div>
         <h1 class="text-2xl font-bold text-slate-900">Giao bài tập &amp; Quy tắc tính điểm</h1>
-        <p class="text-sm text-slate-500" th:text="${lecturer.fullName + ' (' + lecturer.lecturerCode + ')'}">Giảng viên</p>
+        <p class="text-sm text-slate-500" th:text="${lecturer.fullName + ' (' + lecturer.code + ')'}">Giảng viên</p>
       </div>
       <a th:href="@{/gv}" class="px-4 py-2 rounded-lg bg-white border border-slate-200 text-sm font-medium hover:bg-slate-100">← Về trang chủ GV</a>
     </div>
@@ -107,7 +107,7 @@
           </thead>
           <tbody class="divide-y divide-slate-100">
             <tr th:each="s : ${it.submissions}">
-              <td class="py-2 px-3 font-medium" th:text="${s.student.studentCode + ' - ' + s.student.fullName}"></td>
+              <td class="py-2 px-3 font-medium" th:text="${s.student.code + ' - ' + s.student.fullName}"></td>
               <td class="py-2 px-3" th:text="${'Lần ' + s.attemptNumber}"></td>
               <td class="py-2 px-3" th:text="${#temporals.format(s.submittedAt, 'dd/MM/yyyy HH:mm')}"></td>
               <td class="py-2 px-3 max-w-xs truncate" th:text="${s.content}"></td>

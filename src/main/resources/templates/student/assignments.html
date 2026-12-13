@@ -10,7 +10,7 @@
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-2xl font-bold text-slate-900">Bài tập trực tuyến &amp; Kết quả xét đạt học phần</h1>
-        <p class="text-sm text-slate-500" th:if="${student != null}" th:text="${student.fullName + ' (' + student.studentCode + ')'}"></p>
+        <p class="text-sm text-slate-500" th:if="${student != null}" th:text="${student.fullName + ' (' + student.code + ')'}"></p>
       </div>
       <a th:href="@{/sv}" class="px-4 py-2 rounded-lg bg-white border border-slate-200 text-sm font-medium hover:bg-slate-100">← Về trang chủ SV</a>
     </div>
