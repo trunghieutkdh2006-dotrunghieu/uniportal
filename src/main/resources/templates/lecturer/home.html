@@ -525,7 +525,12 @@ html.sidebar-preload-collapsed .main-content-shift {
               style="font-variation-settings: 'FILL' 1;">dashboard</span>
             <span class="text-label-md">Tổng quan</span>
           </a>
-          <a th:href="@{/gv/classes}"
+          <a th:href="@{/gv/assignments}"
+        class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200">
+        <span class="material-symbols-outlined">assignment_turned_in</span>
+        <span class="text-label-md">Giao bài & Chấm điểm</span>
+      </a>
+      <a th:href="@{/gv/classes}"
             th:class="${active == 'classes'} ? 'flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
             <span class="material-symbols-outlined text-[20px]">class</span>
             <span class="text-label-md">Lớp học phần</span>

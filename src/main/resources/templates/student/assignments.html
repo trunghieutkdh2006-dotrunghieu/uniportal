@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bài tập &amp; Nộp bài - UniPortal</title>
+  <script src="https://tailwindcss.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet"/>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <div class="max-w-5xl mx-auto py-8 px-4">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">Bài tập &amp; Nộp bài trực tuyến</h1>
+        <p class="text-sm text-slate-500" th:text="${student.fullName + ' (' + student.studentCode + ')'}">Sinh viên</p>
+      </div>
+      <a th:href="@{/sv}" class="px-4 py-2 rounded-lg bg-white border border-slate-200 text-sm font-medium hover:bg-slate-100">← Về trang chủ SV</a>
+    </div>
+
+    <div th:if="${msg}" class="mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium" th:text="${msg}"></div>
+    <div th:if="${err}" class="mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium" th:text="${err}"></div>
+
+    <div th:if="${items.isEmpty()}" class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+      Hiện chưa có bài tập nào được giao trong các lớp học phần của bạn.
+    </div>
+
+    <div class="space-y-5" th:each="it : ${items}">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 mb-1"
+                  th:text="${it.assignment.section.code + ' - ' + it.assignment.section.subject.name}">Lớp học phần</span>
+            <h2 class="text-lg font-bold text-slate-900" th:text="${it.assignment.title}">Tiêu đề bài tập</h2>
+            <p class="text-sm text-slate-600 mt-1" th:text="${it.assignment.description}">Mô tả</p>
+          </div>
+          <div class="text-right text-xs space-y-1">
+            <div>Hạn nộp chuẩn: <strong class="text-slate-900" th:text="${#temporals.format(it.assignment.dueDate, 'dd/MM/yyyy HH:mm')}"></strong></div>
+            <div>Ân hạn: <span th:text="${it.assignment.gracePeriodMinutes + ' phút'}"></span> | Đóng cổng: <span th:text="${it.assignment.cutoffDate != null ? #temporals.format(it.assignment.cutoffDate, 'dd/MM/yyyy HH:mm') : 'Không giới hạn'}"></span></div>
+            <div class="text-amber-700 font-medium" th:text="${'Trừ muộn: ' + it.assignment.penaltyPercentPerUnit + '% / ' + (it.assignment.penaltyUnit == 'HOUR' ? 'giờ' : 'ngày') + ' (tối đa ' + it.assignment.maxPenaltyPercent + '%)'}"></div>
+            <div class="text-indigo-700 font-semibold" th:text="${'Quy tắc chọn điểm (' + it.submissions.size() + '/' + it.assignment.maxAttempts + ' lần): ' + it.assignment.attemptSelectionRule + (it.officialScore != null ? ' → Điểm chính thức: ' + it.officialScore : '')}"></div>
+          </div>
+        </div>
+
+        <!-- Lịch sử các lần nộp -->
+        <div class="mt-4" th:if="${!it.submissions.isEmpty()}">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Lịch sử nộp bài</h3>
+          <table class="w-full text-left text-xs border border-slate-100 rounded-lg overflow-hidden">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="py-2 px-3">Lần</th>
+                <th class="py-2 px-3">Thời gian nộp</th>
+                <th class="py-2 px-3">Bài làm</th>
+                <th class="py-2 px-3">Trừ muộn</th>
+                <th class="py-2 px-3">Điểm gốc</th>
+                <th class="py-2 px-3">Điểm thực nhận</th>
+                <th class="py-2 px-3">Nhận xét GV</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr th:each="s : ${it.submissions}">
+                <td class="py-2 px-3 font-semibold" th:text="${'Lần ' + s.attemptNumber}"></td>
+                <td class="py-2 px-3" th:text="${#temporals.format(s.submittedAt, 'dd/MM/yyyy HH:mm')}"></td>
+                <td class="py-2 px-3 max-w-xs truncate" th:text="${s.content}"></td>
+                <td class="py-2 px-3 text-amber-700" th:text="${'-' + s.penaltyApplied + '%'}"></td>
+                <td class="py-2 px-3" th:text="${s.rawScore != null ? s.rawScore : 'Chờ chấm'}"></td>
+                <td class="py-2 px-3 font-bold text-emerald-700" th:text="${s.finalScore != null ? s.finalScore : '—'}"></td>
+                <td class="py-2 px-3 text-slate-500" th:text="${s.feedback != null ? s.feedback : '—'}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Form nộp bài / nộp lại -->
+        <form th:if="${it.submissions.size() < it.assignment.maxAttempts}" th:action="@{'/sv/assignments/' + ${it.assignment.id} + '/submit'}" method="post" class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
+          <input type="text" name="content" required placeholder="Nhập nội dung bài làm hoặc dán link Google Drive / GitHub..."
+                 class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-blue-600"/>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+            <span th:text="${it.submissions.isEmpty() ? 'Nộp bài' : 'Nộp lại (Lần ' + (it.submissions.size() + 1) + ')'}">Nộp bài</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

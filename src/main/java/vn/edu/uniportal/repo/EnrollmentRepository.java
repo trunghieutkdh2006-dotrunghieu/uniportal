@@ -52,4 +52,5 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     @Query("select count(e) from Enrollment e where e.student = :student and e.status = :status")
     long countByStudent(@Param("student") Student student, @Param("status") EnrollmentStatus status);
+    java.util.List<vn.edu.uniportal.domain.Enrollment> findByStudent(vn.edu.uniportal.domain.Student student);
 }

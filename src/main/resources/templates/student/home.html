@@ -539,6 +539,11 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
         <span class="text-label-md">Lịch sử đăng ký</span>
       </a>
       <!-- Kết quả học tập -->
+      <a th:href="@{/sv/assignments}"
+        th:class="${active == 'assignments'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
+        <span class="material-symbols-outlined">assignment</span>
+        <span class="text-label-md">Bài tập & Nộp bài</span>
+      </a>
       <a th:href="@{/sv/grades}"
         th:class="${active == 'grades'} ? 'flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all duration-200 shadow-sm' : 'flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container rounded-lg transition-all duration-200'">
         <span class="material-symbols-outlined">school</span>
