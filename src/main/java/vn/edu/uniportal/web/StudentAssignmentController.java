@@ -198,4 +198,49 @@ public class StudentAssignmentController {
         return "redirect:/sv/assignments?selectedId=" + id;
     }
 
+
+    @PostMapping("/{id}/delete-submission")
+    public String deleteSubmission(@PathVariable Long id,
+                                   @RequestParam(required = false) Long subId,
+                                   Principal p, RedirectAttributes ra) {
+        try {
+            Student s = current.student(p);
+            Assignment a = assignments.findById(id)
+                    .orElseThrow(() -> new BusinessException("Không tìm thấy bài tập."));
+            LocalDateTime now = LocalDateTime.now();
+            LocalDateTime hardLimit = a.getCutoffDate() != null ? a.getCutoffDate() : a.getDueDate();
+            if (hardLimit != null && now.isAfter(hardLimit)) {
+                throw new BusinessException("Đã quá hạn nộp bài, không thể xóa bài nộp.");
+            }
+            List<Submission> subs = submissions.findByAssignmentAndStudentOrderByAttemptNumberAsc(a, s);
+            if (subs.isEmpty()) {
+                throw new BusinessException("Không có bài nộp nào để xóa.");
+            }
+            boolean anyGraded = subs.stream().anyMatch(sub -> sub.getFinalScore() != null);
+            if (anyGraded) {
+                throw new BusinessException("Bài tập đã được giảng viên chấm điểm, không thể xóa.");
+            }
+            if (subId != null) {
+                Submission target = submissions.findById(subId)
+                        .orElseThrow(() -> new BusinessException("Không tìm thấy lần nộp."));
+                if (!target.getStudent().getId().equals(s.getId())) {
+                    throw new BusinessException("Bạn không có quyền xóa bài nộp này.");
+                }
+                submissions.delete(target);
+                List<Submission> remaining = submissions.findByAssignmentAndStudentOrderByAttemptNumberAsc(a, s);
+                for (int i = 0; i < remaining.size(); i++) {
+                    remaining.get(i).setAttemptNumber(i + 1);
+                }
+                submissions.saveAll(remaining);
+                ra.addFlashAttribute("msg", "Đã xóa lần nộp bài thành công.");
+            } else {
+                submissions.deleteAll(subs);
+                ra.addFlashAttribute("msg", "Đã xóa toàn bộ bài đã nộp. Bạn có thể nộp lại bài mới.");
+            }
+        } catch (Exception ex) {
+            ra.addFlashAttribute("err", ex.getMessage());
+        }
+        return "redirect:/sv/assignments?selectedId=" + id;
+    }
+
 }
