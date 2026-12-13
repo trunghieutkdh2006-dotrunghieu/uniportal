@@ -2,18 +2,13 @@
 <html lang="vi" xmlns:th="http://thymeleaf.org">
 <head>
   <meta charset="UTF-8"/>
-  <title>Thông báo hệ thống - UniPortal</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>Chi tiết lỗi - UniPortal</title>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex items-center justify-center p-4">
-  <div class="max-w-lg w-full bg-white rounded-2xl border border-slate-200 p-8 shadow-sm text-center space-y-4">
-    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-red-50 text-red-600 font-bold text-xl">!</div>
-    <h1 class="text-xl font-bold text-slate-900">Không thể xử lý yêu cầu (<span th:text="${status}">500</span>)</h1>
-    <p class="text-sm text-slate-600" th:text="${message != null and !message.isEmpty() ? message : 'Đã xảy ra lỗi khi tải trang. Vui lòng thử lại hoặc quay về trang chủ.'}"></p>
-    <p class="text-xs text-slate-400 font-mono" th:if="${path}" th:text="${'Đường dẫn: ' + path}"></p>
-    <div class="pt-2">
-      <a th:href="@{/}" class="inline-block px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Quay về trang chủ</a>
-    </div>
-  </div>
+<body style="font-family: monospace; padding: 24px; background: #f8fafc;">
+  <h2 style="color: #dc2626;">Lỗi hệ thống (<span th:text="${status}">500</span>) - Đường dẫn: <span th:text="${path}"></span></h2>
+  <p><strong>Exception:</strong> <span th:text="${exception}"></span></p>
+  <p><strong>Message:</strong> <span th:text="${message}"></span></p>
+  <pre style="background: #fff; padding: 16px; border: 1px solid #e2e8f0; overflow-x: auto; font-size: 12px;" th:text="${trace}"></pre>
+  <a th:href="@{/}">← Quay về trang chủ</a>
 </body>
 </html>
