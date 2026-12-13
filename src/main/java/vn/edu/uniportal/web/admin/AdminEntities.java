@@ -550,7 +550,10 @@ public final class AdminEntities {
                 throw new BusinessException("Vui lòng chọn khoa quản lý.");
             m.setFaculty(find(faculties.findById(fid), "Khoa không tồn tại."));
             String tcStr = trimOrNull(p.get("totalCredits"));
-            m.setTotalCredits(tcStr == null ? null : Integer.parseInt(tcStr));
+            Integer tc = tcStr == null ? null : Integer.parseInt(tcStr);
+            if (tc != null && tc <= 0)
+                throw new BusinessException("Tổng số tín chỉ đào tạo phải lớn hơn 0.");
+            m.setTotalCredits(tc);
             m.setDuration(trimOrNull(p.get("duration")));
             m.setDegreeTitle(trimOrNull(p.get("degreeTitle")));
             m.setDescription(trimOrNull(p.get("description")));
