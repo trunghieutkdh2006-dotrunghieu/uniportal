@@ -19,9 +19,8 @@
     </div>
 
     <div th:if="${msg}" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium" th:text="${msg}"></div>
-    <div th:if="${err}" class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-mono whitespace-pre-wrap" th:text="${err}"></div>
+    <div th:if="${err}" class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium" th:text="${err}"></div>
 
-    <!-- Bảng tổng hợp điểm -->
     <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm" th:if="${gradeSummaries != null and !gradeSummaries.isEmpty()}">
       <h2 class="text-base font-bold text-slate-900 mb-3">Tổng hợp điểm quá trình, làm tròn &amp; điều kiện đạt học phần</h2>
       <table class="w-full text-left text-xs border border-slate-100 rounded-lg overflow-hidden">
@@ -41,15 +40,12 @@
             <td class="py-2 px-3 font-medium">
               <span th:text="${gs.enrollment.section.code}"></span> - <span th:text="${gs.enrollment.section.subject.name}"></span>
             </td>
-            <td class="py-2 px-3">
-              <span th:text="${gs.policy.processWeight}"></span>% / <span th:text="${gs.policy.finalWeight}"></span>%
-            </td>
+            <td class="py-2 px-3"><span th:text="${gs.policy.processWeight}"></span>% / <span th:text="${gs.policy.finalWeight}"></span>%</td>
             <td class="py-2 px-3" th:text="${gs.policy.roundingRule}"></td>
             <td class="py-2 px-3 font-semibold" th:text="${gs.enrollment.midterm != null ? gs.enrollment.midterm : '—'}"></td>
             <td class="py-2 px-3" th:text="${gs.enrollment.finalScore != null ? gs.enrollment.finalScore : '—'}"></td>
             <td class="py-2 px-3 font-bold text-indigo-700">
-              <span th:if="${gs.eval.total != null}" th:text="${gs.eval.total}"></span>
-              <span th:if="${gs.eval.total != null}"> (<span th:text="${gs.eval.letter}"></span>)</span>
+              <span th:if="${gs.eval.total != null}" th:text="${gs.eval.total + ' (' + gs.eval.letter + ')'}"></span>
               <span th:if="${gs.eval.total == null}">—</span>
             </td>
             <td class="py-2 px-3">
@@ -60,7 +56,6 @@
       </table>
     </div>
 
-    <!-- Danh sách bài tập -->
     <div th:if="${items == null or items.isEmpty()}" class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
       Hiện chưa có bài tập nào được giao.
     </div>
@@ -118,13 +113,9 @@
         </div>
 
         <form th:if="${it.submissions.size() < it.assignment.maxAttempts}" th:action="@{'/sv/assignments/' + ${it.assignment.id} + '/submit'}" method="post" class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-          <input type="text" name="content" required placeholder="Nhập nội dung bài làm hoặc dán link nộp bài..."
-                 class="sm:col-span-6 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"/>
-          <input type="datetime-local" name="simulatedTime" title="Chọn mốc thời gian kiểm thử trừ điểm"
-                 class="sm:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-600"/>
-          <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
-            Nộp bài
-          </button>
+          <input type="text" name="content" required placeholder="Nhập nội dung bài làm hoặc dán link nộp bài..." class="sm:col-span-6 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"/>
+          <input type="datetime-local" name="simulatedTime" title="Chọn mốc thời gian kiểm thử trừ điểm" class="sm:col-span-4 rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-600"/>
+          <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Nộp bài</button>
         </form>
       </div>
     </div>
