@@ -2,6 +2,8 @@ package vn.edu.uniportal.web;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -30,51 +32,51 @@ public class StudentAssignmentController {
     public record AssignmentItem(Assignment assignment, List<Submission> submissions, Double officialScore) {}
     public record GradeSummary(Enrollment enrollment, CourseGradingPolicy policy, AssignmentGradingService.GradeEvaluation eval) {}
 
+    @ExceptionHandler(Throwable.class)
+    @ResponseBody
+    public ResponseEntity<String> handleAnyError(Throwable ex) {
+        StringWriter sw = new StringWriter();
+        ex.printStackTrace(new PrintWriter(sw));
+        return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body("CHI TIẾT LỖI 500:\n\n" + sw.toString());
+    }
+
     @GetMapping
     public String list(Principal p, Model model) {
-        try {
-            if (p == null) return "redirect:/login";
-            Student s = current.student(p);
-            if (s == null) return "redirect:/login";
+        if (p == null) return "redirect:/login";
+        Student s = current.student(p);
+        if (s == null) return "redirect:/login";
 
-            List<Enrollment> myEnrs = enrollments.findByStudent(s).stream()
-                    .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED)
-                    .toList();
-            List<CourseSection> mySections = myEnrs.stream().map(Enrollment::getSection).toList();
+        List<Enrollment> myEnrs = enrollments.findByStudent(s).stream()
+                .filter(e -> e.getStatus() == EnrollmentStatus.REGISTERED)
+                .toList();
+        List<CourseSection> mySections = myEnrs.stream().map(Enrollment::getSection).toList();
 
-            List<Assignment> list = mySections.isEmpty() ? List.of() : assignments.findBySectionInOrderByDueDateAsc(mySections);
-            List<AssignmentItem> items = new ArrayList<>();
-            for (Assignment a : list) {
-                items.add(new AssignmentItem(
-                        a,
-                        submissions.findByAssignmentAndStudentOrderByAttemptNumberAsc(a, s),
-                        gradingService.resolveAssignmentScore(a, s)
-                ));
-            }
-
-            List<GradeSummary> gradeSummaries = new ArrayList<>();
-            for (Enrollment e : myEnrs) {
-                gradeSummaries.add(new GradeSummary(
-                        e,
-                        gradingService.getOrCreatePolicy(e.getSection()),
-                        gradingService.evaluateEnrollment(e)
-                ));
-            }
-
-            model.addAttribute("student", s);
-            model.addAttribute("items", items);
-            model.addAttribute("gradeSummaries", gradeSummaries);
-            model.addAttribute("active", "assignments");
-            return "student/assignments";
-        } catch (Exception ex) {
-            StringWriter sw = new StringWriter();
-            ex.printStackTrace(new PrintWriter(sw));
-            model.addAttribute("err", "LỖI CHI TIẾT: " + ex.toString() + " | " + sw.toString());
-            model.addAttribute("student", new Student());
-            model.addAttribute("items", List.of());
-            model.addAttribute("gradeSummaries", List.of());
-            return "student/assignments";
+        List<Assignment> list = mySections.isEmpty() ? List.of() : assignments.findBySectionInOrderByDueDateAsc(mySections);
+        List<AssignmentItem> items = new ArrayList<>();
+        for (Assignment a : list) {
+            items.add(new AssignmentItem(
+                    a,
+                    submissions.findByAssignmentAndStudentOrderByAttemptNumberAsc(a, s),
+                    gradingService.resolveAssignmentScore(a, s)
+            ));
         }
+
+        List<GradeSummary> gradeSummaries = new ArrayList<>();
+        for (Enrollment e : myEnrs) {
+            gradeSummaries.add(new GradeSummary(
+                    e,
+                    gradingService.getOrCreatePolicy(e.getSection()),
+                    gradingService.evaluateEnrollment(e)
+            ));
+        }
+
+        model.addAttribute("student", s);
+        model.addAttribute("items", items);
+        model.addAttribute("gradeSummaries", gradeSummaries);
+        model.addAttribute("active", "assignments");
+        return "student/assignments";
     }
 
     @PostMapping("/{id}/submit")
