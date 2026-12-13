@@ -25,6 +25,9 @@ public class StudentAssignmentController {
     private final SubmissionRepository submissions;
     private final AssignmentGradingService gradingService;
 
+    public record AssignmentItem(Assignment assignment, List<Submission> submissions, Double officialScore) {}
+    public record GradeSummary(Enrollment enrollment, CourseGradingPolicy policy, AssignmentGradingService.GradeEvaluation eval) {}
+
     @GetMapping
     public String list(Principal p, Model model) {
         if (p == null) return "redirect:/login";
@@ -37,22 +40,22 @@ public class StudentAssignmentController {
         List<CourseSection> mySections = myEnrs.stream().map(Enrollment::getSection).toList();
 
         List<Assignment> list = mySections.isEmpty() ? List.of() : assignments.findBySectionInOrderByDueDateAsc(mySections);
-        List<Map<String, Object>> items = new ArrayList<>();
+        List<AssignmentItem> items = new ArrayList<>();
         for (Assignment a : list) {
-            Map<String, Object> row = new LinkedHashMap<>();
-            row.put("assignment", a);
-            row.put("submissions", submissions.findByAssignmentAndStudentOrderByAttemptNumberAsc(a, s));
-            row.put("officialScore", gradingService.resolveAssignmentScore(a, s));
-            items.add(row);
+            items.add(new AssignmentItem(
+                    a,
+                    submissions.findByAssignmentAndStudentOrderByAttemptNumberAsc(a, s),
+                    gradingService.resolveAssignmentScore(a, s)
+            ));
         }
 
-        List<Map<String, Object>> gradeSummaries = new ArrayList<>();
+        List<GradeSummary> gradeSummaries = new ArrayList<>();
         for (Enrollment e : myEnrs) {
-            Map<String, Object> gs = new LinkedHashMap<>();
-            gs.put("enrollment", e);
-            gs.put("policy", gradingService.getOrCreatePolicy(e.getSection()));
-            gs.put("eval", gradingService.evaluateEnrollment(e));
-            gradeSummaries.add(gs);
+            gradeSummaries.add(new GradeSummary(
+                    e,
+                    gradingService.getOrCreatePolicy(e.getSection()),
+                    gradingService.evaluateEnrollment(e)
+            ));
         }
 
         model.addAttribute("student", s);

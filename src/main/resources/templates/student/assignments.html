@@ -18,7 +18,7 @@
     <div th:if="${msg}" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium" th:text="${msg}"></div>
     <div th:if="${err}" class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium" th:text="${err}"></div>
 
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm" th:if="${gradeSummaries != null and !gradeSummaries.isEmpty()}">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm" th:if="${!gradeSummaries.isEmpty()}">
       <h2 class="text-base font-bold text-slate-900 mb-3">Tổng hợp điểm quá trình, làm tròn &amp; điều kiện đạt học phần</h2>
       <table class="w-full text-left text-xs border border-slate-100 rounded-lg overflow-hidden">
         <thead class="bg-slate-50 text-slate-600">
@@ -34,21 +34,21 @@
         </thead>
         <tbody class="divide-y divide-slate-100">
           <tr th:each="gs : ${gradeSummaries}">
-            <td class="py-2 px-3 font-medium" th:text="${gs.enrollment.section.code + ' - ' + gs.enrollment.section.subject.name}"></td>
-            <td class="py-2 px-3" th:text="${gs.policy.processWeight + '% / ' + gs.policy.finalWeight + '%'}"></td>
-            <td class="py-2 px-3" th:text="${gs.policy.roundingRule}"></td>
-            <td class="py-2 px-3 font-semibold" th:text="${gs.enrollment.midterm != null ? gs.enrollment.midterm : '—'}"></td>
-            <td class="py-2 px-3" th:text="${gs.enrollment.finalScore != null ? gs.enrollment.finalScore : '—'}"></td>
-            <td class="py-2 px-3 font-bold text-indigo-700" th:text="${gs.eval.total != null ? gs.eval.total + ' (' + gs.eval.letter + ')' : '—'}"></td>
+            <td class="py-2 px-3 font-medium" th:text="${gs.enrollment().section.code + ' - ' + gs.enrollment().section.subject.name}"></td>
+            <td class="py-2 px-3" th:text="${gs.policy().processWeight + '% / ' + gs.policy().finalWeight + '%'}"></td>
+            <td class="py-2 px-3" th:text="${gs.policy().roundingRule}"></td>
+            <td class="py-2 px-3 font-semibold" th:text="${gs.enrollment().midterm != null ? gs.enrollment().midterm : '—'}"></td>
+            <td class="py-2 px-3" th:text="${gs.enrollment().finalScore != null ? gs.enrollment().finalScore : '—'}"></td>
+            <td class="py-2 px-3 font-bold text-indigo-700" th:text="${gs.eval().total() != null ? gs.eval().total() + ' (' + gs.eval().letter() + ')' : '—'}"></td>
             <td class="py-2 px-3">
-              <span th:class="${gs.eval.passed ? 'text-emerald-700 font-semibold' : 'text-red-600 font-semibold'}" th:text="${gs.eval.note}"></span>
+              <span th:class="${gs.eval().passed() ? 'text-emerald-700 font-semibold' : 'text-red-600 font-semibold'}" th:text="${gs.eval().note()}"></span>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div th:if="${items == null or items.isEmpty()}" class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+    <div th:if="${items.isEmpty()}" class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
       Hiện chưa có bài tập nào được giao.
     </div>
 
@@ -57,19 +57,19 @@
         <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 mb-1"
-                  th:text="${it.assignment.section.code + ' - ' + it.assignment.section.subject.name}"></span>
-            <h2 class="text-lg font-bold text-slate-900" th:text="${it.assignment.title}"></h2>
-            <p class="text-sm text-slate-600 mt-1" th:text="${it.assignment.description}"></p>
+                  th:text="${it.assignment().section.code + ' - ' + it.assignment().section.subject.name}"></span>
+            <h2 class="text-lg font-bold text-slate-900" th:text="${it.assignment().title}"></h2>
+            <p class="text-sm text-slate-600 mt-1" th:text="${it.assignment().description}"></p>
           </div>
           <div class="text-right text-xs space-y-1">
-            <div>Hạn nộp chuẩn: <strong class="text-slate-900" th:text="${#temporals.format(it.assignment.dueDate, 'dd/MM/yyyy HH:mm')}"></strong></div>
-            <div>Ân hạn: <span th:text="${it.assignment.gracePeriodMinutes + ' phút'}"></span></div>
-            <div class="text-amber-700 font-medium" th:text="${'Trừ muộn: ' + it.assignment.penaltyPercentPerUnit + '% / ' + it.assignment.penaltyUnit + ' (tối đa ' + it.assignment.maxPenaltyPercent + '%)'}"></div>
-            <div class="text-indigo-700 font-semibold" th:text="${'Chọn điểm (' + it.submissions.size() + '/' + it.assignment.maxAttempts + ' lần): ' + it.assignment.attemptSelectionRule + (it.officialScore != null ? ' → Chính thức: ' + it.officialScore : '')}"></div>
+            <div>Hạn nộp chuẩn: <strong class="text-slate-900" th:text="${#temporals.format(it.assignment().dueDate, 'dd/MM/yyyy HH:mm')}"></strong></div>
+            <div>Ân hạn: <span th:text="${it.assignment().gracePeriodMinutes + ' phút'}"></span></div>
+            <div class="text-amber-700 font-medium" th:text="${'Trừ muộn: ' + it.assignment().penaltyPercentPerUnit + '% / ' + it.assignment().penaltyUnit + ' (tối đa ' + it.assignment().maxPenaltyPercent + '%)'}"></div>
+            <div class="text-indigo-700 font-semibold" th:text="${'Chọn điểm (' + it.submissions().size() + '/' + it.assignment().maxAttempts + ' lần): ' + it.assignment().attemptSelectionRule + (it.officialScore() != null ? ' → Chính thức: ' + it.officialScore() : '')}"></div>
           </div>
         </div>
 
-        <div class="mt-4" th:if="${!it.submissions.isEmpty()}">
+        <div class="mt-4" th:if="${!it.submissions().isEmpty()}">
           <table class="w-full text-left text-xs border border-slate-100 rounded-lg overflow-hidden">
             <thead class="bg-slate-50 text-slate-600">
               <tr>
@@ -83,7 +83,7 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              <tr th:each="s : ${it.submissions}">
+              <tr th:each="s : ${it.submissions()}">
                 <td class="py-2 px-3 font-semibold" th:text="${'Lần ' + s.attemptNumber}"></td>
                 <td class="py-2 px-3" th:text="${#temporals.format(s.submittedAt, 'dd/MM/yyyy HH:mm')}"></td>
                 <td class="py-2 px-3 max-w-xs truncate" th:text="${s.content}"></td>
@@ -96,7 +96,7 @@
           </table>
         </div>
 
-        <form th:if="${it.submissions.size() < it.assignment.maxAttempts}" th:action="@{'/sv/assignments/' + ${it.assignment.id} + '/submit'}" method="post" class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        <form th:if="${it.submissions().size() < it.assignment().maxAttempts}" th:action="@{'/sv/assignments/' + ${it.assignment().id} + '/submit'}" method="post" class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <input type="text" name="content" required placeholder="Nhập nội dung bài làm hoặc dán link nộp bài..."
                  class="sm:col-span-6 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"/>
           <input type="datetime-local" name="simulatedTime" title="Chọn mốc thời gian kiểm thử trừ điểm"
