@@ -465,6 +465,8 @@ public final class AdminEntities {
             d.setTitle(f.getName());
             d.getItems().add(new KV("Mã khoa", f.getCode()));
             d.getItems().add(new KV("Tên khoa", f.getName()));
+            d.getItems().add(new KV("Mô tả", nz(f.getDescription())));
+            d.getItems().add(new KV("Văn phòng", nz(f.getOffice())));
             d.setRelatedTitle("Ngành đào tạo");
             d.setRelatedHeaders(List.of("Mã ngành", "Tên ngành"));
             d.setRelatedBase("/admin/majors");
