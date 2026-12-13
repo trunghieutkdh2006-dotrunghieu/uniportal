@@ -36,7 +36,3 @@ app:
     username: ${APP_ADMIN_USERNAME:admin}
     password: ${APP_ADMIN_PASSWORD:123456}
 
-server:
-  error:
-    include-message: always
-    include-exception: true
