@@ -105,7 +105,7 @@ public class StudentAssignmentController {
             return true;
         }).toList();
 
-        AssignmentItem selected = filtered.isEmpty() ? null : filtered.get(0);
+        AssignmentItem selected = null;
         if (selectedId != null) {
             for (AssignmentItem it : allItems) {
                 if (it.getAssignment().getId().equals(selectedId)) { selected = it; break; }

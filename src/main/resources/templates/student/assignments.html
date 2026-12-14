@@ -728,7 +728,7 @@ if (localStorage.getItem("uniportalSidebarCollapsed") === "true" || localStorage
                       <div class="font-bold text-blue-600" th:text="${it.assignment.section.code}">INT1004-01</div>
                       <div class="text-slate-400 text-[11px]" th:text="${it.assignment.section.subject.name}">Môn học</div>
                     </td>
-                    <td class="py-3 px-2 font-semibold text-slate-800" th:text="${it.assignment.title}">Lab 04</td>
+                    <td class="py-3 px-2"><a th:href="@{/sv/assignments(tab=${tab}, sectionId=${sectionId}, q=${q}, selectedId=${it.assignment.id})}" class="font-semibold text-slate-800 hover:text-blue-600 hover:underline transition" th:text="${it.assignment.title}">Lab 04</a></td>
                     <td class="py-3 px-2 whitespace-nowrap">
                       <div class="font-medium text-slate-700" th:text="${#temporals.format(it.assignment.dueDate, 'dd/MM/yyyy')}"></div>
                       <div class="text-[11px] text-slate-400" th:text="${#temporals.format(it.assignment.dueDate, 'HH:mm')}"></div>
