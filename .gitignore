@@ -8,3 +8,7 @@ target/
 .vscode/
 .DS_Store
 __pycache__/
+
+target/
+*.bak
+clean_qa_data.py
