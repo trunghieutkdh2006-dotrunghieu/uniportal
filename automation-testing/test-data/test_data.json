@@ -1,0 +1,39 @@
+{
+  "environment": "https://uniportal-sg.onrender.com",
+  "valid_users": {
+    "student": {
+      "username": "A51294",
+      "password": "123456"
+    },
+    "lecturer": {
+      "username": "GV001",
+      "password": "123456"
+    },
+    "admin": {
+      "username": "admin",
+      "password": "123456"
+    }
+  },
+  "invalid_login": {
+    "username": "A51294",
+    "password": "sai_mat_khau_123"
+  },
+  "registration_sample": {
+    "full_name": "Nguyễn Văn A",
+    "student_code": "SV2026999",
+    "password": "123456"
+  },
+  "grading_inputs": {
+    "valid": {
+      "cc": 9.0,
+      "gk": 8.5,
+      "ck": 8.0
+    },
+    "invalid_high": 12.5,
+    "invalid_low": -2.0
+  },
+  "upload_files": {
+    "valid_avatar": "avatar_valid.png (<2MB)",
+    "oversized_avatar": "large_avatar.png (>10MB)"
+  }
+}
