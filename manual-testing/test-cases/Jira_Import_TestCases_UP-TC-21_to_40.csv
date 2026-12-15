@@ -1,0 +1,40 @@
+﻿Existing case ID,Title,Preconditions,Priority,Step,Data,Expected Result,Type,Components,Releases,Creator
+UP-TC-21,Xem thời khóa biểu cá nhân theo tuần/học kỳ,Sinh viên đã đăng nhập và đã đăng ký ít nhất 1 lớp học phần.,Medium,"1. Truy cập menu 'Thời khóa biểu' (/sv/schedule).
+2. Kiểm tra thông tin hiển thị theo các thứ trong tuần.",Tài khoản SV002 (có dữ liệu mẫu),"Thời khóa biểu hiển thị theo các thứ trong tuần, không có lỗi hệ thống.",Functional,Student Portal,v1.0,Member 3
+UP-TC-22,"Thời khóa biểu hiển thị đủ môn, phòng học, tiết học và giảng viên",Sinh viên đã đăng ký lớp học phần.,Medium,"1. Truy cập /sv/schedule.
+2. Kiểm tra từng buổi học có tên môn, phòng, tiết và giảng viên.",Tài khoản SV002,"Mỗi buổi học hiển thị đủ: tên môn/mã lớp, phòng học, tiết học, giảng viên.",Functional,Student Portal,v1.0,Member 3
+UP-TC-23,Xem lịch sử đăng ký học phần,Sinh viên đã đăng nhập.,Medium,"1. Truy cập trang Lịch sử đăng ký (/sv/history).
+2. Kiểm tra danh sách các học phần đã đăng ký.",Tài khoản SV002,"Hiển thị danh sách lịch sử đăng ký học phần của sinh viên, không có lỗi hệ thống.",Functional,Student Portal,v1.0,Member 3
+UP-TC-24,Xem danh sách học phần đã đăng ký của sinh viên,Sinh viên đã đăng ký ít nhất 1 lớp học phần.,Medium,"1. Truy cập menu 'Danh sách học phần' (/sv/courses).
+2. Kiểm tra danh sách học phần của sinh viên.",Tài khoản SV002,"Hiển thị các học phần sinh viên đã đăng ký, không có lỗi hệ thống.",Functional,Student Portal,v1.0,Member 3
+UP-TC-25,Xem danh sách lớp học phần đang mở đăng ký,Sinh viên đã đăng nhập thành công.,High,"1. Mở trang Đăng ký học phần (/sv/register).
+2. Kiểm tra danh sách lớp học phần.",Tài khoản SV002,"Hiển thị đầy đủ mã lớp, tên môn học, số tín chỉ, lịch học, phòng học và sĩ số.",Functional,Student Portal,v1.0,Member 3
+UP-TC-26,Xem chi tiết lớp học phần: giảng viên và lịch học,"Sinh viên đã đăng nhập, đang ở danh sách học phần.",Low,"1. Nhấn vào một học phần trong /sv/courses để mở trang chi tiết.
+2. Kiểm tra thông tin giảng viên và lịch học.",Tài khoản SV002 - học phần đầu tiên trong danh sách,Trang chi tiết hiển thị đầy đủ thông tin giảng viên và lịch học.,Functional,Student Portal,v1.0,Member 3
+UP-TC-27,Xem chi tiết lớp học phần: tỷ trọng điểm thành phần (CourseGradingPolicy),"Sinh viên đã đăng nhập, đang ở danh sách học phần.",Low,"1. Nhấn vào một học phần trong /sv/courses để mở trang chi tiết.
+2. Kiểm tra đề cương, chính sách điểm và tỷ trọng điểm thành phần.",Tài khoản SV002 - học phần đầu tiên trong danh sách,Trang chi tiết hiển thị tỷ trọng điểm thành phần (QT/GK/CK) của học phần.,Functional,Student Portal,v1.0,Member 3
+UP-TC-28,Xem kết quả học tập và điểm tổng kết học phần,Sinh viên đã được giảng viên nhập điểm thành phần.,High,"1. Truy cập menu 'Kết quả học tập' (/sv/grades).
+2. Đối chiếu điểm thành phần, điểm tổng kết hệ 10 và điểm chữ.",Tài khoản SV002,"Bảng điểm hiển thị điểm thành phần, điểm tổng kết hệ 10 (dạng số) và điểm chữ hợp lệ.",Functional,Student Portal,v1.0,Member 3
+UP-TC-29,Điểm tổng kết và điểm chữ nằm trong phạm vi hợp lệ,Sinh viên SV002 có điểm.,Medium,"1. Truy cập 'Kết quả học tập'.
+2. Kiểm tra mọi điểm tổng kết nằm trong 0-10 và điểm chữ thuộc A+..F.",Tài khoản SV002,"Điểm hệ 10 trong khoảng 0-10; điểm chữ thuộc {A+, A, B+, B, C+, C, D+, D, F}.",Functional,Student Portal,v1.0,Member 3
+UP-TC-30,Điểm tổng kết khớp công thức trọng số 20/30/50,"Sinh viên SV002 có đủ điểm QT, GK, CK.",High,"1. Truy cập 'Kết quả học tập'.
+2. Tính lại 20%*QT + 30%*GK + 50%*CK và so với điểm tổng kết hiển thị.","Trọng số mặc định: QT 20%, GK 30%, CK 50% (sai số làm tròn 0.1)",Điểm tổng kết hiển thị bằng điểm tính lại.,Functional,Student Portal,v1.0,Member 3
+UP-TC-31,Hiển thị điểm tổng kết khi sinh viên chưa có điểm cuối kỳ,"Sinh viên có điểm quá trình/giữa kỳ, điểm cuối kỳ đang để trống.",Medium,"1. Truy cập 'Kết quả học tập'.
+2. Quan sát cột điểm tổng kết và điểm chữ của môn chưa thi cuối kỳ.","Điểm QT: 9.0, Điểm GK: 8.0, Điểm CK: (trống)","Cột điểm tổng kết và điểm chữ hiển thị trạng thái 'Chưa có điểm' hoặc '-', không hiển thị 'F'.",Functional,Student Portal,v1.0,Member 3
+UP-TC-32,Xem thông báo hệ thống dành cho sinh viên,Sinh viên đã đăng nhập.,Low,"1. Truy cập mục 'Thông báo' (/sv/notifications).
+2. Kiểm tra danh sách thông báo hiển thị.",Tài khoản SV002,"Hiển thị danh sách thông báo của sinh viên, không có lỗi hệ thống.",Functional,Notifications,v1.0,Member 3
+UP-TC-33,Thông báo sắp xếp theo thời gian giảm dần,"Sinh viên đã đăng nhập, có từ 2 thông báo trở lên.",Low,"1. Truy cập mục 'Thông báo'.
+2. Kiểm tra thứ tự thời gian các thông báo.",Tài khoản SV002,"Thông báo mới nhất nằm trên cùng, sắp xếp theo thời gian giảm dần.",Functional,Notifications,v1.0,Member 3
+UP-TC-34,Truy cập thời khóa biểu khi chưa đăng nhập,Chưa đăng nhập (phiên làm việc trống).,High,"1. Mở trực tiếp URL /sv/schedule và /sv khi chưa đăng nhập.
+2. Kiểm tra chuyển hướng.","URL: /sv/schedule, /sv","Spring Security chuyển hướng về trang /login, không xem được dữ liệu.",Security,Authentication,v1.0,Member 3
+UP-TC-35,Truy cập kết quả học tập khi chưa đăng nhập,Chưa đăng nhập (phiên làm việc trống).,High,"1. Mở trực tiếp URL trang Kết quả học tập (/sv/grades) khi chưa đăng nhập.
+2. Kiểm tra chuyển hướng.",URL: /sv/grades,"Bị chuyển hướng về /login, không xem được bảng điểm.",Security,Authentication,v1.0,Member 3
+UP-TC-36,Sinh viên không được truy cập trang quản trị và giảng viên,Người dùng đã đăng nhập bằng tài khoản Sinh viên (ROLE_STUDENT).,High,"1. Nhập trực tiếp URL /admin/dashboard và /gv trên thanh địa chỉ.
+2. Nhấn Enter.","Tài khoản SV002; URL: /admin/dashboard, /gv",Hệ thống chặn truy cập trái phép (403 Forbidden hoặc trang báo lỗi quyền truy cập).,Security,Authorization,v1.0,Member 3
+UP-TC-37,Đăng xuất và không thể quay lại trang sinh viên,Sinh viên đã đăng nhập thành công.,High,"1. Nhấn nút 'Đăng xuất' trên thanh điều hướng (xác nhận nếu hệ thống hỏi).
+2. Thử truy cập lại /sv/schedule.",Tài khoản SV002,"Phiên đăng nhập bị hủy, truy cập lại /sv/schedule bị chuyển hướng về /login.",Security,Authentication,v1.0,Member 3
+UP-TC-38,Menu sinh viên có đủ các mục chính,Sinh viên đã đăng nhập.,Low,"1. Quan sát menu điều hướng sau khi đăng nhập.
+2. Kiểm tra các mục: Thời khóa biểu, Lịch sử đăng ký, Kết quả học tập, Thông báo.",Tài khoản SV002,"Menu có đủ 4 mục: thời khóa biểu, lịch sử đăng ký, kết quả học tập, thông báo.",Usability,Student Portal,v1.0,Member 3
+UP-TC-39,"Các trang trong menu sinh viên mở được, không báo lỗi",Sinh viên đã đăng nhập.,Medium,"1. Lần lượt mở từng mục trong menu sinh viên.
+2. Kiểm tra không có trang 404/500 và không bị đẩy về trang đăng nhập.",Tài khoản SV002; các link /sv/... trong menu,"Mọi trang trong menu tải bình thường, không có lỗi hệ thống.",Functional,Student Portal,v1.0,Member 3
+UP-TC-40,Truy cập chi tiết lớp học phần không tồn tại,Sinh viên đã đăng nhập.,Low,1. Mở URL /sv/courses/99999999 (mã lớp không tồn tại).,Tài khoản SV002; URL: /sv/courses/99999999,"Hiển thị trang báo không tìm thấy / chuyển hướng, không lộ thông tin lỗi hệ thống (stack trace, lỗi 500).",Negative,Student Portal,v1.0,Member 3
