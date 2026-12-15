@@ -1,0 +1,21 @@
+{
+  "base_url": "https://uniportal-sg.onrender.com",
+  "browser": "chrome",
+  "headless": false,
+  "implicit_wait": 10,
+  "explicit_wait": 15,
+  "accounts": {
+    "student": {
+      "username": "A51294",
+      "password": "123456"
+    },
+    "lecturer": {
+      "username": "GV001",
+      "password": "123456"
+    },
+    "admin": {
+      "username": "admin",
+      "password": "123456"
+    }
+  }
+}
