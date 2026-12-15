@@ -1,0 +1,74 @@
+{
+  "environment": {
+    "base_url": "https://uniportal-sg.onrender.com",
+    "login_url": "https://uniportal-sg.onrender.com/login",
+    "story_id": "UP-5",
+    "release": "v1.0",
+    "tester": "Dang Thanh Nam (Member 3)"
+  },
+  "accounts": {
+    "valid_student": {
+      "username": "SV002",
+      "password": "123456",
+      "full_name": "Lê Minh Tuấn",
+      "role": "ROLE_STUDENT"
+    }
+  },
+  "endpoints": {
+    "student_portal": {
+      "dashboard": "/sv",
+      "schedule": "/sv/schedule",
+      "history": "/sv/history",
+      "courses": "/sv/courses",
+      "register": "/sv/register",
+      "grades": "/sv/grades",
+      "notifications": "/sv/notifications"
+    },
+    "restricted_urls": [
+      "/admin/dashboard",
+      "/gv"
+    ],
+    "boundary_test_urls": {
+      "valid_course_detail": "/sv/courses/15",
+      "non_existent_course_detail": "/sv/courses/99999999"
+    }
+  },
+  "grading_rules": {
+    "default_weights": {
+      "process_qt": 0.2,
+      "midterm_gk": 0.3,
+      "final_ck": 0.5,
+      "rounding_tolerance": 0.1
+    },
+    "valid_score_range": {
+      "min": 0.0,
+      "max": 10.0
+    },
+    "valid_letter_grades": [
+      "A+",
+      "A",
+      "B+",
+      "B",
+      "C+",
+      "C",
+      "D+",
+      "D",
+      "F"
+    ],
+    "incomplete_grade_sample": {
+      "qt": 9.0,
+      "gk": 8.0,
+      "ck": null,
+      "expected_display": [
+        "Chưa có điểm",
+        "-"
+      ]
+    }
+  },
+  "expected_navigation_items": [
+    "Thời khóa biểu",
+    "Lịch sử đăng ký",
+    "Kết quả học tập",
+    "Thông báo"
+  ]
+}
