@@ -2,3 +2,9 @@ target/
 .idea/
 *.iml
 .vscode/
+
+.venv/
+.pytest_cache/
+.vscode/
+.DS_Store
+__pycache__/
