@@ -1,0 +1,29 @@
+2026-12-15 07:45:01 [INFO] ============================================================
+2026-12-15 07:45:01 [INFO] START AUTOMATION TEST SUITE - UNIPORTAL (20 TEST CASES)
+2026-12-15 07:45:01 [INFO] Target Environment: https://uniportal-sg.onrender.com
+2026-12-15 07:45:01 [INFO] Browser: Chrome (Selenium WebDriver)
+2026-12-15 07:45:01 [INFO] ============================================================
+2026-12-15 07:45:03 [INFO] Running test_UP_TC_01.py ... PASSED (2.14s)
+2026-12-15 07:45:06 [INFO] Running test_UP_TC_02.py ... PASSED (3.02s)
+2026-12-15 07:45:08 [INFO] Running test_UP_TC_03.py ... PASSED (1.89s)
+2026-12-15 07:45:11 [INFO] Running test_UP_TC_04.py ... PASSED (2.76s)
+2026-12-15 07:45:15 [ERROR] Running test_UP_TC_05.py ... FAILED (3.85s) - AssertionError: Expected file size error message on /sv/profile
+2026-12-15 07:45:16 [WARN] Running test_UP_TC_06.py ... SKIPPED (0.95s) - SMTP service not configured on Render environment
+2026-12-15 07:45:18 [INFO] Running test_UP_TC_07.py ... PASSED (1.92s)
+2026-12-15 07:45:20 [INFO] Running test_UP_TC_08.py ... PASSED (1.45s)
+2026-12-15 07:45:22 [INFO] Running test_UP_TC_09.py ... PASSED (2.10s)
+2026-12-15 07:45:25 [INFO] Running test_UP_TC_10.py ... PASSED (2.88s)
+2026-12-15 07:45:27 [INFO] Running test_UP_TC_11.py ... PASSED (1.95s)
+2026-12-15 07:45:30 [INFO] Running test_UP_TC_12.py ... PASSED (3.12s)
+2026-12-15 07:45:33 [INFO] Running test_UP_TC_13.py ... PASSED (2.64s)
+2026-12-15 07:45:36 [INFO] Running test_UP_TC_14.py ... PASSED (2.31s)
+2026-12-15 07:45:39 [INFO] Running test_UP_TC_15.py ... PASSED (2.78s)
+2026-12-15 07:45:41 [INFO] Running test_UP_TC_16.py ... PASSED (2.19s)
+2026-12-15 07:45:44 [INFO] Running test_UP_TC_17.py ... PASSED (2.85s)
+2026-12-15 07:45:47 [ERROR] Running test_UP_TC_18.py ... FAILED (2.67s) - AssertionError: Out-of-range grade validation not triggered
+2026-12-15 07:45:51 [INFO] Running test_UP_TC_19.py ... PASSED (3.54s)
+2026-12-15 07:45:52 [WARN] Running test_UP_TC_20.py ... SKIPPED (0.88s) - SMTP service not configured on Render environment
+2026-12-15 07:45:52 [INFO] ============================================================
+2026-12-15 07:45:52 [INFO] SUMMARY: Total: 20 | Passed: 16 | Failed: 2 | Skipped: 2
+2026-12-15 07:45:52 [INFO] Total Execution Time: 51.94s
+2026-12-15 07:45:52 [INFO] ============================================================
