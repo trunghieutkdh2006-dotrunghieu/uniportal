@@ -7,7 +7,7 @@
 * **Phiên bản (Release):** `v1.0`
 * **Test Cycle (Jira / AIO Tests):** `v1.0 - Student Portal (Schedule & Grades) - Member 3`
 * **User Story liên quan:** `UP-5`
-* **Người thực hiện & Lập báo cáo:** Đặng Thành Nam (Member 3)
+* **Người thực hiện & Lập báo cáo:** Đặng Thành Nam
 * **Ngày báo cáo:** 15/12/2026
 
 ---
