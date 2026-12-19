@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="50" time="570.483" timestamp="2026-12-19T10:45:00.248267+07:00" hostname="LAPTOP-L8DOC2J9"><testcase classname="test_admin_aio" name="test_UP_TC_201_admin_login_success" time="19.016" /><testcase classname="test_admin_aio" name="test_UP_TC_202_admin_login_wrong_password" time="9.429" /><testcase classname="test_admin_aio" name="test_UP_TC_203_block_student_access_admin" time="8.758" /><testcase classname="test_admin_aio" name="test_UP_TC_204_block_lecturer_access_admin" time="9.900" /><testcase classname="test_admin_aio" name="test_UP_TC_205_anonymous_redirect_to_login" time="7.146" /><testcase classname="test_admin_aio" name="test_UP_TC_206_admin_logout" time="13.218"><failure message="assert '/login' in 'https://uniportal-sg.onrender.com/admin'&#10; +  where 'https://uniportal-sg.onrender.com/admin' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&quot;098f56ea8a626284a77dd5a1f97e2268&quot;)&gt;.current_url">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="098f56ea8a626284a77dd5a1f97e2268")&gt;
+
+    def test_UP_TC_206_admin_logout(driver):
+        login_admin(driver)
+        driver.get(f"{BASE_URL}/logout")
+        driver.get(f"{BASE_URL}/admin")
+&gt;       assert "/login" in driver.current_url
+E       assert '/login' in 'https://uniportal-sg.onrender.com/admin'
+E        +  where 'https://uniportal-sg.onrender.com/admin' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="098f56ea8a626284a77dd5a1f97e2268")&gt;.current_url
+
+test_admin_aio.py:150: AssertionError</failure></testcase><testcase classname="test_admin_aio" name="test_UP_TC_207_dashboard_kpi_visible" time="11.278" /><testcase classname="test_admin_aio" name="test_UP_TC_208_admin_notification_advice" time="13.378" /><testcase classname="test_admin_aio" name="test_UP_TC_209_sidebar_navigation_links" time="20.044" /><testcase classname="test_admin_aio" name="test_UP_TC_210_admin_responsive_layout" time="12.530" /><testcase classname="test_admin_aio" name="test_UP_TC_211_faculty_list" time="11.252" /><testcase classname="test_admin_aio" name="test_UP_TC_212_faculty_new_form_open" time="10.858" /><testcase classname="test_admin_aio" name="test_UP_TC_213_faculty_validation_empty" time="12.553"><failure message="assert ('/new' in 'https://uniportal-sg.onrender.com/login' or 'faculties' in 'https://uniportal-sg.onrender.com/login')&#10; +  where 'https://uniportal-sg.onrender.com/login' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&quot;fd9a480d914d988c387ce4ae7725972a&quot;)&gt;.current_url&#10; +  and   'https://uniportal-sg.onrender.com/login' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&quot;fd9a480d914d988c387ce4ae7725972a&quot;)&gt;.current_url">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="fd9a480d914d988c387ce4ae7725972a")&gt;
+
+    def test_UP_TC_213_faculty_validation_empty(driver):
+        open_admin_list(driver, "/admin/faculties/new")
+        submit_btns = driver.find_elements(By.CSS_SELECTOR, "button[type='submit'], input[type='submit']")
+        if submit_btns:
+            submit_btns[0].click()
+            time.sleep(0.8)
+&gt;       assert "/new" in driver.current_url or "faculties" in driver.current_url
+E       assert ('/new' in 'https://uniportal-sg.onrender.com/login' or 'faculties' in 'https://uniportal-sg.onrender.com/login')
+E        +  where 'https://uniportal-sg.onrender.com/login' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="fd9a480d914d988c387ce4ae7725972a")&gt;.current_url
+E        +  and   'https://uniportal-sg.onrender.com/login' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="fd9a480d914d988c387ce4ae7725972a")&gt;.current_url
+
+test_admin_aio.py:206: AssertionError</failure></testcase><testcase classname="test_admin_aio" name="test_UP_TC_214_faculty_edit_page" time="10.741" /><testcase classname="test_admin_aio" name="test_UP_TC_215_major_new_form" time="10.091" /><testcase classname="test_admin_aio" name="test_UP_TC_216_major_detail_view" time="11.334" /><testcase classname="test_admin_aio" name="test_UP_TC_217_major_duplicate_code_validation" time="11.251" /><testcase classname="test_admin_aio" name="test_UP_TC_218_major_list_no_error" time="10.642" /><testcase classname="test_admin_aio" name="test_UP_TC_219_semester_list" time="11.027" /><testcase classname="test_admin_aio" name="test_UP_TC_220_semester_new_form" time="10.275" /><testcase classname="test_admin_aio" name="test_UP_TC_221_semester_edit_status" time="11.635" /><testcase classname="test_admin_aio" name="test_UP_TC_222_semester_detail" time="11.044" /><testcase classname="test_admin_aio" name="test_UP_TC_223_subject_list" time="10.332" /><testcase classname="test_admin_aio" name="test_UP_TC_224_subject_new_form" time="11.218" /><testcase classname="test_admin_aio" name="test_UP_TC_225_subject_duplicate_code_page" time="9.961" /><testcase classname="test_admin_aio" name="test_UP_TC_226_subject_search" time="11.788" /><testcase classname="test_admin_aio" name="test_UP_TC_227_subject_edit_page" time="11.858" /><testcase classname="test_admin_aio" name="test_UP_TC_228_section_list" time="13.416" /><testcase classname="test_admin_aio" name="test_UP_TC_229_section_new_form" time="11.440" /><testcase classname="test_admin_aio" name="test_UP_TC_230_section_schedule_conflict_page" time="11.337" /><testcase classname="test_admin_aio" name="test_UP_TC_231_section_detail" time="11.421" /><testcase classname="test_admin_aio" name="test_UP_TC_232_section_edit_lecturer" time="11.860" /><testcase classname="test_admin_aio" name="test_UP_TC_233_section_delete_integrity_ui" time="10.946" /><testcase classname="test_admin_aio" name="test_UP_TC_234_lecturer_list" time="10.379" /><testcase classname="test_admin_aio" name="test_UP_TC_235_lecturer_new_form" time="13.521" /><testcase classname="test_admin_aio" name="test_UP_TC_236_lecturer_edit_page" time="11.112" /><testcase classname="test_admin_aio" name="test_UP_TC_237_lecturer_detail_view" time="11.740" /><testcase classname="test_admin_aio" name="test_UP_TC_238_student_list" time="10.024" /><testcase classname="test_admin_aio" name="test_UP_TC_239_student_new_form" time="10.148" /><testcase classname="test_admin_aio" name="test_UP_TC_240_student_search" time="11.372"><failure message="selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found&#10;  (Session info: chrome=159.0.8154.112); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff76f2be485]&#10;&#09;(No symbol) [0x7ff76f1bde40]&#10;&#09;(No symbol) [0x7ff76f05156d]&#10;&#09;(No symbol) [0x7ff76f883171]&#10;&#09;(No symbol) [0x7ff76f8823d6]&#10;&#09;(No symbol) [0x7ff76f05556d]&#10;&#09;(No symbol) [0x7ff76f053343]&#10;&#09;(No symbol) [0x7ff76f87a3ed]&#10;&#09;(No symbol) [0x7ff76f87a55f]&#10;&#09;(No symbol) [0x7ff76f8a665c]&#10;&#09;(No symbol) [0x7ff76f8bda1a]&#10;&#09;(No symbol) [0x7ff76f8a0ed9]&#10;&#09;(No symbol) [0x7ff76f8a0e70]&#10;&#09;(No symbol) [0x7ff76f085941]&#10;&#09;(No symbol) [0x7ff76f06a7eb]&#10;&#09;(No symbol) [0x7ff76f06bb33]&#10;&#09;(No symbol) [0x7ff76f786a3f]&#10;&#09;(No symbol) [0x7ff76f7a72f7]&#10;&#09;(No symbol) [0x7ff76f79b288]&#10;&#09;(No symbol) [0x7ff76f3e3a2e]&#10;&#09;(No symbol) [0x7ff76f1ce1a3]&#10;&#09;(No symbol) [0x7ff76f1c8bd4]&#10;&#09;(No symbol) [0x7ff76f1c8d5e]&#10;&#09;(No symbol) [0x7ff76f1b0eec]&#10;&#09;(No symbol) [0x7ffa23a5dda7]&#10;&#09;(No symbol) [0x7ffa248b9c6c]">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="46fe35d22c12f35e6abe0f155326b144")&gt;
+
+    def test_UP_TC_240_student_search(driver):
+        open_admin_list(driver, "/admin/students")
+        search = driver.find_elements(By.CSS_SELECTOR, "input[type='search'], input[name='q'], input[name='keyword']")
+        if search:
+            search[0].send_keys("SV")
+            search[0].send_keys(Keys.RETURN)
+&gt;           assert_not_server_error(driver)
+
+test_admin_aio.py:394: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_admin_aio.py:106: in assert_not_server_error
+    body_text = driver.find_element(By.TAG_NAME, "body").text
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\selenium\webdriver\remote\webelement.py:103: in text
+    return self._execute(Command.GET_ELEMENT_TEXT)["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\selenium\webdriver\remote\webelement.py:504: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\selenium\webdriver\remote\webdriver.py:506: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x000002393EAF1310&gt;
+response = {'status': 404, 'value': '{"value":{"error":"stale element reference","message":"stale element reference: stale elemen...6f1c8d5e]\\n\\t(No symbol) [0x7ff76f1b0eec]\\n\\t(No symbol) [0x7ffa23a5dda7]\\n\\t(No symbol) [0x7ffa248b9c6c]\\n"}}'}
+
+    def check_response(self, response: dict[str, Any]) -&gt; None:
+        """Check that a JSON response from the WebDriver does not have an error.
+    
+        Args:
+            response: The JSON response from the WebDriver server as a dictionary
+                object.
+    
+        Raises:
+            WebDriverException: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                try:
+                    value = json.loads(value_json)
+                    if isinstance(value, dict):
+                        if len(value) == 1:
+                            value = value["value"]
+                        status = value.get("error", None)
+                        if not status:
+                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                            message = value.get("value") or value.get("message")
+                            if not isinstance(message, str):
+                                value = message
+                                message = message.get("message") if isinstance(message, dict) else None
+                        else:
+                            message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found
+E         (Session info: chrome=159.0.8154.112); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff76f2be485]
+E       	(No symbol) [0x7ff76f1bde40]
+E       	(No symbol) [0x7ff76f05156d]
+E       	(No symbol) [0x7ff76f883171]
+E       	(No symbol) [0x7ff76f8823d6]
+E       	(No symbol) [0x7ff76f05556d]
+E       	(No symbol) [0x7ff76f053343]
+E       	(No symbol) [0x7ff76f87a3ed]
+E       	(No symbol) [0x7ff76f87a55f]
+E       	(No symbol) [0x7ff76f8a665c]
+E       	(No symbol) [0x7ff76f8bda1a]
+E       	(No symbol) [0x7ff76f8a0ed9]
+E       	(No symbol) [0x7ff76f8a0e70]
+E       	(No symbol) [0x7ff76f085941]
+E       	(No symbol) [0x7ff76f06a7eb]
+E       	(No symbol) [0x7ff76f06bb33]
+E       	(No symbol) [0x7ff76f786a3f]
+E       	(No symbol) [0x7ff76f7a72f7]
+E       	(No symbol) [0x7ff76f79b288]
+E       	(No symbol) [0x7ff76f3e3a2e]
+E       	(No symbol) [0x7ff76f1ce1a3]
+E       	(No symbol) [0x7ff76f1c8bd4]
+E       	(No symbol) [0x7ff76f1c8d5e]
+E       	(No symbol) [0x7ff76f1b0eec]
+E       	(No symbol) [0x7ffa23a5dda7]
+E       	(No symbol) [0x7ffa248b9c6c]
+
+..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:232: StaleElementReferenceException</failure></testcase><testcase classname="test_admin_aio" name="test_UP_TC_241_student_edit_page" time="11.048" /><testcase classname="test_admin_aio" name="test_UP_TC_242_student_xss_protection" time="10.167" /><testcase classname="test_admin_aio" name="test_UP_TC_243_account_list" time="10.976" /><testcase classname="test_admin_aio" name="test_UP_TC_244_account_new_form" time="10.226" /><testcase classname="test_admin_aio" name="test_UP_TC_245_account_edit_status" time="10.692" /><testcase classname="test_admin_aio" name="test_UP_TC_246_account_reset_password_page" time="10.178" /><testcase classname="test_admin_aio" name="test_UP_TC_247_enrollment_list" time="11.367" /><testcase classname="test_admin_aio" name="test_UP_TC_248_enrollment_new_form" time="11.302" /><testcase classname="test_admin_aio" name="test_UP_TC_249_enrollment_duplicate_check_page" time="10.504" /><testcase classname="test_admin_aio" name="test_UP_TC_250_enrollment_delete_ui" time="11.379" /></testsuite></testsuites>

@@ -1,0 +1,4 @@
+﻿Test Key,Status,Executed By,Execution Date,Screenshot,Comments
+UP-TC-206,Failed,Lưu Thị Tuyết,2026-12-19 11:19:36,screenshots\UP-TC-206_test_UP_TC_206_admin_logout.png,"assert '/login' in 'https://uniportal-sg.onrender.com/admin'  +  where 'https://uniportal-sg.onrender.com/admin' = <selenium.webdriver.chrome.webdriver.WebDriver (session=""c71de23203f52d7c5d5f98e5ad6a | Evidence: screenshots\UP-TC-206_test_UP_TC_206_admin_logout.png"
+UP-TC-213,Failed,Lưu Thị Tuyết,2026-12-19 11:19:47,screenshots\UP-TC-213_test_UP_TC_213_faculty_validation_empty.png,assert ('/new' in 'https://uniportal-sg.onrender.com/login' or 'faculties' in 'https://uniportal-sg.onrender.com/login')  +  where 'https://uniportal-sg.onrender.com/login' = <selenium.webdriver.chrom | Evidence: screenshots\UP-TC-213_test_UP_TC_213_faculty_validation_empty.png
+UP-TC-240,Passed,Lưu Thị Tuyết,2026-12-19 11:19:58,,

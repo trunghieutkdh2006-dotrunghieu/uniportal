@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="33.926" timestamp="2026-12-19T11:19:27.337265+07:00" hostname="LAPTOP-L8DOC2J9"><testcase classname="test_admin_aio" name="test_UP_TC_206_admin_logout" time="10.836"><failure message="assert '/login' in 'https://uniportal-sg.onrender.com/admin'&#10; +  where 'https://uniportal-sg.onrender.com/admin' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&quot;c71de23203f52d7c5d5f98e5ad6a4151&quot;)&gt;.current_url">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="c71de23203f52d7c5d5f98e5ad6a4151")&gt;
+
+    def test_UP_TC_206_admin_logout(driver):
+        login_admin(driver)
+        driver.get(f"{BASE_URL}/logout")
+        driver.get(f"{BASE_URL}/admin")
+&gt;       assert "/login" in driver.current_url
+E       assert '/login' in 'https://uniportal-sg.onrender.com/admin'
+E        +  where 'https://uniportal-sg.onrender.com/admin' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="c71de23203f52d7c5d5f98e5ad6a4151")&gt;.current_url
+
+test_admin_aio.py:150: AssertionError</failure></testcase><testcase classname="test_admin_aio" name="test_UP_TC_213_faculty_validation_empty" time="11.139"><failure message="assert ('/new' in 'https://uniportal-sg.onrender.com/login' or 'faculties' in 'https://uniportal-sg.onrender.com/login')&#10; +  where 'https://uniportal-sg.onrender.com/login' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&quot;2053e7f208afb0e65eb0e52213e490ec&quot;)&gt;.current_url&#10; +  and   'https://uniportal-sg.onrender.com/login' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session=&quot;2053e7f208afb0e65eb0e52213e490ec&quot;)&gt;.current_url">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="2053e7f208afb0e65eb0e52213e490ec")&gt;
+
+    def test_UP_TC_213_faculty_validation_empty(driver):
+        open_admin_list(driver, "/admin/faculties/new")
+        submit_btns = driver.find_elements(By.CSS_SELECTOR, "button[type='submit'], input[type='submit']")
+        if submit_btns:
+            submit_btns[0].click()
+            time.sleep(0.8)
+&gt;       assert "/new" in driver.current_url or "faculties" in driver.current_url
+E       assert ('/new' in 'https://uniportal-sg.onrender.com/login' or 'faculties' in 'https://uniportal-sg.onrender.com/login')
+E        +  where 'https://uniportal-sg.onrender.com/login' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="2053e7f208afb0e65eb0e52213e490ec")&gt;.current_url
+E        +  and   'https://uniportal-sg.onrender.com/login' = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="2053e7f208afb0e65eb0e52213e490ec")&gt;.current_url
+
+test_admin_aio.py:206: AssertionError</failure></testcase><testcase classname="test_admin_aio" name="test_UP_TC_240_student_search" time="11.011" /></testsuite></testsuites>
