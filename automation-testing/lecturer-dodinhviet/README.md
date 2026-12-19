@@ -2,6 +2,8 @@
 
 Bộ Pytest dành cho cycle AIO Tests **UN-CY-3**. Mỗi bài trong [test_lecturer.py](tests/test_lecturer.py) tương ứng một mã Jira, từ **UN-TC-71** đến **UN-TC-90**. Suite chạy qua các trang và biểu mẫu của ứng dụng. Ca PDF lưu bản in bằng Chrome headless rồi đối chiếu nội dung tệp.
 
+Xem [bộ 50 Autotest Giảng viên cho UN-CY-6](un-cy-6/README.md) để chạy các ca UN-TC-138 đến UN-TC-187 và demo ca PDF.
+
 ## Chạy từ đầu trên Windows
 
 1. Tải repo GitHub nhóm về và mở PowerShell tại thư mục gốc, nơi có **website/** và **automation-testing/**. Chọn nhánh có thư mục này trước khi chạy.
